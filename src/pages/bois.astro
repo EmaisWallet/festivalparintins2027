@@ -1,0 +1,456 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Rodape from '../components/Rodape.astro';
+import WhatsIcon from '../components/WhatsIcon.astro';
+import { nota } from '../data/fontes';
+
+/**
+ * Quiz: perguntas de personalidade, sem resposta certa.
+ * Cada resposta soma para um lado. Nada aqui é dado factual sobre os bois.
+ */
+const perguntas = [
+  {
+    p: 'Sexta à noite, você prefere…',
+    a: ['Um plano pensado nos detalhes', 'Ir aonde a festa estiver mais quente'],
+  },
+  {
+    p: 'Numa roda de amigos, você é quem…',
+    a: ['Puxa a conversa com calma e estratégia', 'Puxa o canto e todo mundo vai atrás'],
+  },
+  {
+    p: 'Qual céu combina mais com você?',
+    a: ['Noite estrelada sobre o rio', 'Pôr do sol em brasa'],
+  },
+  {
+    p: 'Para você, uma vitória é…',
+    a: ['Fruto de preparação e técnica', 'Fruto de paixão e entrega'],
+  },
+  {
+    p: 'Seu jeito de torcer:',
+    a: ['Bandeira no alto, coro afinado', 'Coração na boca, voz até o fim'],
+  },
+  {
+    p: 'Se fosse um símbolo, você seria…',
+    a: ['Uma estrela', 'Um coração'],
+  },
+];
+---
+
+<Base
+  titulo="Os dois bois · Caprichoso e Garantido · Camarote do Francês"
+  descricao="Conheça o Caprichoso e o Garantido, os dois bois do Festival de Parintins, e descubra para qual deles você torceria."
+>
+  <section class="bois-abertura" data-abertura>
+    <div class="bois-abertura__fotos" aria-hidden="true">
+      <Foto id="caprichosoEvolucao" sizes="50vw" eager />
+      <Foto id="garantidoApresentacao" sizes="50vw" eager />
+    </div>
+    <div class="wrap">
+      <p class="olho revela">Festival de Parintins</p>
+      <h1 class="revela" data-atraso="1">Azul ou vermelho. <em>Não existe meio-termo.</em></h1>
+      <p class="lead revela" data-atraso="2">
+        Em Parintins, a cidade inteira escolhe um lado. Conheça os dois bois e descubra para qual deles você torceria.
+      </p>
+      <div class="acoes revela" data-atraso="3">
+        <a class="btn btn--wa" href="#quiz">Fazer o teste</a>
+        <a class="btn btn--linha" href="#caprichoso">Conhecer os bois</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-duelo">
+    <div class="wrap">
+      <p class="olho revela">O duelo</p>
+      <h2 id="titulo-duelo" class="revela" data-atraso="1">Três noites, <em>uma disputa</em>.</h2>
+      <p class="lead revela" data-atraso="2">
+        No Bumbódromo, Caprichoso e Garantido se apresentam nas mesmas noites e são avaliados por jurados em diversos
+        quesitos<sup class="nota"><a href="#fontes">{nota('estadoMinas')}</a></sup>. Cada galera canta e dança com o seu boi do
+        começo ao fim da apresentação.
+      </p>
+      <p class="revela" data-atraso="2">
+        Os dois bois participam do Festival desde 1966<sup class="nota"><a href="#fontes">{nota('wikipedia')}</a></sup>. Em 2026, o
+        Caprichoso ficou com o título<sup class="nota"><a href="#fontes">{nota('wikipedia')}</a></sup>.
+      </p>
+    </div>
+  </section>
+
+  <section class="boi boi--azul" id="caprichoso" aria-labelledby="titulo-caprichoso">
+    <div class="wrap boi__grade">
+      <div class="boi__texto">
+        <svg class="lado__simbolo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"></path></svg>
+        <h2 id="titulo-caprichoso" class="revela">Caprichoso</h2>
+        <p class="lead revela" data-atraso="1">O boi negro com a estrela na testa, nas cores azul e branco.</p>
+        <dl class="boi__fatos revela" data-atraso="2">
+          <div><dt>Cores</dt><dd>Azul e branco<sup class="nota"><a href="#fontes">{nota('wikipedia')}</a></sup></dd></div>
+          <div><dt>Símbolo</dt><dd>A estrela</dd></div>
+          <div><dt>Percussão</dt><dd>Marujada de Guerra<sup class="nota"><a href="#fontes">{nota('wikipedia')}</a></sup></dd></div>
+          <div><dt>Tema 2026</dt><dd>“Brinquedo que Canta Seu Chão”<sup class="nota"><a href="#fontes">{nota('estadoMinas')}</a></sup></dd></div>
+        </dl>
+      </div>
+      <div class="boi__fotos">
+        <Foto class="revela" id="caprichoso" sizes="(max-width: 860px) 100vw, 40vw" credito />
+        <Foto class="revela" id="cunhaAzul" sizes="(max-width: 860px) 50vw, 20vw" credito />
+        <Foto class="revela" id="marujada" sizes="(max-width: 860px) 50vw, 20vw" credito />
+        <Foto class="revela" id="levantador" sizes="(max-width: 860px) 50vw, 20vw" credito />
+        <Foto class="revela" id="torcidaCaprichoso" sizes="(max-width: 860px) 50vw, 20vw" credito />
+      </div>
+    </div>
+  </section>
+
+  <section class="boi boi--vermelho" id="garantido" aria-labelledby="titulo-garantido">
+    <div class="wrap boi__grade">
+      <div class="boi__texto">
+        <svg class="lado__simbolo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.5 1.1 5.3 3 1.8-1.9 3.2-3 5.3-3 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"></path></svg>
+        <h2 id="titulo-garantido" class="revela">Garantido</h2>
+        <p class="lead revela" data-atraso="1">O boi branco com o coração na testa, nas cores vermelho e branco.</p>
+        <dl class="boi__fatos revela" data-atraso="2">
+          <div><dt>Cores</dt><dd>Vermelho e branco<sup class="nota"><a href="#fontes">{nota('wikipedia')}</a></sup></dd></div>
+          <div><dt>Símbolo</dt><dd>O coração</dd></div>
+          <div><dt>Percussão</dt><dd>Batucada<sup class="nota"><a href="#fontes">{nota('meioMensagem')}</a></sup></dd></div>
+          <div><dt>Tema 2026</dt><dd>“Parintins: Portal do Encantamento”<sup class="nota"><a href="#fontes">{nota('estadoMinas')}</a></sup></dd></div>
+        </dl>
+      </div>
+      <div class="boi__fotos">
+        <Foto class="revela" id="boiBranco" sizes="(max-width: 860px) 100vw, 40vw" credito />
+        <Foto class="revela" id="vermelho2" sizes="(max-width: 860px) 50vw, 20vw" credito />
+        <Foto class="revela" id="vermelho4" sizes="(max-width: 860px) 50vw, 20vw" credito />
+        <Foto class="revela" id="fantasiaVermelha" sizes="(max-width: 860px) 50vw, 20vw" credito />
+        <Foto class="revela" id="vermelho3" sizes="(max-width: 860px) 50vw, 20vw" credito />
+      </div>
+    </div>
+  </section>
+
+  <section class="secao quiz" id="quiz" aria-labelledby="titulo-quiz">
+    <div class="wrap quiz__wrap">
+      <p class="olho">O teste</p>
+      <h2 id="titulo-quiz">Qual boi <em>é você?</em></h2>
+      <p class="lead">Seis perguntas rápidas. Sem resposta certa: só o seu jeito de viver a festa.</p>
+
+      <form class="quiz__form" data-quiz novalidate>
+        {
+          perguntas.map((q, i) => (
+            <fieldset class="quiz__q" data-passo={i} hidden={i > 0}>
+              <legend>
+                <span class="quiz__n">{String(i + 1).padStart(2, '0')} / 06</span>
+                {q.p}
+              </legend>
+              <div class="quiz__opcoes">
+                <button type="button" class="quiz__op quiz__op--azul" data-lado="azul">{q.a[0]}</button>
+                <button type="button" class="quiz__op quiz__op--vermelho" data-lado="vermelho">{q.a[1]}</button>
+              </div>
+            </fieldset>
+          ))
+        }
+        <div class="quiz__barra" aria-hidden="true"><span></span></div>
+      </form>
+
+      <div class="quiz__resultado" data-resultado hidden aria-live="polite">
+        <div data-r="azul" hidden>
+          <p class="olho">Seu resultado</p>
+          <h3>Você é <em>Caprichoso</em>.</h3>
+          <p class="lead">Estrela na testa, preparo e coro afinado. O seu lugar é do lado azul da arena.</p>
+          <div class="acoes">
+            <a class="btn btn--azul" data-wa="quiz-caprichoso" href="#"><WhatsIcon /> Quero viver o lado azul</a>
+            <button type="button" class="btn btn--linha" data-compartilhar>Compartilhar resultado</button>
+          </div>
+        </div>
+        <div data-r="vermelho" hidden>
+          <p class="olho">Seu resultado</p>
+          <h3>Você é <em>Garantido</em>.</h3>
+          <p class="lead">Coração na testa, paixão e voz até o fim. O seu lugar é do lado vermelho da arena.</p>
+          <div class="acoes">
+            <a class="btn btn--vermelho" data-wa="quiz-garantido" href="#"><WhatsIcon /> Quero viver o lado vermelho</a>
+            <button type="button" class="btn btn--linha" data-compartilhar>Compartilhar resultado</button>
+          </div>
+        </div>
+        <button type="button" class="quiz__refazer" data-refazer>Refazer o teste</button>
+      </div>
+    </div>
+  </section>
+
+  <Rodape />
+</Base>
+
+<style>
+  .bois-abertura {
+    position: relative;
+    min-height: 92svh;
+    display: flex;
+    align-items: flex-end;
+    padding: 120px 0 clamp(48px, 8vh, 96px);
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .bois-abertura__fotos {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .bois-abertura__fotos :global(.foto) {
+    height: 100%;
+  }
+  .bois-abertura::before,
+  .bois-abertura::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .bois-abertura::before {
+    background: linear-gradient(90deg, rgba(30, 75, 210, 0.55), rgba(30, 75, 210, 0) 50%, rgba(215, 38, 61, 0) 50%, rgba(215, 38, 61, 0.55));
+    mix-blend-mode: multiply;
+  }
+  .bois-abertura::after {
+    background: linear-gradient(180deg, rgba(11, 14, 23, 0.4), rgba(11, 14, 23, 0.2) 40%, var(--noite) 100%);
+  }
+  .bois-abertura h1 {
+    max-width: 14ch;
+  }
+
+  .boi {
+    padding: clamp(80px, 12vw, 160px) 0;
+    color: #fff;
+  }
+  .boi--azul {
+    background: radial-gradient(120% 80% at 0% 0%, #2a5cf0 0%, #102a8a 45%, #0a1442 100%);
+  }
+  .boi--vermelho {
+    background: radial-gradient(120% 80% at 100% 0%, #ee3a50 0%, #9c1428 45%, #3e0610 100%);
+  }
+  .boi__grade {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+  .boi--vermelho .boi__texto {
+    order: 2;
+  }
+  .boi h2 {
+    font-size: clamp(56px, 9vw, 140px);
+  }
+  .boi .lead {
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .boi__fatos {
+    margin: 40px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.24);
+  }
+  .boi__fatos div {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+  }
+  .boi__fatos dt {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+    padding-top: 3px;
+  }
+  .boi__fatos dd {
+    margin: 0;
+  }
+  .boi__fatos .nota a {
+    color: #fff;
+  }
+  .boi__fotos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .boi__fotos :global(.foto) {
+    aspect-ratio: 1;
+  }
+  .boi__fotos :global(.foto:first-child) {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+  @media (max-width: 860px) {
+    .boi__grade {
+      grid-template-columns: 1fr;
+    }
+    .boi--vermelho .boi__texto {
+      order: 0;
+    }
+  }
+
+  .quiz {
+    background: var(--noite-2);
+  }
+  .quiz__wrap {
+    max-width: 880px;
+    text-align: center;
+  }
+  .quiz__wrap .olho {
+    justify-content: center;
+  }
+  .quiz__wrap .lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .quiz__form {
+    margin-top: 56px;
+  }
+  .quiz__q {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    animation: entra 0.6s var(--ease);
+  }
+  @keyframes entra {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  .quiz__q legend {
+    font-family: var(--serif);
+    font-size: clamp(26px, 3vw, 40px);
+    line-height: 1.15;
+    margin: 0 auto 32px;
+    max-width: 22ch;
+    padding: 0;
+  }
+  .quiz__n {
+    display: block;
+    font: 600 12px/1 var(--sans);
+    letter-spacing: 0.18em;
+    color: var(--palha);
+    margin-bottom: 16px;
+  }
+  .quiz__opcoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .quiz__op {
+    min-height: 96px;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--linha-clara);
+    background: transparent;
+    color: var(--algodao);
+    font: 500 17px/1.35 var(--sans);
+    cursor: pointer;
+    transition: background 0.25s, border-color 0.25s, transform 0.25s var(--ease);
+  }
+  .quiz__op:hover,
+  .quiz__op:focus-visible {
+    transform: translateY(-2px);
+  }
+  .quiz__op--azul:hover,
+  .quiz__op--azul:focus-visible {
+    background: rgba(30, 75, 210, 0.35);
+    border-color: var(--azul-luz);
+  }
+  .quiz__op--vermelho:hover,
+  .quiz__op--vermelho:focus-visible {
+    background: rgba(215, 38, 61, 0.35);
+    border-color: var(--vermelho-luz);
+  }
+  @media (max-width: 560px) {
+    .quiz__opcoes {
+      grid-template-columns: 1fr;
+    }
+  }
+  .quiz__barra {
+    height: 2px;
+    background: var(--linha-clara);
+    margin-top: 40px;
+    overflow: hidden;
+  }
+  .quiz__barra span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--palha);
+    transition: width 0.5s var(--ease);
+  }
+  .quiz__resultado {
+    margin-top: 48px;
+  }
+  .quiz__resultado h3 {
+    font-size: clamp(44px, 6vw, 88px);
+  }
+  .quiz__resultado .acoes {
+    justify-content: center;
+  }
+  .quiz__refazer {
+    margin-top: 32px;
+    background: none;
+    border: 0;
+    color: var(--texto-claro-2);
+    text-decoration: underline;
+    font: 14px var(--sans);
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-quiz]')!;
+  const passos = [...form.querySelectorAll<HTMLFieldSetElement>('.quiz__q')];
+  const barra = form.querySelector<HTMLSpanElement>('.quiz__barra span')!;
+  const res = document.querySelector<HTMLDivElement>('[data-resultado]')!;
+  let pontos = { azul: 0, vermelho: 0 };
+  let atual = 0;
+
+  function mostrar(i: number) {
+    passos.forEach((p, n) => (p.hidden = n !== i));
+    barra.style.width = `${(i / passos.length) * 100}%`;
+    passos[i]?.querySelector('button')?.focus({ preventScroll: true });
+  }
+
+  function resultado() {
+    // Empate (3 x 3) fica com o lado da última resposta.
+    const lado = pontos.azul === pontos.vermelho ? ultimo : pontos.azul > pontos.vermelho ? 'azul' : 'vermelho';
+    form.hidden = true;
+    res.hidden = false;
+    res.querySelectorAll<HTMLDivElement>('[data-r]').forEach((d) => (d.hidden = d.dataset.r !== lado));
+    res.querySelector<HTMLElement>(`[data-r="${lado}"] h3`)?.setAttribute('tabindex', '-1');
+    res.querySelector<HTMLElement>(`[data-r="${lado}"] h3`)?.focus();
+  }
+
+  let ultimo: 'azul' | 'vermelho' = 'azul';
+  form.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-lado]');
+    if (!b) return;
+    ultimo = b.dataset.lado as 'azul' | 'vermelho';
+    pontos[ultimo]++;
+    atual++;
+    if (atual >= passos.length) {
+      barra.style.width = '100%';
+      setTimeout(resultado, 250);
+    } else mostrar(atual);
+  });
+
+  document.querySelector('[data-refazer]')?.addEventListener('click', () => {
+    pontos = { azul: 0, vermelho: 0 };
+    atual = 0;
+    res.hidden = true;
+    form.hidden = false;
+    mostrar(0);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-compartilhar]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      const lado = b.closest<HTMLElement>('[data-r]')?.dataset.r === 'azul' ? 'Caprichoso' : 'Garantido';
+      const texto = `Fiz o teste e deu ${lado}! Qual boi é você?`;
+      const url = location.origin + location.pathname + '#quiz';
+      try {
+        if (navigator.share) await navigator.share({ title: 'Qual boi é você?', text: texto, url });
+        else {
+          await navigator.clipboard.writeText(`${texto} ${url}`);
+          b.textContent = 'Link copiado';
+        }
+      } catch {
+        /* usuário cancelou */
+      }
+    }),
+  );
+</script>

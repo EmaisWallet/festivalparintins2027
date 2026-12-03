@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Rodape from '../components/Rodape.astro';
+import { lista, wmPagina } from '../data/imagens';
+---
+
+<Base titulo="Créditos das imagens · Camarote do Francês" descricao="Créditos e licenças das fotografias usadas nesta apresentação.">
+  <section class="secao" data-abertura>
+    <div class="wrap">
+      <p class="olho">Créditos</p>
+      <h1 style="font-size:clamp(40px,6vw,88px)">Créditos das imagens</h1>
+      <p class="lead">
+        As fotos do Festival vêm do Wikimedia Commons, com licenças livres que pedem atribuição. As fotos do camarote, da Kwati e os
+        vídeos são material próprio do projeto.
+      </p>
+      <table class="creditos">
+        <thead>
+          <tr><th>Imagem</th><th>Autor</th><th>Licença</th></tr>
+        </thead>
+        <tbody>
+          {
+            lista.map((f) => (
+              <tr>
+                <td>
+                  <a href={wmPagina(f.arquivo)} target="_blank" rel="noopener">
+                    {f.arquivo.replace(/\.jpg$/i, '')}
+                  </a>
+                </td>
+                <td>{f.autor}</td>
+                <td>{f.licenca}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <Rodape />
+</Base>
+
+<style>
+  .creditos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 56px;
+    font-size: 14px;
+  }
+  .creditos th,
+  .creditos td {
+    text-align: left;
+    padding: 12px 12px 12px 0;
+    border-bottom: 1px solid var(--linha-clara);
+    vertical-align: top;
+  }
+  .creditos th {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--texto-claro-2);
+    font-weight: 600;
+  }
+  .creditos td:first-child {
+    word-break: break-word;
+  }
+  @media (max-width: 600px) {
+    .creditos th:nth-child(2),
+    .creditos td:nth-child(2) {
+      display: none;
+    }
+  }
+</style>

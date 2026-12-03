@@ -1,0 +1,29 @@
+---
+import { FONTES, ORDEM_FONTES } from '../data/fontes';
+import { ASSINATURA } from '../config/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<footer class="rodape" slot="rodape">
+  <div class="wrap rodape__grade">
+    <div>
+      <h4>{ASSINATURA}</h4>
+      <p>Festival Folclórico de Parintins · Amazonas</p>
+      <p><a href={base + '/creditos'}>Créditos das imagens</a></p>
+    </div>
+    <div id="fontes">
+      <h4>Fontes dos dados</h4>
+      <ol>
+        {
+          ORDEM_FONTES.map((k) => (
+            <li>
+              <a href={FONTES[k].url} target="_blank" rel="noopener">
+                {FONTES[k].titulo}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</footer>

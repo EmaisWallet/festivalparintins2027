@@ -1,0 +1,38 @@
+---
+import { FOTOS, wmUrl, wmSrcset } from '../data/imagens';
+
+/** Foto do Festival vinda do Wikimedia (por id) ou foto local (por src). */
+interface Props {
+  id?: keyof typeof FOTOS;
+  src?: string;
+  alt?: string;
+  sizes?: string;
+  class?: string;
+  eager?: boolean;
+  credito?: boolean;
+  w?: number;
+  h?: number;
+}
+const { id, src, alt, sizes = '(max-width: 760px) 100vw, 50vw', class: cls, eager = false, credito = false, w, h } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const f = id ? FOTOS[id] : undefined;
+const url = f ? wmUrl(f.arquivo, 960) : base + src;
+const srcset = f ? wmSrcset(f.arquivo) : undefined;
+const texto = alt ?? f?.alt ?? '';
+---
+
+<figure class:list={['foto', cls]}>
+  <img
+    src={url}
+    srcset={srcset}
+    sizes={srcset ? sizes : undefined}
+    alt={texto}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={eager ? 'high' : undefined}
+    referrerpolicy="no-referrer"
+    width={w}
+    height={h}
+  />
+  {credito && f && <figcaption>Foto: {f.autor} · {f.licenca}</figcaption>}
+</figure>
