@@ -44,5 +44,5 @@ export const VENDEDOR_PARAM = 'v';
 
 export const ASSINATURA = 'Camarote do Francês em parceria com Amazon Best';
 
-/** Datas oficiais de 2027 ainda não confirmadas: o site diz só o mês. */
-export const EDICAO_TEXTO = 'Junho de 2027';
+/** Datas do 60º Festival (g1, 04/11/2026). */
+export const EDICAO_TEXTO = '25, 26 e 27 de junho de 2027';

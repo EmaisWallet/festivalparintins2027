@@ -23,7 +23,7 @@ Tudo o que muda com frequência fica em `src/config/site.ts`:
 
 - `WHATSAPP_NUMBER`: número do Francês com DDI e DDD, só dígitos (ex.: `5511999999999`). Enquanto for o placeholder `55XXXXXXXXXXX`, os botões mostram um aviso em vez de abrir o WhatsApp.
 - `WHATSAPP_TEMPLATE` e `WHATSAPP_ORIGENS`: mensagem pré-preenchida e o interesse de cada botão. A mensagem leva uma referência da seção de origem, por exemplo `(ref: camarote-azul)`.
-- `EDICAO_TEXTO`: data mostrada no site. Hoje está só "Junho de 2027" porque as datas exatas ainda não foram confirmadas.
+- `EDICAO_TEXTO`: data mostrada no site. Hoje: 25, 26 e 27 de junho de 2027 (fonte g1).
 
 Em `astro.config.mjs`, troque `site` pelo domínio final quando ele existir.
 

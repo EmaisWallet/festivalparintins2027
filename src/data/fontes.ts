@@ -7,6 +7,10 @@ export const FONTES = {
     titulo: 'Overdrive, 05/11/2026 — Festival de Parintins 2027: ingressos',
     url: 'https://gameoverdrive.com.br/festival-parintins-2027-ingressos-precos-onde-comprar/',
   },
+  g1: {
+    titulo: 'g1 Amazonas, 04/11/2026 — Festival de Parintins 2027: venda de ingressos',
+    url: 'https://g1.globo.com/am/amazonas/noticia/2026/11/04/festival-de-parintins-2027-venda-de-ingressos-comeca-em-novembro-com-precos-de-ate-r-4800.ghtml',
+  },
   portalAmazonia: {
     titulo: 'Portal Amazônia, 03/07/2025 — balanço do Festival 2025',
     url: 'https://portalamazonia.com/turismo/festival-parintins-2025-visitas/',
@@ -47,6 +51,7 @@ export type ChaveFonte = keyof typeof FONTES;
 export const ORDEM_FONTES: ChaveFonte[] = [
   'wikipedia',
   'overdrive',
+  'g1',
   'portalAmazonia',
   'meioMensagem',
   'propmark',
