@@ -3,7 +3,13 @@ import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/fraunces/full-italic.css';
 import '@fontsource/instrument-sans/400.css';
 import '@fontsource/instrument-sans/600.css';
+import '@fontsource/montserrat/300.css';
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/800.css';
 import '../styles/global.css';
+import '../styles/hub.css';
+import '../styles/global-hospitality.css';
 import { ASSINATURA } from '../config/site';
 import WhatsIcon from '../components/WhatsIcon.astro';
 
@@ -11,8 +17,12 @@ interface Props {
   titulo: string;
   descricao: string;
   imagem?: string;
+  /** Experiência da página: define cabeçalho, tema e botão flutuante. */
+  marca?: 'hub' | 'parintins' | 'global';
 }
-const { titulo, descricao, imagem = '/media/festival/arena-2024.jpg' } = Astro.props;
+const { titulo, descricao, imagem = '/media/festival/arena-2024.jpg', marca = 'parintins' } = Astro.props;
+const flutuante = marca === 'hub' ? 'hub-flutuante' : marca === 'global' ? 'gh-flutuante' : 'flutuante';
+const temaCor = marca === 'global' ? '#3d0103' : '#0b0e17';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
@@ -23,7 +33,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
-    <meta name="theme-color" content="#0b0e17" />
+    <meta name="theme-color" content={temaCor} />
     <meta name="robots" content="noindex, nofollow" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={titulo} />
@@ -34,19 +44,61 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
     <script is:inline>document.documentElement.classList.remove('no-js');</script>
   </head>
-  <body>
+  <body class={'tema-' + marca}>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <header class="topo">
-      <a class="topo__marca" href={base + '/'} aria-label={ASSINATURA + ' — início'}>
-        <img src={base + '/media/marca/logo-frances-negativo.png'} alt="Camarotes do Francês" width="1133" height="745" />
-      </a>
-      <nav class="topo__nav" aria-label="Seções">
-        <a class="so-desktop" href={base + '/#festival'}>O Festival</a>
-        <a class="so-desktop" href={base + '/#camarotes'}>Camarotes</a>
-        <a class="so-desktop" href={base + '/#kwati'}>Hospedagem</a>
-        <a href={base + '/bois'}>Os dois bois</a>
-        <a class="btn btn--wa btn--compacto" data-wa="flutuante" href="#contato">Falar com o Francês</a>
-      </nav>
+    <header class:list={['topo', 'topo--' + marca]}>
+      {
+        marca === 'hub' && (
+          <>
+            <a class="topo__marca" href={base + '/'} aria-label="Experiências do Francês — início">
+              <img src={base + '/media/marca/logo-frances-negativo.png'} alt="Camarotes do Francês" width="1133" height="745" />
+            </a>
+            <nav class="topo__nav" aria-label="Seções">
+              <a class="so-desktop" href="#experiencias">Experiências</a>
+              <a class="so-desktop" href="#portfolio">Portfólio</a>
+              <a class="so-desktop" href="#frances">O Francês</a>
+              <a class="btn btn--wa btn--compacto" data-wa="hub-flutuante" href="#contato">Falar com o Francês</a>
+            </nav>
+          </>
+        )
+      }
+      {
+        marca === 'parintins' && (
+          <>
+            <a class="topo__voltar" href={base + '/'} aria-label="Todas as experiências do Francês">
+              <span aria-hidden="true">←</span>
+            </a>
+            <a class="topo__marca" href={base + '/parintins'} aria-label={ASSINATURA + ' — Parintins'}>
+              <img src={base + '/media/marca/logo-frances-negativo.png'} alt="Camarotes do Francês" width="1133" height="745" />
+            </a>
+            <nav class="topo__nav" aria-label="Seções">
+              <a class="so-desktop" href={base + '/parintins#festival'}>O Festival</a>
+              <a class="so-desktop" href={base + '/parintins#camarotes'}>Camarotes</a>
+              <a class="so-desktop" href={base + '/parintins#kwati'}>Hospedagem</a>
+              <a href={base + '/parintins/bois'}>Os dois bois</a>
+              <a class="btn btn--wa btn--compacto" data-wa="flutuante" href="#contato">Falar com o Francês</a>
+            </nav>
+          </>
+        )
+      }
+      {
+        marca === 'global' && (
+          <>
+            <a class="topo__voltar" href={base + '/'} aria-label="Todas as experiências do Francês">
+              <span aria-hidden="true">←</span>
+            </a>
+            <a class="topo__marca" href={base + '/global-hospitality'} aria-label="Global Hospitality — Carnaval 2027">
+              <img src={base + '/media/marca/logo-global-hospitality.png'} alt="Global Hospitality" width="799" height="346" />
+            </a>
+            <nav class="topo__nav" aria-label="Seções">
+              <a class="so-desktop" href="#localizacao">Setor 9</a>
+              <a class="so-desktop" href="#experiencia">A experiência</a>
+              <a class="so-desktop" href="#marcas">Para marcas</a>
+              <a class="btn btn--wa btn--compacto" data-wa="gh-flutuante" href="#contato">Falar com o Francês</a>
+            </nav>
+          </>
+        )
+      }
     </header>
 
     <main id="conteudo">
@@ -55,7 +107,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     <slot name="rodape" />
 
-    <a class="wa-flutuante" data-wa="flutuante" href="#contato" aria-label="Conversar com o Francês no WhatsApp">
+    <a class="wa-flutuante" data-wa={flutuante} href="#contato" aria-label="Conversar com o Francês no WhatsApp">
       <WhatsIcon />
     </a>
 

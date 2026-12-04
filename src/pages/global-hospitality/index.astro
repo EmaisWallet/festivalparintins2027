@@ -1,0 +1,449 @@
+---
+import Base from '../../layouts/Base.astro';
+import WhatsIcon from '../../components/WhatsIcon.astro';
+
+/**
+ * Global Hospitality · Carnaval do Rio 2027
+ * Conteúdo: apresentação "Global Hospitality 2027" do Francês. Fotos: recortes do PDF (provisórias,
+ * trocar pelos originais em alta). Sem preços.
+ */
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const m = (f: string) => `${base}/media/global/${f}`;
+
+/** Deixe vazio enquanto não houver o after movie. Com URL de .mp4, a seção aparece sozinha. */
+const AFTER_MOVIE = '';
+
+const citacoes = [
+  { t: 'O maior carnaval do mundo', f: 'Guinness World Records' },
+  { t: 'Um evento cultural de alto prestígio', f: 'Independent Journal' },
+  { t: 'Um movimento de 4 bilhões', f: 'Secretaria Municipal de Desenvolvimento Econômico' },
+  { t: 'Mais de 6,4 milhões de foliões só no RJ', f: 'Governo do Brasil' },
+  { t: 'Rio de Janeiro bate recorde de turistas no Carnaval 2025 e movimenta R$ 6,5 bilhões', f: 'Portal do Turismo do Governo do Estado do Rio' },
+];
+
+const bar = ['Champagne francesa', 'Whisky 21 anos', 'Vodka importada', 'Gin importado', 'Drinks variados', 'Chopp infinito', 'Energético', 'Refrigerantes', 'Água mineral', 'Água com gás'];
+
+const cozinha = [
+  { t: 'Buffet frio permanente' },
+  { t: 'Coquetel volante' },
+  { t: 'Menu degustação', d: 'Criado por chefs renomados, com 8 opções por dia.' },
+  { t: 'Culinária japonesa' },
+  { t: 'Café da manhã intercontinental' },
+  { t: 'Sobremesas' },
+];
+
+const ambientes = [
+  { f: 'lounge-dourado.jpg', t: 'Ambientes exclusivos', a: 'Lounge com sofá dourado e mesas, com a arquibancada ao fundo' },
+  { f: 'bar-vermelho.jpg', t: 'Bares personalizados', a: 'Bar com balcão iluminado em vermelho e marca de gin' },
+  { f: 'lounge-azul.jpg', t: 'Conforto e sofisticação', a: 'Sala com sofá azul, poltronas e mesa de madeira' },
+  { f: 'bar-verde-2.jpg', t: 'Bar personalizado', a: 'Bar verde e dourado personalizado por uma marca de champagne' },
+];
+
+const depoimentos = [
+  {
+    q: 'Experiência impecável do início ao fim! O Camarote oferece um atendimento de excelência, estrutura premium e uma vista privilegiada que tornam qualquer evento ainda mais especial.',
+    a: 'Gabriel Campos',
+  },
+  {
+    q: 'Melhor camarote, melhor buffet de camarote do Brasil e não somente do Rio! Comer vieira, lagosta tomando um Royal Salute ou uma Perrier-Jouët assistindo as escolas desfilarem não é pra qualquer camarote não, meus amigos!',
+    a: '@leoleblon_rj',
+  },
+  { q: 'Melhor camarote, indiscutivelmente.', a: '@magalhaes_jairo' },
+  { q: 'Amei esse camarote.', a: '@dani_risson' },
+];
+
+// Pontos do comparativo "luxo do metro quadrado" (determinísticos, sem números exibidos).
+const pontos = (n: number, sementes: number) =>
+  Array.from({ length: n }, (_, i) => {
+    const x = ((i * 37 + sementes * 13) % 97) / 97;
+    const y = ((i * 61 + sementes * 7) % 89) / 89;
+    return { x: 6 + x * 88, y: 8 + y * 84, d: (i % 7) * 0.35 };
+  });
+const lotado = pontos(110, 3);
+const espacado = Array.from({ length: 16 }, (_, i) => ({ x: 14 + (i % 4) * 24, y: 14 + Math.floor(i / 4) * 24, d: (i % 5) * 0.4 }));
+
+// Mapa da Sapucaí
+const setoresImpar = [1, 3, 5, 7, 9, 11];
+const setoresPar = [2, 4, 6, 8, 10];
+---
+
+<Base
+  marca="global"
+  titulo="Global Hospitality · Carnaval 2027 · Sapucaí, setor 9"
+  descricao="O camarote do setor 9 da Marquês de Sapucaí: open bar premium, gastronomia de chef, meeting point exclusivo e ambientes personalizados para a sua empresa."
+  imagem="/media/global/parede-logo.jpg"
+>
+  <!-- ABERTURA -->
+  <section class="gh-abertura" data-abertura aria-labelledby="gh-titulo">
+    <div class="gh-abertura__midia" aria-hidden="true">
+      <img src={m('parede-logo.jpg')} alt="" fetchpriority="high" width="2000" height="1052" />
+    </div>
+    <img class="gh-ondas gh-ondas--abertura" src={m('ondas-douradas.webp')} alt="" aria-hidden="true" />
+    <div class="wrap">
+      <img class="gh-abertura__logo revela" src={base + '/media/marca/logo-global-hospitality.png'} alt="Global Hospitality" width="799" height="346" />
+      <p class="gh-olho revela" data-atraso="1">Carnaval 2027 · Marquês de Sapucaí · Setor 9</p>
+      <h1 id="gh-titulo" class="gh-titulo revela" data-atraso="1"><span class="gh-aspas">“</span>Celebrar é <span class="gh-ouro">global</span><span class="gh-aspas">”</span></h1>
+      <p class="gh-lead revela" data-atraso="2">
+        Um camarote no setor 9 da Sapucaí para receber clientes, parceiros e equipe com open bar premium, gastronomia de chef e uma das
+        melhores vistas da avenida.
+      </p>
+      <div class="acoes revela" data-atraso="3">
+        <a class="btn gh-btn" data-wa="gh-abertura" href="#contato"><WhatsIcon /> Consultar disponibilidade</a>
+        <a class="btn gh-btn--linha" href="#localizacao">Ver o setor 9</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEM SOMOS -->
+  <section class="gh-secao" id="quem" aria-labelledby="gh-quem">
+    <div class="wrap gh-quem">
+      <div>
+        <p class="gh-faixa revela">Global Hospitality</p>
+        <h2 id="gh-quem" class="gh-h2 revela" data-atraso="1">Hospitalidade de alto padrão, <span class="gh-ouro">com sotaque carioca.</span></h2>
+        <p class="gh-lead revela" data-atraso="2">
+          Uma empresa carioca com 16 anos de atuação em marketing promocional, live marketing, eventos corporativos e experiências de
+          marca. No Carnaval, são mais de 30 anos de experiência, pela liderança do CEO.
+        </p>
+        <p class="revela" data-atraso="2">
+          Referência na recepção e curadoria de marcas globais como American Airlines, Pandora, Pernod Ricard, Nissan e Engie, com
+          ativações exclusivas, hospitalidade de alto padrão e experiências memoráveis.
+        </p>
+      </div>
+      <div class="gh-quem__fotos">
+        <figure class="gh-foto revela"><img src={m('fachada.jpg')} alt="Fachada do Global Hospitality na Sapucaí" loading="lazy" /></figure>
+        <figure class="gh-foto revela" data-atraso="1"><img src={m('celebrar.jpg')} alt="Camarote à noite com a frase Celebrar é Global na fachada" loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- O CARNAVAL -->
+  <section class="gh-secao gh-secao--escura" aria-labelledby="gh-carnaval">
+    <div class="wrap">
+      <p class="gh-faixa revela">O palco</p>
+      <h2 id="gh-carnaval" class="gh-h2 revela" data-atraso="1">O que se diz <span class="gh-ouro">do Carnaval do Rio.</span></h2>
+      <ul class="gh-citacoes">
+        {
+          citacoes.map((c, i) => (
+            <li class="revela" data-atraso={String(i % 3)}>
+              <q>{c.t}</q>
+              <cite>{c.f}</cite>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="gh-nota">Citações reunidas na apresentação Global Hospitality 2027.</p>
+    </div>
+  </section>
+
+  <!-- O LUXO DO METRO QUADRADO -->
+  <section class="gh-secao" aria-labelledby="gh-paradigma">
+    <div class="wrap gh-paradigma">
+      <div>
+        <p class="gh-faixa revela">O paradigma de 2027</p>
+        <h2 id="gh-paradigma" class="gh-h2 revela" data-atraso="1">O luxo do <span class="gh-ouro">metro quadrado.</span></h2>
+        <p class="gh-lead revela" data-atraso="2">
+          No Carnaval, espaço é o artigo mais raro. Em vez de lotar, o Global Hospitality dá a cada convidado o que poucos camarotes
+          oferecem: lugar para circular, sentar e viver a noite inteira com conforto.
+        </p>
+      </div>
+      <div class="gh-comparativo revela" data-atraso="2" aria-hidden="true">
+        <div class="gh-campo gh-campo--lotado">
+          <div class="gh-campo__area">
+            {lotado.map((p) => <i style={`left:${p.x}%;top:${p.y}%;animation-delay:-${p.d}s`} />)}
+          </div>
+          <span>Mercado padrão</span>
+        </div>
+        <span class="gh-seta">→</span>
+        <div class="gh-campo gh-campo--global">
+          <div class="gh-campo__area">
+            {espacado.map((p) => <i style={`left:${p.x}%;top:${p.y}%;animation-delay:-${p.d}s`} />)}
+          </div>
+          <span>Global Hospitality</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO -->
+  <section class="gh-secao gh-secao--escura" id="localizacao" aria-labelledby="gh-local">
+    <div class="wrap">
+      <p class="gh-faixa revela">Localização</p>
+      <h2 id="gh-local" class="gh-h2 revela" data-atraso="1">Setor 9, <span class="gh-ouro">lado ímpar da Sapucaí.</span></h2>
+
+      <figure class="gh-mapa revela" data-atraso="2">
+        <svg viewBox="0 0 1000 360" role="img" aria-labelledby="gh-mapa-t">
+          <title id="gh-mapa-t">Mapa da Marquês de Sapucaí com o setor 9, onde fica o Global Hospitality, em destaque no lado ímpar da avenida</title>
+          <defs>
+            <linearGradient id="gh-ouro" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#fff1a8" />
+              <stop offset=".45" stop-color="#e9b949" />
+              <stop offset="1" stop-color="#a86f1c" />
+            </linearGradient>
+          </defs>
+          {
+            setoresImpar.map((s, i) => (
+              <g class:list={['gh-setor', { 'is-nosso': s === 9 }]}>
+                <rect x={40 + i * 120} y="30" width="108" height="78" rx="4" />
+                <rect class="gh-camarotes" x={40 + i * 120} y="114" width="108" height="16" rx="2" />
+                <text x={94 + i * 120} y="74">Setor {s}</text>
+              </g>
+            ))
+          }
+          <g class="gh-setor gh-setor--fundo">
+            <rect x="800" y="20" width="160" height="88" rx="4" />
+            <text x="880" y="70">Setor 13</text>
+          </g>
+          <rect class="gh-pista" x="20" y="146" width="960" height="68" rx="34" />
+          <text class="gh-pista__t" x="200" y="186">Pista</text>
+          <text class="gh-pista__t" x="760" y="186">Pista</text>
+          <text class="gh-marco" x="40" y="186">Início</text>
+          <text class="gh-marco" x="594" y="186">Meio</text>
+          <text class="gh-marco" x="960" y="186" text-anchor="end">Fim</text>
+          <circle class="gh-escola" cx="0" cy="180" r="7" />
+          {
+            setoresPar.map((s, i) => (
+              <g class="gh-setor">
+                <rect class="gh-camarotes" x={40 + i * 120} y="230" width="108" height="16" rx="2" />
+                <rect x={40 + i * 120} y="252" width="108" height="78" rx="4" />
+                <text x={94 + i * 120} y="296">Setor {s}</text>
+              </g>
+            ))
+          }
+          <g class="gh-setor gh-setor--fundo">
+            <rect x="800" y="252" width="160" height="88" rx="4" />
+            <text x="880" y="302">Setor 12</text>
+          </g>
+          <g class="gh-pin" transform="translate(574 8)">
+            <circle class="gh-pin__onda" r="16" cy="0" />
+            <circle r="7" fill="url(#gh-ouro)" />
+          </g>
+        </svg>
+        <figcaption>Esquema simplificado da Sapucaí, a partir da planta da apresentação.</figcaption>
+      </figure>
+
+      <div class="gh-andares">
+        <article class="revela">
+          <figure class="gh-foto"><img src={m('terreo-bar.jpg')} alt="Bar do térreo com balcão amarelo e banquetas" loading="lazy" /></figure>
+          <h3>Térreo</h3>
+          <p>Bares e ambientes de convivência, com a identidade do camarote em cada detalhe.</p>
+        </article>
+        <article class="revela" data-atraso="1">
+          <figure class="gh-foto"><img src={m('frisa.jpg')} alt="Frisa com tapete vermelho e poltronas de frente para a pista" loading="lazy" /></figure>
+          <h3>Frisas</h3>
+          <p>Uma das maiores frisas da avenida, de frente para a passagem das escolas.</p>
+        </article>
+        <article class="revela" data-atraso="2">
+          <figure class="gh-foto gh-planta"><img src={m('planta-primeiro-pavimento.jpg')} alt="Planta baixa do primeiro pavimento do camarote" loading="lazy" /></figure>
+          <h3>Primeiro pavimento</h3>
+          <p>O setor 9 tem uma das melhores vistas da Sapucaí.</p>
+        </article>
+      </div>
+      <div class="acoes">
+        <a class="btn gh-btn--linha" data-wa="gh-localizacao" href="#contato"><WhatsIcon /> Perguntar sobre o setor 9</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIA: CHEGADA -->
+  <section class="gh-secao" id="experiencia" aria-labelledby="gh-chegada">
+    <div class="wrap gh-chegada">
+      <div class="gh-chegada__fotos">
+        <figure class="gh-foto gh-foto--alta revela"><img src={m('camiseta.jpg')} alt="Convidado mostrando a camiseta customizada do camarote" loading="lazy" /></figure>
+        <figure class="gh-foto revela" data-atraso="1"><img src={m('onibus.jpg')} alt="Ônibus do Global Hospitality" loading="lazy" /></figure>
+        <figure class="gh-foto revela" data-atraso="2"><img src={m('customizacao-2.jpg')} alt="Convidada customizando a camiseta no meeting point" loading="lazy" /></figure>
+      </div>
+      <div>
+        <p class="gh-faixa revela">Meeting point exclusivo</p>
+        <h2 id="gh-chegada" class="gh-h2 revela" data-atraso="1">A festa começa <span class="gh-ouro">antes da avenida.</span></h2>
+        <ol class="gh-passos">
+          <li class="revela"><b>01</b><span><strong>Check-in no Meeting Point.</strong> Recepção do grupo num ponto de encontro exclusivo.</span></li>
+          <li class="revela" data-atraso="1"><b>02</b><span><strong>Camiseta customizada.</strong> Cada convidado personaliza a sua camiseta exclusiva.</span></li>
+          <li class="revela" data-atraso="2"><b>03</b><span><strong>Transfer exclusivo.</strong> O grupo embarca rumo ao camarote na Sapucaí, num trajeto divertido e lúdico.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN BAR -->
+  <section class="gh-secao gh-secao--escura" aria-labelledby="gh-bar">
+    <div class="wrap gh-menu">
+      <div>
+        <p class="gh-faixa revela">Open bar premium · all inclusive</p>
+        <h2 id="gh-bar" class="gh-h2 revela" data-atraso="1">Do champagne francês <span class="gh-ouro">ao chopp infinito.</span></h2>
+        <ul class="gh-lista gh-lista--duas revela" data-atraso="2">
+          {bar.map((b) => <li>{b}</li>)}
+        </ul>
+      </div>
+      <div class="gh-mosaico">
+        <figure class="gh-foto revela"><img src={m('whisky.jpg')} alt="Whisky sendo servido" loading="lazy" /></figure>
+        <figure class="gh-foto revela" data-atraso="1"><img src={m('champagne-balde.jpg')} alt="Garrafas de champagne no balde de gelo" loading="lazy" /></figure>
+        <figure class="gh-foto revela" data-atraso="2"><img src={m('garrafas.jpg')} alt="Garrafas de whisky, vodka e gin" loading="lazy" /></figure>
+        <figure class="gh-foto revela" data-atraso="3"><img src={m('energetico.jpg')} alt="Latas de energético" loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATERING -->
+  <section class="gh-secao" aria-labelledby="gh-cozinha">
+    <div class="wrap gh-menu gh-menu--inverso">
+      <div class="gh-mosaico gh-mosaico--cozinha">
+        <figure class="gh-foto gh-foto--alta revela"><img src={m('torre-frios.jpg')} alt="Torre de frios decorada no buffet" loading="lazy" /></figure>
+        <figure class="gh-foto revela" data-atraso="1"><img src={m('lagosta.jpg')} alt="Lagosta servida no buffet" loading="lazy" /></figure>
+        <figure class="gh-foto revela" data-atraso="2"><img src={m('caviar.jpg')} alt="Caviar servido em lata sobre gelo" loading="lazy" /></figure>
+      </div>
+      <div>
+        <p class="gh-faixa revela">Premium catering · all inclusive</p>
+        <h2 id="gh-cozinha" class="gh-h2 revela" data-atraso="1">Uma cozinha <span class="gh-ouro">de chef, a noite toda.</span></h2>
+        <ul class="gh-lista gh-lista--pratos revela" data-atraso="2">
+          {
+            cozinha.map((c) => (
+              <li>
+                <strong>{c.t}</strong>
+                {c.d && <small>{c.d}</small>}
+              </li>
+            ))
+          }
+        </ul>
+        <div class="acoes revela" data-atraso="3">
+          <a class="btn gh-btn" data-wa="gh-experiencia" href="#contato"><WhatsIcon /> Receber convidados no camarote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMBIENTES -->
+  <section class="gh-ambientes" aria-labelledby="gh-ambientes">
+    <div class="wrap">
+      <p class="gh-faixa revela">Ambientes</p>
+      <h2 id="gh-ambientes" class="gh-h2 revela" data-atraso="1">Cada canto <span class="gh-ouro">pensado para receber.</span></h2>
+    </div>
+    <div class="gh-trilho" tabindex="0" aria-label="Ambientes do camarote, role para o lado">
+      {
+        ambientes.map((a) => (
+          <figure class="gh-ambiente">
+            <img src={m(a.f)} alt={a.a} loading="lazy" />
+            <figcaption>{a.t}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+    <div class="wrap"><p class="gh-dica">Arraste para ver mais</p></div>
+  </section>
+
+  <!-- PARA MARCAS -->
+  <section class="gh-secao gh-secao--escura" id="marcas" aria-labelledby="gh-marcas">
+    <div class="wrap">
+      <p class="gh-faixa revela">Para empresas e marcas</p>
+      <h2 id="gh-marcas" class="gh-h2 revela" data-atraso="1">A sua marca <span class="gh-ouro">dentro do camarote.</span></h2>
+      <div class="gh-marcas">
+        <article class="revela">
+          <div class="gh-marcas__fotos gh-marcas__fotos--3">
+            <figure class="gh-foto"><img src={m('drink.jpg')} alt="Drink em copo com a marca Global Hospitality" loading="lazy" /></figure>
+            <figure class="gh-foto"><img src={m('taca.jpg')} alt="Taça gravada com o logo do camarote" loading="lazy" /></figure>
+            <figure class="gh-foto"><img src={m('champagne.jpg')} alt="Garrafa e taça de champagne" loading="lazy" /></figure>
+          </div>
+          <h3>Produtos personalizados</h3>
+          <p>Copos, taças e drinks com a identidade do camarote ou da sua empresa.</p>
+        </article>
+        <article class="revela" data-atraso="1">
+          <div class="gh-marcas__fotos">
+            <figure class="gh-foto"><img src={m('espaco-marca.jpg')} alt="Espaço exclusivo de uma empresa dentro do camarote" loading="lazy" /></figure>
+          </div>
+          <h3>Espaços exclusivos</h3>
+          <p>Ambientes reservados com a marca da empresa, para receber os seus convidados.</p>
+        </article>
+        <article class="revela" data-atraso="2">
+          <div class="gh-marcas__fotos gh-marcas__fotos--3">
+            <figure class="gh-foto"><img src={m('ativacao-estampa.jpg')} alt="Estampa personalizada sendo feita na hora" loading="lazy" /></figure>
+            <figure class="gh-foto"><img src={m('ativacao-mascaras.jpg')} alt="Ativação com máscaras de Carnaval" loading="lazy" /></figure>
+            <figure class="gh-foto"><img src={m('ativacao-acai.jpg')} alt="Estação de açaí de uma marca parceira" loading="lazy" /></figure>
+          </div>
+          <h3>Ativações únicas</h3>
+          <p>Experiências de marca criadas para o público do camarote.</p>
+        </article>
+      </div>
+      <div class="acoes">
+        <a class="btn gh-btn" data-wa="gh-marcas" href="#contato"><WhatsIcon /> Personalizar para a minha marca</a>
+      </div>
+    </div>
+  </section>
+
+  {
+    AFTER_MOVIE && (
+      <section class="gh-secao" aria-labelledby="gh-after">
+        <div class="wrap">
+          <p class="gh-faixa">After movie</p>
+          <h2 id="gh-after" class="gh-h2">Sapucaí 2026</h2>
+          <video class="gh-after" src={AFTER_MOVIE} controls playsinline preload="metadata" poster={m('parede-logo.jpg')} />
+        </div>
+      </section>
+    )
+  }
+
+  <!-- DEPOIMENTOS -->
+  <section class="gh-secao" aria-labelledby="gh-dizem">
+    <div class="wrap">
+      <p class="gh-faixa revela">Depoimentos</p>
+      <h2 id="gh-dizem" class="gh-h2 revela" data-atraso="1">O que dizem <span class="gh-ouro">os convidados.</span></h2>
+      <div class="gh-depoimentos">
+        {
+          depoimentos.map((d, i) => (
+            <blockquote class:list={['revela', { 'is-longo': d.q.length > 120 }]} data-atraso={String(i % 3)}>
+              <p>“{d.q}”</p>
+              <footer>{d.a}</footer>
+            </blockquote>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTES -->
+  <section class="gh-secao gh-clientes" aria-labelledby="gh-clientes">
+    <div class="wrap">
+      <p class="gh-faixa revela">Clientes e parceiros</p>
+      <h2 id="gh-clientes" class="gh-h2 revela" data-atraso="1">Marcas que já <span class="gh-ouro">celebraram com a gente.</span></h2>
+      <div class="gh-logos revela" data-atraso="2">
+        <img src={m('clientes-1.jpg')} alt="Logos de clientes e parceiros: Beefeater 24, Perrier-Jouët, Chivas Regal, Royal Salute, Coca-Cola, Beefeater, Absolut, Absolut Elyx, Brahma, Red Bull, American Airlines, AAdvantage, Engie, Vibra, Pandora, TotalEnergies, Huawei e Hilton" loading="lazy" />
+        <img src={m('clientes-2.jpg')} alt="Logos de clientes e parceiros: Hilton Honors, Premmia, Rede Santé, FERJ, Marriott Bonvoy, Varonis, Senhasegura, Scansource, TAG, Jirau Energia, ABC da Construção, Brmania, Triunfo Logística, Comerc Energia, Podium, Accor ALL e Wyndham" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CONVERSA -->
+  <section class="gh-final" id="contato" aria-labelledby="gh-final">
+    <img class="gh-ondas gh-ondas--final" src={m('ondas-douradas.webp')} alt="" aria-hidden="true" loading="lazy" />
+    <div class="wrap">
+      <img class="gh-final__logo revela" src={base + '/media/marca/logo-global-hospitality.png'} alt="Global Hospitality" width="799" height="346" loading="lazy" />
+      <h2 id="gh-final" class="gh-h2 revela" data-atraso="1">Carnaval 2027. <span class="gh-ouro">Vamos celebrar?</span></h2>
+      <p class="gh-lead revela" data-atraso="2">Disponibilidade, formatos para grupos e personalização direto com o Francês, pelo WhatsApp.</p>
+      <div class="acoes revela" data-atraso="3">
+        <a class="btn gh-btn" data-wa="gh-encerramento" href="#contato"><WhatsIcon /> Falar com o Francês</a>
+        <a class="btn gh-btn--linha" href={base + '/'}>Ver outras experiências</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="rodape gh-rodape" slot="rodape">
+    <div class="wrap rodape__grade">
+      <div>
+        <h4>Global Hospitality · Carnaval 2027</h4>
+        <p>Marquês de Sapucaí · Setor 9 · Rio de Janeiro</p>
+        <p><a href={base + '/'}>Todas as experiências do Francês</a></p>
+      </div>
+      <div>
+        <h4>Sobre o conteúdo</h4>
+        <p>
+          Textos, citações, depoimentos e fotos vêm da apresentação Global Hospitality 2027. As citações sobre o Carnaval mantêm a
+          atribuição feita na apresentação.
+        </p>
+      </div>
+    </div>
+  </footer>
+</Base>
+
+<script>
+  // No celular o mapa rola de lado: começa centralizado no setor 9.
+  const mapa = document.querySelector<HTMLElement>('.gh-mapa');
+  if (mapa && mapa.scrollWidth > mapa.clientWidth) mapa.scrollLeft = (mapa.scrollWidth - mapa.clientWidth) * 0.62;
+</script>
