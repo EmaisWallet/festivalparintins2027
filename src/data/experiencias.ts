@@ -70,22 +70,6 @@ export const EXPERIENCIAS: Experiencia[] = [
     status: 'ativa',
     whatsapp: 'hub-global',
   },
-  {
-    // Fato público (O Globo, 30/01/2026). Página própria ainda não existe: confirmar com o Francês antes de publicar.
-    slug: 'feijoada',
-    nome: 'Feijoada do Francês',
-    marca: 'Feijoada do Francês',
-    local: 'Rio de Janeiro',
-    quando: '16ª edição em 2026',
-    punchline: 'O encontro do Carnaval carioca.',
-    resumo: 'A feijoada que o Francês comanda no Carnaval do Rio.',
-    capa: '',
-    capaAlt: '',
-    cor: '#d9a441',
-    destaque: false,
-    status: 'em-breve',
-    whatsapp: 'hub-portfolio',
-  },
 ];
 
 export const DESTAQUES = EXPERIENCIAS.filter((e) => e.destaque);
