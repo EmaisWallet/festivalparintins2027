@@ -218,7 +218,7 @@ sup.nota a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px var(--gutter);
+  padding: 10px var(--gutter);
   transition: background 0.4s var(--ease), backdrop-filter 0.4s var(--ease), transform 0.4s var(--ease);
 }
 .topo.is-solid {
@@ -227,8 +227,18 @@ sup.nota a {
   backdrop-filter: blur(14px);
 }
 .topo__marca img {
-  height: 38px;
+  height: 52px;
   width: auto;
+  transition: height 0.4s var(--ease);
+}
+.topo.is-solid .topo__marca img {
+  height: 44px;
+}
+@media (max-width: 600px) {
+  .topo__marca img,
+  .topo.is-solid .topo__marca img {
+    height: 42px;
+  }
 }
 .topo__nav {
   display: flex;
