@@ -6,9 +6,9 @@
 /**
  * Número de WhatsApp comercial do Francês, só dígitos, com DDI e DDD.
  * Ex.: 5521999999999
- * PLACEHOLDER: enquanto estiver com "X", os botões mostram um aviso em vez de abrir o WhatsApp.
+ * Se voltar a ter "X" (placeholder), os botões mostram um aviso em vez de abrir o WhatsApp.
  */
-export const WHATSAPP_NUMBER = '55XXXXXXXXXXX';
+export const WHATSAPP_NUMBER = '5521981254099';
 
 export const isWhatsAppConfigured = () => /^\d{12,13}$/.test(WHATSAPP_NUMBER);
 
