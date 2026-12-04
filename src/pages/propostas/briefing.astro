@@ -1,0 +1,242 @@
+---
+/**
+ * Briefing de proposta · Experiências do Francês
+ * Formulário para o Francês, o Hélio ou o próprio cliente registrar o pedido.
+ * Não guarda nada no servidor: gera um texto padronizado para copiar ou mandar pelo WhatsApp.
+ * Esse texto é a entrada do agente de propostas (ver docs/propostas.md).
+ */
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/600.css';
+import '../../styles/global.css';
+import '../../styles/proposta.css';
+import WhatsIcon from '../../components/WhatsIcon.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Briefing de proposta · Experiências do Francês</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/png" href={base + '/media/marca/favicon.png'} />
+  </head>
+  <body class="pp-corpo pp-tema-noite">
+    <main class="bf">
+      <header class="bf-topo">
+        <span class="pp-marca">Experiências <em>do Francês</em></span>
+        <p class="pp-olho">Briefing de proposta</p>
+        <h1 class="pp-h2">Conte o que a empresa quer viver. <em>A proposta sai daqui.</em></h1>
+        <p class="pp-lead">Leva uns 5 minutos. Ao final, copie o briefing ou envie direto para o Francês pelo WhatsApp.</p>
+      </header>
+
+      <form class="bf-form" id="briefing" novalidate>
+        <fieldset>
+          <legend>A empresa</legend>
+          <label>Empresa<input name="empresa" required autocomplete="organization" /></label>
+          <label>Setor<input name="setor" placeholder="Ex.: seguros, energia, farmacêutica" /></label>
+          <label>Quem decide<input name="contato" placeholder="Nome" /></label>
+          <label>Cargo<input name="cargo" placeholder="Ex.: Diretora de Marketing" /></label>
+          <label>Quem está preenchendo
+            <select name="origem">
+              <option>O próprio cliente</option>
+              <option>Francês</option>
+              <option>Hélio</option>
+              <option>Outro</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>A experiência</legend>
+          <label>Evento
+            <select name="evento">
+              <option value="parintins">Festival de Parintins 2027 (Camarote do Francês)</option>
+              <option value="global-hospitality">Carnaval do Rio 2027 (Global Hospitality)</option>
+              <option value="aberto">Ainda não sabe / quer sugestão</option>
+            </select>
+          </label>
+          <label>Ocasião
+            <select name="ocasiao">
+              <option>Viagem de incentivo (premiar equipe ou canal)</option>
+              <option>Relacionamento com clientes</option>
+              <option>Endomarketing / celebração da equipe</option>
+              <option>Lançamento ou ação de marca</option>
+              <option>Outra</option>
+            </select>
+          </label>
+          <label class="bf-largo">Quem vai<input name="publico" placeholder="Ex.: 30 corretores campeões e 4 diretores" /></label>
+          <label>Número de convidados<input name="convidados" inputmode="numeric" /></label>
+          <label>Datas ou noites<input name="datas" placeholder="Ex.: as três noites; só sábado" /></label>
+          <label>Hospedagem
+            <select name="hospedagem">
+              <option>Sim, incluir</option>
+              <option>Não, só o evento</option>
+              <option>Avaliar</option>
+            </select>
+          </label>
+          <label>Marca da empresa no espaço
+            <select name="marca">
+              <option>Não é necessário</option>
+              <option>Quer personalizar</option>
+              <option>Avaliar</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Objetivo</legend>
+          <label class="bf-largo">O que a experiência precisa entregar?
+            <textarea name="objetivos" rows="4" placeholder="Ex.: premiar os melhores, aproximar a diretoria da rede, gerar conteúdo para a próxima campanha"></textarea>
+          </label>
+          <label class="bf-largo">Como saberão que deu certo?
+            <textarea name="sucesso" rows="2" placeholder="Ex.: engajamento na campanha seguinte, renovação de contratos"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Prazo e investimento</legend>
+          <label>Orçamento aproximado (opcional)<input name="orcamento" placeholder="Total ou por convidado" /></label>
+          <label>Para quando precisa da proposta<input name="prazo" type="date" /></label>
+          <label class="bf-largo">Algo mais<textarea name="obs" rows="3" placeholder="Restrições, preferências, histórico com o Francês"></textarea></label>
+        </fieldset>
+
+        <div class="bf-acoes">
+          <button class="btn btn--wa" type="button" data-copiar>Copiar briefing</button>
+          <a class="btn btn--linha" href="#" data-wa-msg="" data-wa-ref="briefing" data-enviar><WhatsIcon /> Enviar para o Francês</a>
+          <p class="bf-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      import { iniciarWhatsApp } from '../../scripts/whatsapp';
+
+      const form = document.getElementById('briefing') as HTMLFormElement;
+      const enviar = document.querySelector<HTMLAnchorElement>('[data-enviar]')!;
+      const status = document.querySelector<HTMLParagraphElement>('.bf-status')!;
+
+      const rotulos: Record<string, string> = {
+        empresa: 'Empresa', setor: 'Setor', contato: 'Quem decide', cargo: 'Cargo', origem: 'Preenchido por',
+        evento: 'Evento', ocasiao: 'Ocasião', publico: 'Quem vai', convidados: 'Convidados', datas: 'Datas',
+        hospedagem: 'Hospedagem', marca: 'Marca no espaço', objetivos: 'Objetivos', sucesso: 'Sucesso',
+        orcamento: 'Orçamento', prazo: 'Prazo da proposta', obs: 'Observações',
+      };
+
+      function texto() {
+        const d = new FormData(form);
+        const linhas = ['BRIEFING DE PROPOSTA · Experiências do Francês'];
+        for (const [k, r] of Object.entries(rotulos)) {
+          const v = String(d.get(k) ?? '').trim();
+          if (v) linhas.push(`${r}: ${v}`);
+        }
+        return linhas.join('\n');
+      }
+
+      function atualizar() {
+        enviar.dataset.waMsg = texto();
+      }
+      form.addEventListener('input', atualizar);
+      atualizar();
+      iniciarWhatsApp();
+      // O link do WhatsApp é montado no clique, com o texto atual do formulário.
+      enviar.addEventListener('click', () => {
+        enviar.dataset.waMsg = texto();
+        enviar.href = enviar.href.replace(/text=.*$/, 'text=' + encodeURIComponent(texto()));
+      }, { capture: true });
+
+      document.querySelector('[data-copiar]')?.addEventListener('click', async () => {
+        const empresa = (form.elements.namedItem('empresa') as HTMLInputElement).value.trim();
+        if (!empresa) {
+          status.textContent = 'Preencha ao menos o nome da empresa.';
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(texto());
+          status.textContent = 'Briefing copiado.';
+        } catch {
+          status.textContent = 'Não foi possível copiar. Selecione o texto manualmente.';
+        }
+      });
+    </script>
+
+    <style>
+      .bf {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: clamp(32px, 6vw, 72px) 20px 96px;
+      }
+      .bf-topo .pp-marca {
+        display: block;
+        margin-bottom: 40px;
+      }
+      .bf-form {
+        margin-top: 48px;
+        display: grid;
+        gap: 28px;
+      }
+      fieldset {
+        border: 1px solid var(--pp-linha);
+        border-radius: 6px;
+        padding: 20px clamp(16px, 3vw, 28px) 24px;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 20px;
+      }
+      legend {
+        font: 600 11px/1 var(--sans);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--pp-acento);
+        padding: 0 8px;
+      }
+      label {
+        display: grid;
+        gap: 6px;
+        font-size: 14px;
+        color: var(--pp-texto-2);
+      }
+      .bf-largo {
+        grid-column: 1 / -1;
+      }
+      input,
+      select,
+      textarea {
+        font: 400 16px/1.4 var(--sans);
+        color: var(--pp-texto);
+        background: var(--pp-fundo-2);
+        border: 1px solid var(--pp-linha);
+        border-radius: 4px;
+        padding: 10px 12px;
+        width: 100%;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: 2px solid var(--pp-acento);
+        outline-offset: 1px;
+      }
+      .bf-acoes {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+      .bf-status {
+        margin: 0;
+        font-size: 14px;
+        color: var(--pp-acento);
+      }
+      @media (max-width: 640px) {
+        fieldset {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </body>
+</html>
