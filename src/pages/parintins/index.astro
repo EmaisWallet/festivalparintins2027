@@ -1,0 +1,392 @@
+---
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import Rodape from '../../components/Rodape.astro';
+import WhatsIcon from '../../components/WhatsIcon.astro';
+import { ASSINATURA, EDICAO_TEXTO } from '../../config/site';
+import { nota } from '../../data/fontes';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const kwati = Array.from({ length: 14 }, (_, i) => `/media/kwati/kwati-${String(i + 1).padStart(2, '0')}.jpg`);
+const kwatiOrdem = [1, 11, 7, 4, 2, 6, 12, 9, 5, 3, 13, 8, 14, 10].map((n) => kwati[n - 1]);
+const kwatiAlt: Record<string, string> = {
+  'kwati-01': 'Piscina de borda infinita diante do prédio de vidro da Kwati',
+  'kwati-02': 'Varanda com rede sob pergolado de madeira',
+  'kwati-03': 'Vista aérea das piscinas da Kwati',
+  'kwati-04': 'Suíte com cama de casal e quadro de Parintins',
+  'kwati-05': 'Corredor sob pergolado com redes e plantas',
+  'kwati-06': 'Piscina com hóspedes e o lago ao fundo',
+  'kwati-07': 'Raia da piscina com deck de vidro',
+  'kwati-08': 'Suíte com cama queen e luminárias pendentes',
+  'kwati-09': 'Suíte com banco de madeira aos pés da cama',
+  'kwati-10': 'Banheiro com box de vidro e teto de madeira',
+  'kwati-11': 'Pôr do sol refletido na piscina de borda infinita',
+  'kwati-12': 'Lago Macurany e árvores refletidos na água',
+  'kwati-13': 'Caminho iluminado pelo jardim ao entardecer',
+  'kwati-14': 'Teto de madeira rústica com luminária de palha',
+};
+const altDe = (s: string) => kwatiAlt[s.split('/').pop()!.replace('.jpg', '')] ?? 'Kwati, Parintins';
+---
+
+<Base
+  titulo="Camarote do Francês · Festival de Parintins 2027"
+  descricao="Dois camarotes no nível da arena do Bumbódromo para a sua empresa viver o Festival de Parintins por dentro. Camarote do Francês em parceria com Amazon Best."
+>
+  <!-- 01 · ABERTURA -->
+  <section class="abertura" data-abertura aria-labelledby="titulo-abertura">
+    <div class="abertura__midia">
+      <img
+        src={base + '/media/festival/arena-2024.jpg'}
+        alt="Arena do Bumbódromo lotada durante o Festival de Parintins"
+        fetchpriority="high"
+        width="2400"
+        height="1800"
+      />
+    </div>
+    <div class="wrap">
+      <p class="olho revela">Festival de Parintins · {EDICAO_TEXTO}</p>
+      <h1 id="titulo-abertura" class="revela" data-atraso="1">Parintins não se assiste. <em class="quebra">Se vive por dentro.</em></h1>
+      <p class="lead revela" data-atraso="2">
+        Dois camarotes no nível da arena do Bumbódromo para a sua empresa receber clientes, parceiros e equipe nas três noites do Festival.
+      </p>
+      <div class="acoes revela" data-atraso="3">
+        <a class="btn btn--wa" data-wa="abertura" href="#contato"><WhatsIcon /> Consultar disponibilidade</a>
+        <a class="btn btn--linha" href="#camarotes">Conhecer os camarotes</a>
+      </div>
+      <div class="abertura__assina revela" data-atraso="3">
+        <img src={base + '/media/marca/logo-frances-negativo.png'} alt="" width="1133" height="745" />
+        <span>em parceria com <strong>Amazon Best</strong></span>
+      </div>
+    </div>
+    <span class="abertura__rolar" aria-hidden="true">Role para entrar</span>
+  </section>
+
+  <!-- 02 · O FESTIVAL -->
+  <section class="secao" id="festival" aria-labelledby="titulo-festival">
+    <div class="wrap">
+      <div class="ato"><span>Ato 1 · O encanto</span><span>02</span></div>
+      <div class="festival__grade">
+        <div class="festival__texto">
+          <p class="olho revela">A ilha e o Festival</p>
+          <h2 id="titulo-festival" class="revela" data-atraso="1">Uma ilha inteira se divide em <em>duas cores</em>.</h2>
+          <p class="lead revela" data-atraso="2">
+            Todo mês de junho, Parintins, no coração do Amazonas, para para ver o duelo entre o Caprichoso e o Garantido. O Festival
+            acontece desde 1965<sup class="nota"><a href="#fontes">{nota('wikipedia')}</a></sup>, e o complexo cultural do boi-bumbá é
+            Patrimônio Cultural do Brasil, reconhecido pelo Iphan em 2018<sup class="nota"><a href="#fontes">{nota('wikipedia')}</a></sup>.
+          </p>
+          <p class="revela" data-atraso="2">
+            Não é desfile para ser assistido de longe. São três noites de toadas, alegorias gigantes, rituais e galeras que cantam do
+            começo ao fim. Quem está na arena vive o espetáculo de dentro.
+          </p>
+        </div>
+        <Foto class="festival__foto revela" id="panorama" sizes="(max-width: 860px) 100vw, 40vw" credito />
+      </div>
+
+      <ul class="numeros">
+        <li class="revela">
+          <strong>60ª</strong><span>edição, de 25 a 27 de junho de 2027<sup class="nota"><a href="#fontes">{nota('overdrive')}, {nota('g1')}</a></sup></span>
+        </li>
+        <li class="revela" data-atraso="1">
+          <strong>+120 mil</strong><span>visitantes na ilha em 2025, segundo o Governo do Amazonas<sup class="nota"><a href="#fontes">{nota('portalAmazonia')}</a></sup></span>
+        </li>
+        <li class="revela" data-atraso="2">
+          <strong>18 mil</strong><span>pessoas por noite no Bumbódromo, em média, em 2025<sup class="nota"><a href="#fontes">{nota('portalAmazonia')}</a></sup></span>
+        </li>
+        <li class="revela" data-atraso="3">
+          <strong>20</strong><span>marcas patrocinadoras e apoiadoras em 2026<sup class="nota"><a href="#fontes">{nota('meioMensagem')}</a></sup></span>
+        </li>
+        <li class="revela">
+          <strong>R$ 193 mi</strong><span>de impacto econômico projetado para 2026<sup class="nota"><a href="#fontes">{nota('propmark')}</a></sup></span>
+        </li>
+      </ul>
+
+      <div class="faixa-fotos">
+        <Foto class="revela" id="alegoriaFogos" sizes="(max-width: 700px) 100vw, 45vw" credito />
+        <Foto class="revela" id="rostoVerde" sizes="(max-width: 700px) 50vw, 28vw" credito />
+        <Foto class="revela" id="sorriso" sizes="(max-width: 700px) 50vw, 28vw" credito />
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · OS DOIS BOIS -->
+  <section aria-labelledby="titulo-lados">
+    <h2 id="titulo-lados" class="sr-only">Os dois bois</h2>
+    <div class="lados">
+      <a class="lado lado--azul" href={base + '/parintins/bois#caprichoso'}>
+        <Foto id="caprichoso" sizes="(max-width: 760px) 100vw, 50vw" />
+        <div>
+          <svg class="lado__simbolo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"></path></svg>
+          <h3>Caprichoso</h3>
+          <p>O boi negro da estrela na testa. Azul e branco, a galera e a Marujada de Guerra.</p>
+        </div>
+      </a>
+      <a class="lado lado--vermelho" href={base + '/parintins/bois#garantido'}>
+        <Foto id="boiBranco" sizes="(max-width: 760px) 100vw, 50vw" />
+        <div>
+          <svg class="lado__simbolo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.5 1.1 5.3 3 1.8-1.9 3.2-3 5.3-3 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"></path></svg>
+          <h3>Garantido</h3>
+          <p>O boi branco do coração na testa. Vermelho e branco, a galera e a Batucada.</p>
+        </div>
+      </a>
+    </div>
+    <div class="chamada-bois">
+      <p class="revela">De um lado, a estrela. Do outro, o coração. No meio, os seus convidados.</p>
+      <a class="btn btn--linha revela" data-atraso="1" href={base + '/parintins/bois'}>Descubra qual boi você é</a>
+    </div>
+  </section>
+
+  <!-- 04 · OS CAMAROTES -->
+  <section class="secao secao--clara" id="camarotes" aria-labelledby="titulo-camarotes">
+    <div class="wrap">
+      <div class="ato"><span>Ato 2 · A experiência</span><span>04</span></div>
+      <p class="olho revela">Os camarotes</p>
+      <h2 id="titulo-camarotes" class="revela" data-atraso="1">Dois camarotes. <em>Os dois lados</em> da arena.</h2>
+      <p class="lead revela" data-atraso="2">
+        Os dois espaços ficam no nível da arena do Bumbódromo, perto do espetáculo. Escolha o lado, ou leve convidados para os dois.
+      </p>
+
+      <div class="camarotes">
+        <article class="camarote camarote--azul revela">
+          <span class="camarote__cor" aria-hidden="true"></span>
+          <h3>Camarote azul</h3>
+          <div class="camarote__lugares">140<small>lugares por noite</small></div>
+          <p>O espaço mais exclusivo, com uma das vistas mais privilegiadas do Bumbódromo.</p>
+          <a class="btn btn--azul" data-wa="camarote-azul" href="#contato"><WhatsIcon /> Consultar o camarote azul</a>
+        </article>
+        <article class="camarote camarote--vermelho revela" data-atraso="1">
+          <span class="camarote__cor" aria-hidden="true"></span>
+          <h3>Camarote vermelho</h3>
+          <div class="camarote__lugares">80<small>lugares por noite</small></div>
+          <p>O mesmo padrão de serviço, num espaço mais reservado.</p>
+          <a class="btn btn--vermelho" data-wa="camarote-vermelho" href="#contato"><WhatsIcon /> Consultar o camarote vermelho</a>
+        </article>
+      </div>
+
+      <div class="incluso">
+        <div class="revela">
+          <h3>Buffet completo</h3>
+          <p>Mesa de frios, pratos principais, sobremesas e caldos, servidos ao longo da noite.</p>
+        </div>
+        <div class="revela" data-atraso="1">
+          <h3>Open bar</h3>
+          <p>Cerveja, whisky, vodka, champagne, gin, drinks especiais, energético, refrigerante e água.</p>
+        </div>
+        <div class="revela" data-atraso="2">
+          <h3>Kit de cada noite</h3>
+          <p>Ingressos e camisas de acesso para cada noite, toalhas refrescantes e brindes.</p>
+        </div>
+      </div>
+
+      <div class="mosaico">
+        <Foto class="revela" src="/media/camarote/buffet.jpg" alt="Buffet do camarote com arranjos de helicônias" />
+        <Foto class="revela" src="/media/camarote/torcida-camarote.jpg" alt="Convidado do camarote comemorando com a camisa do camarote" />
+        <Foto class="revela" src="/media/camarote/lounge.jpg" alt="Lounge com sofás brancos e plantas no camarote" />
+        <Foto class="revela" src="/media/camarote/drink.jpg" alt="Bebida sendo servida em copo personalizado" />
+        <Foto class="revela" src="/media/camarote/convidados.jpg" alt="Convidada se servindo no buffet" />
+        <Foto class="revela" src="/media/camarote/vista-arena.jpg" alt="Vista da arena a partir do camarote" />
+        <Foto class="revela" src="/media/camarote/fogos-camarote.jpg" alt="Convidados no camarote com fogos ao fundo" />
+      </div>
+      <p class="nota-material">Fotos de edições anteriores do camarote.</p>
+    </div>
+  </section>
+
+  <!-- ANFITRIÃO -->
+  <section class="secao" id="anfitriao" aria-labelledby="titulo-anfitriao">
+    <div class="wrap anfitriao">
+      <div class="anfitriao__logo revela">
+        <img src={base + '/media/marca/logo-frances.png'} alt="Camarotes do Francês" width="1133" height="745" loading="lazy" />
+      </div>
+      <div>
+        <p class="olho revela">Quem recebe</p>
+        <h2 id="titulo-anfitriao" class="revela" data-atraso="1">Um anfitrião do Carnaval do Rio. <em>Uma casa no Festival.</em></h2>
+        <p class="lead revela" data-atraso="2">
+          O Camarote do Francês chega a Parintins em parceria com a Amazon Best, operadora que recebe grupos corporativos no Festival
+          desde 2003<sup class="nota"><a href="#fontes">{nota('parintins24')}</a></sup>.
+        </p>
+        <ul class="anfitriao__fatos">
+          <li class="revela">
+            <b>O Francês</b>
+            <span>
+              Alexis de Vaulx, nascido em Limoges, na França, está no Brasil há cerca de duas décadas organizando eventos ligados à
+              cultura e ao entretenimento<sup class="nota"><a href="#fontes">{nota('oglobo')}</a></sup>.
+            </span>
+          </li>
+          <li class="revela">
+            <b>No Rio</b>
+            <span>
+              Comanda a Feijoada do Francês, que chegou à 16ª edição em 2026, e o camarote Global Hospitality, no setor 9 da Sapucaí,
+              voltado a convidados do meio empresarial<sup class="nota"><a href="#fontes">{nota('oglobo')}</a></sup>.
+            </span>
+          </li>
+          <li class="revela">
+            <b>Amazon Best</b>
+            <span>
+              Cria e opera camarotes personalizados para convidados de empresas no Festival, e mantém seu camarote no Bumbódromo desde
+              2017<sup class="nota"><a href="#fontes">{nota('parintins24')}</a></sup>.
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · TRÊS NOITES -->
+  <section class="secao" id="jornada" aria-labelledby="titulo-jornada" style="padding-top:0">
+    <div class="wrap">
+      <div class="ato"><span>Ato 2 · A experiência</span><span>05</span></div>
+      <p class="olho revela">Três noites</p>
+      <h2 id="titulo-jornada" class="revela" data-atraso="1">Do avião à arena, <em>sem pensar em nada</em>.</h2>
+      <p class="lead revela" data-atraso="2">Assim fica a viagem de quem escolhe o pacote com hospedagem na Kwati.</p>
+      <ol class="jornada">
+        <li class="revela">
+          <h3>Chegada</h3>
+          <p>Transfer do aeroporto até a Kwati. Hospedagem de quinta a domingo em suíte dupla com cama queen.</p>
+        </li>
+        <li class="revela" data-atraso="1">
+          <h3>O dia</h3>
+          <p>Piscina e deck à beira do Lago Macurany, pensão completa e van para o centro a cada 20 minutos, das 11h às 18h40.</p>
+        </li>
+        <li class="revela" data-atraso="2">
+          <h3>A noite</h3>
+          <p>Transfer da Kwati ao Bumbódromo e o camarote, com buffet, open bar e a arena à frente.</p>
+        </li>
+        <li class="revela" data-atraso="3">
+          <h3>Depois</h3>
+          <p>Ingresso para os shows do Club, na área VIP, todos os dias.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 06 · KWATI -->
+  <section class="secao kwati" id="kwati" aria-labelledby="titulo-kwati">
+    <div class="wrap">
+      <div class="ato"><span>Ato 2 · A experiência</span><span>06</span></div>
+      <div class="kwati__topo">
+        <div>
+          <p class="olho revela">Hospedagem</p>
+          <h2 id="titulo-kwati" class="revela" data-atraso="1">À beira do Lago Macurany, <em>o tempo passa diferente.</em></h2>
+          <p class="lead revela" data-atraso="2">
+            A Kwati é um river club em Parintins com piscina, deck, spa e gastronomia. Pode vir junto com o camarote ou ser reservada à
+            parte.
+          </p>
+        </div>
+        <ul class="kwati__lista revela" data-atraso="2">
+          <li>Suíte dupla com cama queen</li>
+          <li>Hospedagem de quinta a domingo</li>
+          <li>Transfer aeroporto–Kwati</li>
+          <li>Transfer Kwati–Bumbódromo</li>
+          <li>Van para o centro a cada 20 min, das 11h às 18h40</li>
+          <li>Pensão completa: café, almoço e jantar</li>
+          <li>Arrumação do quarto duas vezes ao dia</li>
+          <li>Shows do Club na área VIP, todos os dias</li>
+          <li>Piscina e deck à beira do lago</li>
+          <li>Spa, salão de beleza, yoga e bike</li>
+          <li>Quadras de tênis e beach tênis, futevôlei</li>
+          <li>Av. Paulo Teixeira, 512 · Parintins<sup class="nota"><a href="#fontes">{nota('kwati')}</a></sup></li>
+        </ul>
+      </div>
+    </div>
+    <div class="trilho" tabindex="0" aria-label="Fotos da Kwati, role para o lado">
+      {kwatiOrdem.map((s) => <Foto src={s} alt={altDe(s)} />)}
+    </div>
+    <div class="wrap">
+      <p class="trilho-dica">Arraste para ver mais</p>
+      <div class="opcoes">
+        <div class="opcao revela">
+          <h3>Camarote + Kwati</h3>
+          <p>Hospedagem, transfers e as três noites no camarote, num pacote só.</p>
+          <a class="btn btn--wa" data-wa="kwati-pacote" href="#contato"><WhatsIcon /> Quero o pacote completo</a>
+        </div>
+        <div class="opcao revela" data-atraso="1">
+          <h3>Só a hospedagem</h3>
+          <p>Para quem já tem ingresso ou vai ao Festival por conta própria.</p>
+          <a class="btn btn--linha" data-wa="kwati-avulso" href="#contato"><WhatsIcon /> Consultar a hospedagem</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · RESERVE -->
+  <section class="secao secao--clara" id="empresas" aria-labelledby="titulo-empresas">
+    <div class="wrap">
+      <div class="ato"><span>Ato 3 · A conversa</span><span>07</span></div>
+      <p class="olho revela">Para empresas</p>
+      <h2 id="titulo-empresas" class="revela" data-atraso="1">Leve quem importa para <em>dentro do Festival</em>.</h2>
+      <p class="lead revela" data-atraso="2">
+        Clientes, parceiros e equipe vivendo as três noites juntos, com tudo resolvido. Montamos a reserva com você, do número de
+        convidados à hospedagem.
+      </p>
+      <ol class="passos">
+        <li class="revela">
+          <b>1</b>
+          <h3>Escolha o camarote</h3>
+          <p>Azul, com 140 lugares, ou vermelho, com 80.</p>
+        </li>
+        <li class="revela" data-atraso="1">
+          <b>2</b>
+          <h3>Defina os convidados</h3>
+          <p>Quantas pessoas a sua empresa quer receber.</p>
+        </li>
+        <li class="revela" data-atraso="2">
+          <b>3</b>
+          <h3>Inclua a Kwati, se quiser</h3>
+          <p>Hospedagem e transfers para o grupo.</p>
+        </li>
+        <li class="revela" data-atraso="3">
+          <b>4</b>
+          <h3>Fale com o Francês</h3>
+          <p>Disponibilidade e condições direto no WhatsApp.</p>
+        </li>
+      </ol>
+      <div class="acoes">
+        <a class="btn btn--wa" data-wa="empresa" href="#contato"><WhatsIcon /> Reservar para a minha empresa</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · QUEM ESTEVE, LEMBRA -->
+  <section class="secao" id="memoria" aria-labelledby="titulo-memoria">
+    <div class="wrap">
+      <div class="ato"><span>Ato 3 · A conversa</span><span>08</span></div>
+      <p class="olho revela">Quem esteve, lembra</p>
+      <h2 id="titulo-memoria" class="revela" data-atraso="1">A noite vista <em>do camarote</em>.</h2>
+      <div class="memoria">
+        <div class="reel revela">
+          <video data-src={base + '/media/video/reel-caprichoso.mp4'} poster={base + '/media/video/reel-caprichoso.jpg'} muted loop playsinline preload="none" aria-label="Vídeo: a galera azul vista do camarote"></video>
+          <span class="reel__som">Sem som</span>
+        </div>
+        <div class="reel revela" data-atraso="1">
+          <video data-src={base + '/media/video/reel-arena.mp4'} poster={base + '/media/video/reel-arena.jpg'} muted loop playsinline preload="none" aria-label="Vídeo: apresentação na arena vista do camarote"></video>
+          <span class="reel__som">Sem som</span>
+        </div>
+        <div class="memoria__fotos">
+          <Foto class="revela" src="/media/camarote/selfie-arena.jpg" alt="Convidada filmando a arena com o celular" />
+          <Foto class="revela" src="/media/camarote/pulseira.jpg" alt="Pulseira de acesso do camarote" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 · CONVERSA -->
+  <section class="final" id="contato" aria-labelledby="titulo-final">
+    <div class="final__fundo" aria-hidden="true">
+      <Foto id="galeraAzul" sizes="50vw" />
+      <Foto id="multidao" sizes="50vw" />
+    </div>
+    <div class="wrap">
+      <p class="olho revela" style="justify-content:center">{EDICAO_TEXTO} · Bumbódromo de Parintins</p>
+      <h2 id="titulo-final" class="revela" data-atraso="1">A conversa começa <em>com um oi</em>.</h2>
+      <p class="lead revela" data-atraso="2">Disponibilidade, condições e pacotes direto com o Francês, pelo WhatsApp.</p>
+      <div class="acoes revela" data-atraso="3">
+        <a class="btn btn--wa" data-wa="encerramento" href="#contato"><WhatsIcon /> Falar com o Francês</a>
+      </div>
+      <div class="final__assina">
+        <img src={base + '/media/marca/logo-frances-negativo.png'} alt="" width="1133" height="745" loading="lazy" />
+        <span>{ASSINATURA}</span>
+      </div>
+    </div>
+  </section>
+
+  <Rodape />
+</Base>

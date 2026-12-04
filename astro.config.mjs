@@ -6,4 +6,8 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   compressHTML: true,
+  // A página de Parintins saiu da raiz quando o site virou o hub de experiências.
+  redirects: {
+    '/bois': '/parintins/bois',
+  },
 });

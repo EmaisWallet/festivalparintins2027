@@ -1,12 +1,22 @@
-# Camarote do Francês · Festival de Parintins 2027
+# Experiências do Francês
 
-Site-apresentação comercial do Camarote do Francês em parceria com Amazon Best. Substitui o PDF de vendas e leva o interessado direto ao WhatsApp do Francês.
+Site-apresentação comercial das experiências de Alexis de Vaulx, o Francês. A entrada é um hub com os eventos em destaque; cada evento tem a sua página, e todos os botões levam ao WhatsApp do Francês. Sem preços.
 
 Páginas:
 
-- `/`: apresentação completa (festival, camarotes azul e vermelho, anfitrião, jornada, Kwati, empresas, memória, contato)
-- `/bois`: Caprichoso e Garantido, com o quiz "Qual boi é você?"
+- `/`: hub. Vitrine com os eventos em destaque (o painel abre no hover e toca vídeo ou fotos), portfólio completo, o Francês e contato
+- `/parintins`: Camarote do Francês no Festival de Parintins 2027 (festival, camarotes azul e vermelho, anfitrião, jornada, Kwati, empresas, memória, contato)
+- `/parintins/bois`: Caprichoso e Garantido, com o quiz "Qual boi é você?" (`/bois` redireciona para cá)
+- `/global-hospitality`: camarote Global Hospitality no Carnaval do Rio 2027, setor 9 da Sapucaí
 - `/creditos`: créditos e licenças das fotos do Wikimedia Commons
+
+## Incluir um evento novo
+
+1. Adicione o evento em `src/data/experiencias.ts`. Com `destaque: true` ele entra na vitrine (recomendado até 4); sem destaque, vai para o "Portfólio completo". Com `status: 'em-breve'` o cartão aparece sem link.
+2. Crie a página em `src/pages/<slug>/index.astro`, usando `<Base marca="...">`.
+3. Inclua as origens de WhatsApp do evento em `src/config/site.ts`.
+
+Vídeo da vitrine: campo `video` (mp4 mudo, curto, de preferência horizontal e 1080p). Sem vídeo, as fotos de `sequencia` se alternam.
 
 ## Rodar
 
@@ -22,7 +32,7 @@ npm run preview  # serve dist/ localmente
 Tudo o que muda com frequência fica em `src/config/site.ts`:
 
 - `WHATSAPP_NUMBER`: número do Francês com DDI e DDD, só dígitos (ex.: `5511999999999`). Enquanto for o placeholder `55XXXXXXXXXXX`, os botões mostram um aviso em vez de abrir o WhatsApp.
-- `WHATSAPP_TEMPLATE` e `WHATSAPP_ORIGENS`: mensagem pré-preenchida e o interesse de cada botão. A mensagem leva uma referência da seção de origem, por exemplo `(ref: camarote-azul)`.
+- `WHATSAPP_TEMPLATE`, `WHATSAPP_EVENTOS` e `WHATSAPP_ORIGENS`: mensagem pré-preenchida, o evento e o interesse de cada botão. A mensagem leva uma referência da seção de origem, por exemplo `(ref: gh-marcas)`.
 - `EDICAO_TEXTO`: data mostrada no site. Hoje: 25, 26 e 27 de junho de 2027 (fonte g1).
 
 Em `astro.config.mjs`, troque `site` pelo domínio final quando ele existir.
@@ -40,5 +50,6 @@ Cada clique em WhatsApp envia o evento `whatsapp_click` (com `origem`) para `win
 - Números e fatos do Festival têm fonte numerada no rodapé (`src/data/fontes.ts`). Não adicione número sem fonte.
 - Fotos do Festival: Wikimedia Commons, carregadas direto do `upload.wikimedia.org` (`src/data/imagens.ts`), com créditos em `/creditos`.
 - Fotos do camarote, da Kwati, vídeos e logo: `public/media/`. As fotos do camarote são recortes de baixa resolução do deck antigo e devem ser trocadas pelos originais.
+- Global Hospitality: textos, citações, depoimentos, logo e fotos vêm da apresentação "Global Hospitality 2027" (PDF). As fotos são recortes do PDF comprimido e devem ser trocadas pelos originais. Fonte da marca: Montserrat, a mesma da apresentação. Para ligar o after movie, preencha `AFTER_MOVIE` na página.
 - O site não mostra preços, nem do camarote, nem da hospedagem.
 - A página está com `noindex`, porque é compartilhada só por link.

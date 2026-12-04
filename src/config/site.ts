@@ -12,27 +12,52 @@ export const WHATSAPP_NUMBER = '55XXXXXXXXXXX';
 
 export const isWhatsAppConfigured = () => /^\d{12,13}$/.test(WHATSAPP_NUMBER);
 
-/** Saudação padrão. {interesse} é trocado pelo interesse da seção. */
-export const WHATSAPP_TEMPLATE =
-  'Olá, Francês! Vi a apresentação do Camarote em Parintins 2027 e tenho interesse em {interesse}.';
+/**
+ * Saudação padrão. {evento} vem da experiência da página e {interesse} do botão clicado.
+ */
+export const WHATSAPP_TEMPLATE = 'Olá, Francês! Vi a apresentação {evento} e tenho interesse em {interesse}.';
+
+/** Como cada experiência aparece na mensagem ("Vi a apresentação ..."). */
+export const WHATSAPP_EVENTOS = {
+  hub: 'das experiências do Francês',
+  parintins: 'do Camarote em Parintins 2027',
+  global: 'do Global Hospitality no Carnaval 2027',
+} as const;
+export type EventoWhatsApp = keyof typeof WHATSAPP_EVENTOS;
 
 /**
- * Cada CTA do site tem uma origem. Ela define o interesse escrito na mensagem
+ * Cada CTA do site tem uma origem: [experiência, interesse]. Ela define o texto da mensagem
  * e vai no fim do texto como referência curta, para o time saber de onde veio o contato.
  */
 export const WHATSAPP_ORIGENS = {
-  abertura: 'conhecer os camarotes',
-  'camarote-azul': 'o camarote azul (140 lugares)',
-  'camarote-vermelho': 'o camarote vermelho (80 lugares)',
-  'kwati-pacote': 'o pacote camarote + hospedagem na Kwati',
-  'kwati-avulso': 'a hospedagem na Kwati',
-  empresa: 'reservar lugares para a minha empresa',
-  'quiz-caprichoso': 'viver o Festival do lado azul',
-  'quiz-garantido': 'viver o Festival do lado vermelho',
-  'quiz-empate': 'viver o Festival dos dois lados',
-  encerramento: 'conversar sobre os camarotes',
-  flutuante: 'saber mais sobre os camarotes',
-} as const;
+  // Hub (página inicial)
+  'hub-abertura': ['hub', 'conhecer as experiências'],
+  'hub-parintins': ['hub', 'o camarote no Festival de Parintins'],
+  'hub-global': ['hub', 'o Global Hospitality no Carnaval do Rio'],
+  'hub-portfolio': ['hub', 'conhecer o portfólio completo'],
+  'hub-frances': ['hub', 'conversar sobre uma experiência para a minha empresa'],
+  'hub-encerramento': ['hub', 'conversar sobre as experiências'],
+  'hub-flutuante': ['hub', 'saber mais sobre as experiências'],
+  // Global Hospitality (Carnaval do Rio)
+  'gh-abertura': ['global', 'conhecer o camarote'],
+  'gh-localizacao': ['global', 'saber mais sobre o setor 9'],
+  'gh-experiencia': ['global', 'receber convidados no camarote'],
+  'gh-marcas': ['global', 'personalizar o camarote para a minha marca'],
+  'gh-encerramento': ['global', 'conversar sobre o camarote'],
+  'gh-flutuante': ['global', 'saber mais sobre o camarote'],
+  // Parintins
+  abertura: ['parintins', 'conhecer os camarotes'],
+  'camarote-azul': ['parintins', 'o camarote azul (140 lugares)'],
+  'camarote-vermelho': ['parintins', 'o camarote vermelho (80 lugares)'],
+  'kwati-pacote': ['parintins', 'o pacote camarote + hospedagem na Kwati'],
+  'kwati-avulso': ['parintins', 'a hospedagem na Kwati'],
+  empresa: ['parintins', 'reservar lugares para a minha empresa'],
+  'quiz-caprichoso': ['parintins', 'viver o Festival do lado azul'],
+  'quiz-garantido': ['parintins', 'viver o Festival do lado vermelho'],
+  'quiz-empate': ['parintins', 'viver o Festival dos dois lados'],
+  encerramento: ['parintins', 'conversar sobre os camarotes'],
+  flutuante: ['parintins', 'saber mais sobre os camarotes'],
+} as const satisfies Record<string, readonly [EventoWhatsApp, string]>;
 
 export type OrigemWhatsApp = keyof typeof WHATSAPP_ORIGENS;
 

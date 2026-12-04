@@ -2,6 +2,7 @@ import {
   WHATSAPP_NUMBER,
   WHATSAPP_TEMPLATE,
   WHATSAPP_ORIGENS,
+  WHATSAPP_EVENTOS,
   VENDEDOR_PARAM,
   isWhatsAppConfigured,
   type OrigemWhatsApp,
@@ -24,8 +25,8 @@ function lerVendedor(): string | null {
 }
 
 export function montarMensagem(origem: OrigemWhatsApp, vendedor: string | null): string {
-  const interesse = WHATSAPP_ORIGENS[origem] ?? WHATSAPP_ORIGENS.flutuante;
-  let msg = WHATSAPP_TEMPLATE.replace('{interesse}', interesse);
+  const [evento, interesse] = WHATSAPP_ORIGENS[origem] ?? WHATSAPP_ORIGENS['hub-flutuante'];
+  let msg = WHATSAPP_TEMPLATE.replace('{evento}', WHATSAPP_EVENTOS[evento]).replace('{interesse}', interesse);
   if (vendedor) msg += `\nIndicação: ${vendedor}`;
   msg += `\n(ref: ${origem})`;
   return msg;
@@ -63,7 +64,7 @@ export function iniciarWhatsApp() {
   const configurado = isWhatsAppConfigured();
 
   document.querySelectorAll<HTMLAnchorElement>('[data-wa]').forEach((a) => {
-    const origem = (a.dataset.wa || 'flutuante') as OrigemWhatsApp;
+    const origem = (a.dataset.wa || 'hub-flutuante') as OrigemWhatsApp;
     a.href = montarLink(origem, vendedor);
     a.target = '_blank';
     a.rel = 'noopener';
