@@ -1,0 +1,355 @@
+---
+/**
+ * Proposta comercial personalizada · Experiências do Francês
+ * Uma página por cliente, gerada a partir de src/data/propostas/clientes/<slug>.ts.
+ * Na tela: apresentação em seções. Impressa (Ctrl+P → Salvar como PDF): A4 deitado, uma seção por página.
+ */
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/800.css';
+import '../../styles/global.css';
+import '../../styles/proposta.css';
+import WhatsIcon from '../../components/WhatsIcon.astro';
+import { PROPOSTAS } from '../../data/propostas';
+import { CATALOGO } from '../../data/propostas/catalogo';
+import type { Proposta } from '../../data/propostas/tipos';
+
+export function getStaticPaths() {
+  return PROPOSTAS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+
+const { p } = Astro.props as { p: Proposta };
+const ev = CATALOGO[p.evento];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (s: string) => base + s;
+
+const dataLonga = (iso: string) =>
+  new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const espacos = p.incluir.espacos?.length ? ev.espacos.filter((e) => p.incluir.espacos!.includes(e.id)) : ev.espacos;
+const jornada = p.jornada?.length ? p.jornada : ev.jornadaPadrao;
+const hosp = p.incluir.hospedagem ? ev.hospedagem : undefined;
+const temInvestimento = p.opcoes.some((o) => o.investimento);
+
+const msgWhats = `Olá, Francês! Recebi a proposta ${p.codigo} (${ev.nome}) para a ${p.cliente.nome} e quero seguir com a conversa.`;
+
+// Numeração das páginas: monta a lista e depois usa o índice.
+const paginas = ['capa', 'carta', 'entendimento', 'experiencia', 'jornada', 'incluso', ...(hosp ? ['hospedagem'] : []), 'formatos', 'depois', 'contato'];
+const n = (id: string) => String(paginas.indexOf(id) + 1).padStart(2, '0');
+const total = String(paginas.length).padStart(2, '0');
+---
+
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{`Proposta ${p.cliente.nome} · ${ev.nome} · Experiências do Francês`}</title>
+    <meta name="description" content={p.subtitulo} />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta property="og:title" content={`Proposta para ${p.cliente.nome} · Experiências do Francês`} />
+    <meta property="og:description" content={p.titulo} />
+    <meta property="og:image" content={u(ev.capa.src)} />
+    <link rel="icon" type="image/png" href={u('/media/marca/favicon.png')} />
+    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+  </head>
+  <body class:list={['pp-corpo', 'pp-tema-' + ev.tema]}>
+    {
+      (p.status === 'rascunho' || p.cliente.ficticio) && (
+        <div class="pp-aviso" role="note">
+          {p.cliente.ficticio ? 'Exemplo com empresa fictícia. ' : ''}
+          {p.status === 'rascunho' ? 'Rascunho: revisar antes de enviar ao cliente.' : ''}
+        </div>
+      )
+    }
+
+    <nav class="pp-barra" aria-label="Ações da proposta">
+      <span class="pp-barra__cod">{p.codigo}</span>
+      <button class="pp-barra__btn" type="button" data-imprimir>Baixar PDF</button>
+      <a class="pp-barra__btn pp-barra__btn--wa" href="#contato" data-wa-msg={msgWhats} data-wa-ref={'proposta-' + p.slug}>
+        <WhatsIcon /> Falar com o Francês
+      </a>
+    </nav>
+
+    <main>
+      <!-- 01 · CAPA -->
+      <section class="pp pp-capa" aria-labelledby="pp-titulo">
+        <img class="pp-capa__foto" src={u(ev.capa.src)} alt="" fetchpriority="high" />
+        <div class="pp-capa__conteudo">
+          <div class="pp-capa__topo">
+            <span class="pp-marca">Experiências <em>do Francês</em></span>
+            <img class="pp-capa__logo" src={u(ev.logo.src)} alt={ev.marca} width={ev.logo.w} height={ev.logo.h} />
+          </div>
+          <div>
+            <p class="pp-olho">Proposta para {p.cliente.nome} · {ev.nome}</p>
+            <h1 id="pp-titulo" class="pp-titulo">{p.titulo}</h1>
+            <p class="pp-capa__sub">{p.subtitulo}</p>
+          </div>
+          <dl class="pp-capa__meta">
+            <div>
+              <dt>Para</dt>
+              <dd>
+                {
+                  p.cliente.logo ? (
+                    <img class="pp-cliente-logo" src={u(p.cliente.logo.src)} alt={p.cliente.nome} width={p.cliente.logo.w} height={p.cliente.logo.h} />
+                  ) : (
+                    p.cliente.nome
+                  )
+                }
+                <small>{p.cliente.contato.nome} · {p.cliente.contato.cargo}</small>
+              </dd>
+            </div>
+            <div><dt>Experiência</dt><dd>{ev.marca}<small>{ev.local}</small></dd></div>
+            <div><dt>Emitida em</dt><dd>{dataLonga(p.emitidaEm)}<small>Válida até {dataLonga(p.validaAte)}</small></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 02 · CARTA -->
+      <section class="pp pp-carta" aria-labelledby="pp-carta-t">
+        <header class="pp-cab"><span>Uma palavra do Francês</span><span>{n('carta')} / {total}</span></header>
+        <div class="pp-carta__grade">
+          <figure class="pp-carta__foto">
+            <img src={u('/media/marca/alexis-de-vaulx.jpg')} alt="Alexis de Vaulx, o Francês" width="900" height="600" loading="lazy" />
+          </figure>
+          <div>
+            <h2 id="pp-carta-t" class="pp-h2">Feito sob medida <em>para a {p.cliente.nome}.</em></h2>
+            <div class="pp-carta__texto">
+              {p.carta.map((par) => <p>{par}</p>)}
+            </div>
+            <p class="pp-assinatura">
+              Alexis de Vaulx
+              <small>O Francês · Experiências do Francês</small>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · ENTENDIMENTO -->
+      <section class="pp pp-clara" aria-labelledby="pp-ent-t">
+        <header class="pp-cab"><span>O que entendemos</span><span>{n('entendimento')} / {total}</span></header>
+        <div class="pp-ent">
+          <div>
+            <p class="pp-olho">O briefing</p>
+            <h2 id="pp-ent-t" class="pp-h2">{p.entendimento.ocasiao}.</h2>
+            <dl class="pp-ent__dados">
+              <div><dt>Quem vai</dt><dd>{p.entendimento.publico}</dd></div>
+              <div><dt>Convidados</dt><dd>{p.entendimento.convidados}</dd></div>
+              <div><dt>Quando</dt><dd>{p.entendimento.datas}</dd></div>
+            </dl>
+          </div>
+          <div>
+            <p class="pp-olho">O que a experiência precisa entregar</p>
+            <ol class="pp-objetivos">
+              {p.entendimento.objetivos.map((o) => <li>{o}</li>)}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · A EXPERIÊNCIA -->
+      <section class="pp pp-exp" aria-labelledby="pp-exp-t">
+        <header class="pp-cab"><span>A experiência</span><span>{n('experiencia')} / {total}</span></header>
+        <div class="pp-exp__grade">
+          <div>
+            <p class="pp-olho">{ev.local} · {ev.datas}</p>
+            <h2 id="pp-exp-t" class="pp-h2">{ev.frase}</h2>
+            <p class="pp-lead">{ev.apresentacao}</p>
+            <div class="pp-espacos">
+              {
+                espacos.map((e) => (
+                  <article style={e.cor ? `--cor:${e.cor}` : undefined}>
+                    <h3>{e.nome}</h3>
+                    <strong>{e.destaque}</strong>
+                    <p>{e.texto}</p>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+          <div class="pp-exp__fotos">
+            {ev.galeria.slice(0, 3).map((f) => <img src={u(f.src)} alt={f.alt} loading="lazy" />)}
+          </div>
+        </div>
+        <ul class="pp-fatos">
+          {
+            ev.fatos.map((f) => (
+              <li>
+                <strong>{f.valor}</strong>
+                <span>{f.texto}</span>
+                {f.fonte && <small>{f.fonte}</small>}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- 05 · JORNADA -->
+      <section class="pp pp-jornada" aria-labelledby="pp-jor-t">
+        <img class="pp-fundo" src={u(ev.galeria[2]?.src ?? ev.capa.src)} alt="" loading="lazy" />
+        <header class="pp-cab"><span>A jornada do convidado</span><span>{n('jornada')} / {total}</span></header>
+        <div>
+          <p class="pp-olho">Do convite à volta para casa</p>
+          <h2 id="pp-jor-t" class="pp-h2">Cada momento <em>pensado para o seu grupo.</em></h2>
+        </div>
+        <ol class="pp-passos">
+          {
+            jornada.map((j, i) => (
+              <li>
+                <span class="pp-passos__n">{String(i + 1).padStart(2, '0')}</span>
+                <small>{j.quando}</small>
+                <h3>{j.titulo}</h3>
+                <p>{j.texto}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <!-- 06 · INCLUSO -->
+      <section class="pp pp-clara pp-incluso" aria-labelledby="pp-inc-t">
+        <header class="pp-cab"><span>O que está incluído</span><span>{n('incluso')} / {total}</span></header>
+        <div>
+          <p class="pp-olho">Em cada noite</p>
+          <h2 id="pp-inc-t" class="pp-h2">Tudo resolvido, <em>do primeiro ao último minuto.</em></h2>
+        </div>
+        <div class="pp-inc__grade">
+          {
+            ev.inclusos.map((g) => (
+              <div class="pp-inc__grupo">
+                <h3>{g.titulo}</h3>
+                <ul>
+                  {g.itens.map((i) => (
+                    <li>{i}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+        <div class="pp-inc__fotos">
+          {ev.galeria.slice(3, 6).map((f) => <img src={u(f.src)} alt={f.alt} loading="lazy" />)}
+        </div>
+        <p class="pp-nota">{ev.notaFotos}</p>
+      </section>
+
+      {
+        hosp && (
+          <section class="pp pp-hosp" aria-labelledby="pp-hosp-t">
+            <header class="pp-cab">
+              <span>Hospedagem</span>
+              <span>
+                {n('hospedagem')} / {total}
+              </span>
+            </header>
+            <div class="pp-hosp__grade">
+              <div>
+                <p class="pp-olho">{hosp.nome}</p>
+                <h2 id="pp-hosp-t" class="pp-h2">
+                  À beira do lago, <em>o tempo passa diferente.</em>
+                </h2>
+                <p class="pp-lead">{hosp.texto}</p>
+                <ul class="pp-lista">
+                  {hosp.itens.map((i) => (
+                    <li>{i}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="pp-hosp__fotos">
+                {hosp.fotos.map((f) => (
+                  <img src={u(f.src)} alt={f.alt} loading="lazy" />
+                ))}
+              </div>
+            </div>
+          </section>
+        )
+      }
+
+      <!-- FORMATOS -->
+      <section class="pp pp-formatos" aria-labelledby="pp-for-t">
+        <header class="pp-cab"><span>Formatos</span><span>{n('formatos')} / {total}</span></header>
+        <div>
+          <p class="pp-olho">Desenhados para a {p.cliente.nome}</p>
+          <h2 id="pp-for-t" class="pp-h2">{p.opcoes.length > 1 ? <>Duas formas de <em>viver isso.</em></> : <>A proposta.</>}</h2>
+        </div>
+        <div class:list={['pp-opcoes', 'pp-opcoes--' + p.opcoes.length]}>
+          {
+            p.opcoes.map((o) => (
+              <article class:list={['pp-opcao', { 'is-recomendada': o.recomendada }]}>
+                {o.recomendada && <span class="pp-opcao__selo">Recomendada</span>}
+                <h3>{o.nome}</h3>
+                <p class="pp-opcao__resumo">{o.resumo}</p>
+                <ul>
+                  {o.itens.map((i) => (
+                    <li>{i}</li>
+                  ))}
+                </ul>
+                {temInvestimento && o.investimento && (
+                  <div class="pp-opcao__inv">
+                    <small>Investimento</small>
+                    <strong>{o.investimento}</strong>
+                    {o.investimentoNota && <span>{o.investimentoNota}</span>}
+                  </div>
+                )}
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- DEPOIS -->
+      <section class="pp pp-clara pp-depois" aria-labelledby="pp-dep-t">
+        <header class="pp-cab"><span>Depois do evento</span><span>{n('depois')} / {total}</span></header>
+        <div class="pp-depois__grade">
+          <div>
+            <p class="pp-olho">O que fica</p>
+            <h2 id="pp-dep-t" class="pp-h2">A experiência termina. <em>A história continua.</em></h2>
+            <p class="pp-lead">Depois do evento, a {p.cliente.nome} recebe um relatório para mostrar o que foi vivido e usar na próxima ação.</p>
+            <ul class="pp-lista pp-lista--escura">
+              {p.posEvento.map((i) => <li>{i}</li>)}
+            </ul>
+          </div>
+          <div>
+            <p class="pp-olho">Próximos passos</p>
+            <ol class="pp-proximos">
+              {p.proximos.map((i) => <li>{i}</li>)}
+            </ol>
+            <p class="pp-olho pp-olho--espaco">Condições</p>
+            <ul class="pp-condicoes">
+              {p.condicoes.map((c) => <li>{c}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTATO -->
+      <section class="pp pp-final" id="contato" aria-labelledby="pp-fim-t">
+        <img class="pp-fundo" src={u(ev.capa.src)} alt="" loading="lazy" />
+        <header class="pp-cab"><span>Vamos conversar</span><span>{n('contato')} / {total}</span></header>
+        <div class="pp-final__centro">
+          <img class="pp-final__logo" src={u(ev.logo.src)} alt={ev.marca} width={ev.logo.w} height={ev.logo.h} loading="lazy" />
+          <h2 id="pp-fim-t" class="pp-h2">{ev.datas}. <em>Vamos juntos?</em></h2>
+          <p class="pp-lead">Ajustes, disponibilidade e reserva direto com o Francês, pelo WhatsApp.</p>
+          <a class="btn btn--wa pp-so-tela" href="#contato" data-wa-msg={msgWhats} data-wa-ref={'proposta-' + p.slug}>
+            <WhatsIcon /> Falar com o Francês
+          </a>
+          <p class="pp-so-papel pp-final__link">Mais sobre a experiência: experienciasdofrances.vercel.app{ev.pagina}</p>
+        </div>
+        <footer class="pp-final__rodape">
+          <span class="pp-marca">Experiências <em>do Francês</em></span>
+          <span>{ev.assinatura}</span>
+          <span>Proposta {p.codigo} · confidencial</span>
+        </footer>
+      </section>
+    </main>
+
+    <script>
+      import { iniciarWhatsApp } from '../../scripts/whatsapp';
+      iniciarWhatsApp();
+      document.querySelector('[data-imprimir]')?.addEventListener('click', () => window.print());
+    </script>
+  </body>
+</html>
