@@ -43,7 +43,7 @@ export const EXPERIENCIAS: Experiencia[] = [
     logo: { src: '/media/marca/logo-frances-negativo.png', w: 1133, h: 745 },
     local: 'Bumbódromo · Parintins, AM',
     quando: '25 a 27 de junho de 2027',
-    punchline: 'Parintins não se assiste. Se vive por dentro.',
+    punchline: 'Parintins não se assiste. Se sente na pele.',
     resumo: 'Dois camarotes no nível da arena do Bumbódromo, com hospedagem à beira do lago.',
     capa: '/media/festival/arena-2024.jpg',
     capaAlt: 'Arena do Bumbódromo lotada durante o Festival de Parintins',
