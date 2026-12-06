@@ -191,6 +191,11 @@
 .painel__nome {
   font-size: clamp(30px, 3.4vw, 58px);
   line-height: 1;
+  /* Com o painel fechado o nome quebra em linhas e aparece inteiro; aberto, fica numa linha só. */
+  white-space: normal;
+  text-wrap: balance;
+}
+.paineis.tem-ativo .painel.is-ativo .painel__nome {
   white-space: nowrap;
 }
 .painel__mais {
