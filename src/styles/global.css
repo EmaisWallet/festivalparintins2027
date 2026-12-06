@@ -21,7 +21,8 @@
   --linha-clara: rgba(244, 239, 230, 0.16);
   --linha-escura: rgba(20, 22, 28, 0.14);
 
-  --serif: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
+  /* Títulos: DM Serif Display (escolhida pelo Leonardo em dez/2026: elegante e fácil de ler). */
+  --serif: 'DM Serif Display', Georgia, 'Times New Roman', serif;
   --sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --gutter: clamp(20px, 5vw, 64px);
@@ -102,7 +103,6 @@ h2,
 h3 {
   font-family: var(--serif);
   font-weight: 400;
-  font-variation-settings: 'SOFT' 50, 'WONK' 0;
   letter-spacing: -0.015em;
   line-height: 1.02;
   margin: 0;
@@ -111,7 +111,6 @@ h3 {
 
 h1 {
   font-size: clamp(44px, 8.2vw, 128px);
-  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
 }
 h2 {
   font-size: clamp(36px, 5.6vw, 84px);
@@ -124,7 +123,6 @@ h3 {
 h1 em,
 h2 em {
   font-style: italic;
-  font-variation-settings: 'SOFT' 100, 'WONK' 1;
 }
 
 .olho {
