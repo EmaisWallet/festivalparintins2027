@@ -70,6 +70,22 @@ export const EXPERIENCIAS: Experiencia[] = [
     status: 'ativa',
     whatsapp: 'hub-global',
   },
+  {
+    slug: 'monaco',
+    nome: 'GP de Mônaco',
+    marca: 'Fórmula 1 · Fim de semana VIP',
+    local: 'Monte-Carlo · Mônaco',
+    quando: '4 a 6 de junho de 2027',
+    punchline: 'Velocidade, glamour e a Riviera aos seus pés.',
+    resumo: 'Um fim de semana VIP com vista para o circuito e a cidade, comidas e bebidas divinas e muita festa.',
+    capa: '/media/monaco/porto-circuito.jpg',
+    capaAlt: 'Vista do alto do porto de Mônaco com iates, arquibancadas e o circuito de Fórmula 1',
+    sequencia: ['/media/monaco/porto-circuito.jpg', '/media/monaco/curva-dupla.jpg', '/media/monaco/convidados-cassino.jpg', '/media/monaco/iates-torcida.jpg'],
+    cor: '#e4343c',
+    destaque: true,
+    status: 'ativa',
+    whatsapp: 'hub-monaco',
+  },
 ];
 
 export const DESTAQUES = EXPERIENCIAS.filter((e) => e.destaque);
