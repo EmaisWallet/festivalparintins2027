@@ -108,8 +108,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background:
-    linear-gradient(180deg, rgba(7, 8, 12, 0.2) 0%, rgba(7, 8, 12, 0) 30%, rgba(7, 8, 12, 0.35) 55%, rgba(7, 8, 12, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(7, 8, 12, 0.25) 0%, rgba(7, 8, 12, 0) 26%, rgba(7, 8, 12, 0) 45%, rgba(7, 8, 12, 0.45) 70%);
   transition: background 0.6s;
 }
 .paineis.tem-ativo .painel {
@@ -168,25 +167,26 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  /* Faixa escura atrás do texto: começa ~110px acima dele e fica quase sólida por trás das letras,
+     qualquer que seja a altura do bloco. Assim o texto nunca se mistura com a foto. */
+  padding-top: calc(clamp(20px, 2.6vw, 40px) + 110px);
+  background: linear-gradient(180deg, rgba(7, 8, 12, 0) 0, rgba(7, 8, 12, 0.82) 110px, rgba(7, 8, 12, 0.95) 100%);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 18px rgba(0, 0, 0, 0.55);
 }
 .painel__num {
   position: absolute;
   top: calc(-1 * (100svh - 100%));
   display: none;
 }
-.painel__logo {
-  height: clamp(40px, 4.4vw, 64px);
-  width: auto;
-  margin-bottom: 18px;
-  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.5));
-}
 .painel__local {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.78);
-  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 12px;
+  padding-left: 12px;
+  border-left: 2px solid var(--cor);
 }
 .painel__nome {
   font-size: clamp(30px, 3.4vw, 58px);
@@ -222,11 +222,12 @@
   font-size: 14px;
   font-weight: 600;
   padding-top: 0;
-  color: var(--cor);
+  color: #fff;
   transition: padding 0.8s var(--ease);
 }
 .painel__cta span {
   display: inline-block;
+  color: var(--cor);
   transition: transform 0.4s var(--ease);
 }
 .painel:hover .painel__cta span {
@@ -255,12 +256,8 @@
 .paineis.tem-ativo .painel:not(.is-ativo) .painel__local {
   display: none;
 }
-.paineis.tem-ativo .painel:not(.is-ativo) .painel__logo {
-  height: 36px;
-}
-.painel__nome,
-.painel__logo {
-  transition: font-size 0.6s var(--ease), height 0.6s var(--ease);
+.painel__nome {
+  transition: font-size 0.6s var(--ease);
 }
 
 .vitrine__base {
