@@ -481,7 +481,7 @@
   border-top: 3px solid var(--cor);
   border-radius: 4px;
   padding: 16px 18px;
-  background: color-mix(in srgb, var(--pp-fundo-2) 70%, transparent);
+  background: var(--pp-fundo-2);
 }
 .pp-espacos h3 {
   font: 600 17px/1.2 var(--sans);
@@ -685,7 +685,7 @@
   border: 1px solid var(--pp-linha);
   border-radius: 6px;
   padding: clamp(22px, 2.4vw, 32px);
-  background: color-mix(in srgb, var(--pp-fundo-2) 60%, transparent);
+  background: var(--pp-fundo-2);
 }
 .pp-opcao.is-recomendada {
   border-color: var(--pp-acento);
@@ -1111,5 +1111,56 @@
   .pp-inc__fotos {
     flex: none;
     height: 62mm;
+  }
+}
+
+/* No PDF, nada de camadas semitransparentes: alguns leitores (inclusive o do app do Claude)
+   pintam essas camadas de rosa. As fotos de fundo são escurecidas com filtro, que sai opaco. */
+@media print {
+  .pp-capa::after,
+  .pp-final::after {
+    display: none;
+  }
+  .pp-capa__foto {
+    filter: brightness(0.38) saturate(0.85);
+  }
+  .pp-fundo,
+  .pp-final .pp-fundo {
+    opacity: 1;
+    filter: brightness(0.22) saturate(0.6);
+  }
+  .pp-barra,
+  .pp-aviso {
+    box-shadow: none;
+  }
+}
+/* Cores sólidas no PDF (mesmo tom das transparências da tela). */
+@media print {
+  .pp-corpo {
+    --pp-texto: #e6e2da;
+    --pp-texto-2: #a09e9b;
+    --pp-linha: #303238;
+  }
+  .pp-tema-vinho {
+    --pp-texto: #f5e8dd;
+    --pp-texto-2: #bd9c92;
+    --pp-linha: #682f15;
+  }
+  .pp-clara {
+    --pp-texto-2: var(--pp-clara-texto-2);
+    --pp-linha: #d5d1ca;
+  }
+  .pp-tema-vinho .pp-clara {
+    --pp-linha: #dbd4ca;
+  }
+  .pp-capa__sub,
+  .pp-passos__n {
+    opacity: 1;
+  }
+  .pp-passos__n {
+    color: #7a6431;
+  }
+  .pp-opcao.is-recomendada {
+    background: #1d1d22;
   }
 }
