@@ -207,7 +207,6 @@
 }
 .pp-titulo {
   font-size: clamp(40px, 6.4vw, 96px);
-  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
   max-width: 15ch;
 }
 .pp-h2 {
