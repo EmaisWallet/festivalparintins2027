@@ -13,8 +13,6 @@ export interface Experiencia {
   nome: string;
   /** Marca ou produto do Francês naquele evento. */
   marca: string;
-  /** Logo em versão clara, para fundo escuro (opcional). */
-  logo?: { src: string; w: number; h: number };
   local: string;
   quando: string;
   /** Frase curta que aparece embaixo do nome quando o painel abre. */
@@ -40,7 +38,6 @@ export const EXPERIENCIAS: Experiencia[] = [
     slug: 'parintins',
     nome: 'Festival de Parintins',
     marca: 'Camarote do Francês',
-    logo: { src: '/media/marca/logo-frances-negativo.png', w: 1133, h: 745 },
     local: 'Bumbódromo · Parintins, AM',
     quando: '25 a 27 de junho de 2027',
     punchline: 'Parintins não se assiste. Se sente na pele.',
@@ -57,7 +54,6 @@ export const EXPERIENCIAS: Experiencia[] = [
     slug: 'global-hospitality',
     nome: 'Carnaval do Rio',
     marca: 'Global Hospitality',
-    logo: { src: '/media/marca/logo-global-hospitality.png', w: 799, h: 346 },
     local: 'Marquês de Sapucaí · Setor 9',
     quando: 'Carnaval 2027',
     punchline: 'Celebrar é global.',
