@@ -21,7 +21,8 @@
   --linha-clara: rgba(244, 239, 230, 0.16);
   --linha-escura: rgba(20, 22, 28, 0.14);
 
-  --serif: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
+  /* Títulos: DM Serif Display (escolhida pelo Leonardo em dez/2026: elegante e fácil de ler). */
+  --serif: 'DM Serif Display', Georgia, 'Times New Roman', serif;
   --sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --gutter: clamp(20px, 5vw, 64px);
@@ -102,7 +103,6 @@ h2,
 h3 {
   font-family: var(--serif);
   font-weight: 400;
-  font-variation-settings: 'SOFT' 50, 'WONK' 0;
   letter-spacing: -0.015em;
   line-height: 1.02;
   margin: 0;
@@ -111,7 +111,6 @@ h3 {
 
 h1 {
   font-size: clamp(44px, 8.2vw, 128px);
-  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
 }
 h2 {
   font-size: clamp(36px, 5.6vw, 84px);
@@ -124,7 +123,6 @@ h3 {
 h1 em,
 h2 em {
   font-style: italic;
-  font-variation-settings: 'SOFT' 100, 'WONK' 1;
 }
 
 .olho {
@@ -218,7 +216,7 @@ sup.nota a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px var(--gutter);
+  padding: 10px var(--gutter);
   transition: background 0.4s var(--ease), backdrop-filter 0.4s var(--ease), transform 0.4s var(--ease);
 }
 .topo.is-solid {
@@ -227,8 +225,18 @@ sup.nota a {
   backdrop-filter: blur(14px);
 }
 .topo__marca img {
-  height: 38px;
+  height: 52px;
   width: auto;
+  transition: height 0.4s var(--ease);
+}
+.topo.is-solid .topo__marca img {
+  height: 44px;
+}
+@media (max-width: 600px) {
+  .topo__marca img,
+  .topo.is-solid .topo__marca img {
+    height: 42px;
+  }
 }
 .topo__nav {
   display: flex;
@@ -1196,5 +1204,115 @@ h1 .quebra {
   .revela {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ---------- Seletor de idioma (PT · EN · FR) ---------- */
+
+.idioma {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--linha-clara);
+  border-radius: 999px;
+  background: rgba(11, 14, 23, 0.35);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.idioma__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px 4px 4px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto-claro-2);
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  opacity: 0.62;
+  transition: opacity 0.2s, background 0.25s var(--ease), color 0.2s;
+}
+.idioma__btn:hover {
+  opacity: 1;
+}
+.idioma__btn.is-on {
+  opacity: 1;
+  background: rgba(244, 239, 230, 0.14);
+  color: var(--algodao);
+}
+.idioma__btn:focus-visible {
+  outline: 2px solid var(--algodao);
+  outline-offset: 1px;
+}
+.idioma__bandeira {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+  transition: transform 0.25s var(--ease);
+}
+.idioma__btn.is-on .idioma__bandeira {
+  box-shadow: 0 0 0 2px var(--algodao);
+}
+.idioma__btn:hover .idioma__bandeira {
+  transform: scale(1.08);
+}
+.idioma__bandeira svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 860px) {
+  .topo__nav {
+    gap: 14px;
+  }
+  .idioma__sigla {
+    display: none;
+  }
+  .idioma__btn {
+    padding: 4px;
+  }
+}
+@media (max-width: 420px) {
+  .idioma__bandeira {
+    width: 20px;
+    height: 20px;
+  }
+  .idioma__btn {
+    padding: 3px;
+  }
+}
+
+/* Troca de idioma: o texto esmaece e volta, sem recarregar a página. */
+main,
+.rodape,
+.topo__nav > a {
+  transition: opacity 0.16s ease;
+}
+.idioma-trocando main,
+.idioma-trocando .rodape,
+.idioma-trocando .topo__nav > a {
+  opacity: 0.25;
+}
+.idioma-carregando body {
+  opacity: 0;
+}
+/* Parintins no celular: o cabeçalho tem "Os dois bois" e as bandeiras; o WhatsApp fica no botão flutuante. */
+@media (max-width: 600px) {
+  .topo--parintins .topo__nav .btn--compacto {
+    display: none;
+  }
+  .topo__nav a:not(.btn) {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 380px) {
+  .topo--hub .topo__nav .btn--compacto {
+    padding: 0 14px;
   }
 }

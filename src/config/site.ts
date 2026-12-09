@@ -6,9 +6,9 @@
 /**
  * Número de WhatsApp comercial do Francês, só dígitos, com DDI e DDD.
  * Ex.: 5521999999999
- * PLACEHOLDER: enquanto estiver com "X", os botões mostram um aviso em vez de abrir o WhatsApp.
+ * Se voltar a ter "X" (placeholder), os botões mostram um aviso em vez de abrir o WhatsApp.
  */
-export const WHATSAPP_NUMBER = '55XXXXXXXXXXX';
+export const WHATSAPP_NUMBER = '5521981254099';
 
 export const isWhatsAppConfigured = () => /^\d{12,13}$/.test(WHATSAPP_NUMBER);
 
@@ -19,9 +19,10 @@ export const WHATSAPP_TEMPLATE = 'Olá, Francês! Vi a apresentação {evento} e
 
 /** Como cada experiência aparece na mensagem ("Vi a apresentação ..."). */
 export const WHATSAPP_EVENTOS = {
-  hub: 'das experiências do Francês',
+  hub: 'da Experiences do Francês',
   parintins: 'do Camarote em Parintins 2027',
   global: 'do Global Hospitality no Carnaval 2027',
+  monaco: 'do GP de Mônaco 2027',
 } as const;
 export type EventoWhatsApp = keyof typeof WHATSAPP_EVENTOS;
 
@@ -34,6 +35,7 @@ export const WHATSAPP_ORIGENS = {
   'hub-abertura': ['hub', 'conhecer as experiências'],
   'hub-parintins': ['hub', 'o camarote no Festival de Parintins'],
   'hub-global': ['hub', 'o Global Hospitality no Carnaval do Rio'],
+  'hub-monaco': ['hub', 'o fim de semana VIP no GP de Mônaco'],
   'hub-portfolio': ['hub', 'conhecer o portfólio completo'],
   'hub-frances': ['hub', 'conversar sobre uma experiência para a minha empresa'],
   'hub-encerramento': ['hub', 'conversar sobre as experiências'],
@@ -45,6 +47,14 @@ export const WHATSAPP_ORIGENS = {
   'gh-marcas': ['global', 'personalizar o camarote para a minha marca'],
   'gh-encerramento': ['global', 'conversar sobre o camarote'],
   'gh-flutuante': ['global', 'saber mais sobre o camarote'],
+  // GP de Mônaco
+  'mc-abertura': ['monaco', 'garantir lugar no fim de semana VIP'],
+  'mc-experiencia': ['monaco', 'saber o que está incluído na experiência'],
+  'mc-dias': ['monaco', 'escolher os dias do fim de semana'],
+  'mc-frances': ['monaco', 'montar a viagem com a ajuda do Francês'],
+  'mc-grupos': ['monaco', 'levar um grupo ou convidados da minha empresa'],
+  'mc-encerramento': ['monaco', 'viver o GP de Mônaco'],
+  'mc-flutuante': ['monaco', 'saber mais sobre o GP de Mônaco'],
   // Parintins
   abertura: ['parintins', 'conhecer os camarotes'],
   'camarote-azul': ['parintins', 'o camarote azul (140 lugares)'],

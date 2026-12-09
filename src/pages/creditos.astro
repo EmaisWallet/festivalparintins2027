@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Rodape from '../components/Rodape.astro';
 import { lista, wmPagina } from '../data/imagens';
+import { listaMonaco } from '../data/imagens-monaco';
 ---
 
 <Base titulo="Créditos das imagens · Camarote do Francês" descricao="Créditos e licenças das fotografias usadas nesta apresentação.">
@@ -10,8 +11,9 @@ import { lista, wmPagina } from '../data/imagens';
       <p class="olho">Créditos</p>
       <h1 style="font-size:clamp(40px,6vw,88px)">Créditos das imagens</h1>
       <p class="lead">
-        As fotos do Festival vêm do Wikimedia Commons, com licenças livres que pedem atribuição. As fotos do camarote, da Kwati e os
-        vídeos são material próprio do projeto.
+        As fotos do Festival de Parintins e de Mônaco vêm do Wikimedia Commons, com licenças livres que pedem atribuição. As fotos
+        de Mônaco foram redimensionadas para o site. As fotos do camarote, da Kwati, do Alexis em Mônaco e os vídeos são material
+        próprio do projeto.
       </p>
       <table class="creditos">
         <thead>
@@ -21,12 +23,25 @@ import { lista, wmPagina } from '../data/imagens';
           {
             lista.map((f) => (
               <tr>
-                <td>
+                <td data-i18n-nao>
                   <a href={wmPagina(f.arquivo)} target="_blank" rel="noopener">
                     {f.arquivo.replace(/\.jpg$/i, '')}
                   </a>
                 </td>
-                <td>{f.autor}</td>
+                <td data-i18n-nao>{f.autor}</td>
+                <td>{f.licenca}</td>
+              </tr>
+            ))
+          }
+          {
+            listaMonaco.map((f) => (
+              <tr>
+                <td data-i18n-nao>
+                  <a href={wmPagina(f.arquivo)} target="_blank" rel="noopener">
+                    {f.arquivo.replace(/\.jpe?g$/i, '')}
+                  </a>
+                </td>
+                <td data-i18n-nao>{f.autor}</td>
                 <td>{f.licenca}</td>
               </tr>
             ))

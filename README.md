@@ -1,4 +1,4 @@
-# Experiências do Francês
+# Experiences do Francês
 
 Site-apresentação comercial das experiências de Alexis de Vaulx, o Francês. A entrada é um hub com os eventos em destaque; cada evento tem a sua página, e todos os botões levam ao WhatsApp do Francês. Sem preços.
 
@@ -31,7 +31,7 @@ npm run preview  # serve dist/ localmente
 
 Tudo o que muda com frequência fica em `src/config/site.ts`:
 
-- `WHATSAPP_NUMBER`: número do Francês com DDI e DDD, só dígitos (ex.: `5511999999999`). Enquanto for o placeholder `55XXXXXXXXXXX`, os botões mostram um aviso em vez de abrir o WhatsApp.
+- `WHATSAPP_NUMBER`: número do Francês com DDI e DDD, só dígitos (hoje: `5521981254099`). Com o placeholder `55XXXXXXXXXXX`, os botões mostram um aviso em vez de abrir o WhatsApp.
 - `WHATSAPP_TEMPLATE`, `WHATSAPP_EVENTOS` e `WHATSAPP_ORIGENS`: mensagem pré-preenchida, o evento e o interesse de cada botão. A mensagem leva uma referência da seção de origem, por exemplo `(ref: gh-marcas)`.
 - `EDICAO_TEXTO`: data mostrada no site. Hoje: 25, 26 e 27 de junho de 2027 (fonte g1).
 
@@ -53,3 +53,14 @@ Cada clique em WhatsApp envia o evento `whatsapp_click` (com `origem`) para `win
 - Global Hospitality: textos, citações, depoimentos, logo e fotos vêm da apresentação "Global Hospitality 2027" (PDF). As fotos são recortes do PDF comprimido e devem ser trocadas pelos originais. Fonte da marca: Montserrat, a mesma da apresentação. Para ligar o after movie, preencha `AFTER_MOVIE` na página.
 - O site não mostra preços, nem do camarote, nem da hospedagem.
 - A página está com `noindex`, porque é compartilhada só por link.
+
+## Idiomas (PT · EN · FR)
+
+O site é escrito em português. O seletor com bandeiras no cabeçalho troca o texto para inglês ou
+francês na própria página, sem recarregar (`src/scripts/idioma.ts`). As traduções ficam em
+`src/i18n/textos.json`, uma entrada por texto: `{ "pt": "...", "en": "...", "fr": "..." }`.
+Quando o texto tem marcação no meio (ex.: `<em>`), a tradução é uma lista com um trecho por pedaço.
+
+- Link já no idioma: `?lang=en` ou `?lang=fr` (a escolha também fica salva no navegador).
+- Mudou ou criou texto? Rode `npm run build && npm run i18n:verificar` para listar o que ficou sem tradução.
+- Para não traduzir um elemento (nome próprio, por exemplo), use o atributo `data-i18n-nao`.

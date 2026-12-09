@@ -1,0 +1,277 @@
+---
+import Base from '../../layouts/Base.astro';
+import WhatsIcon from '../../components/WhatsIcon.astro';
+import { FOTOS_MONACO as F } from '../../data/imagens-monaco';
+
+/**
+ * GP de Mônaco 2027 · fim de semana VIP com o Francês (4 a 6 de junho de 2027).
+ * Texto-base: briefing do Leonardo (dez/2026). Fotos do Alexis: edição 2025, melhoradas com IA (Real-ESRGAN).
+ * Fotos do circuito e da cidade: Wikimedia Commons, créditos em /creditos. Sem preços: tudo vai para o WhatsApp.
+ */
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const m = (f: string) => `${base}/media/monaco/${f}`;
+const src = (s: string) => base + s;
+
+const fontes = {
+  calendario: {
+    titulo: 'F1 reveals 2027 calendar as Monaco joins expanded sprint schedule (Autosport)',
+    url: 'https://www.autosport.com/f1/news/f1-reveals-2027-calendar-as-monaco-joins-expanded-sprint-schedule/10856277/',
+  },
+};
+
+const inclui = [
+  { t: 'Vista privilegiada', d: 'Um espaço único, selecionado pelo Francês, com vista para o circuito e para a cidade de Mônaco.' },
+  { t: 'Comidas e bebidas divinas', d: 'Gastronomia e bar à altura da Riviera, do primeiro treino à bandeirada final.' },
+  { t: 'Glamour e muita festa', d: 'O clima de Monte-Carlo no fim de semana mais disputado do ano.' },
+  { t: 'Um anfitrião da Côte d’Azur', d: 'Quem conhece cada esquina da Riviera cuida dos detalhes da sua viagem.' },
+];
+
+const dias = [
+  { dia: 'Sexta', data: '4 de junho', t: 'Os motores acordam', d: 'Treino livre e a classificação para a corrida sprint.' },
+  { dia: 'Sábado', data: '5 de junho', t: 'Sprint e classificação', d: 'A primeira corrida sprint da história de Mônaco e a disputa pelo grid de domingo.' },
+  { dia: 'Domingo', data: '6 de junho', t: 'O Grande Prêmio', d: 'A corrida mais glamourosa do calendário, nas ruas de Monte-Carlo.' },
+];
+---
+
+<Base
+  marca="monaco"
+  titulo="GP de Mônaco 2027 · Fim de semana VIP · Experiences do Francês"
+  descricao="4, 5 e 6 de junho de 2027: um espaço único com vista para o circuito e a cidade de Mônaco, comidas e bebidas divinas, glamour e muita festa. Com o Francês."
+  imagem="/media/monaco/porto-circuito.jpg"
+>
+  <!-- ABERTURA -->
+  <section class="mc-abertura" data-abertura aria-labelledby="mc-titulo">
+    <div class="mc-abertura__midia" aria-hidden="true">
+      <img src={src(F.portoCircuito.src)} alt="" fetchpriority="high" width="2400" height="1600" />
+    </div>
+    <span class="mc-rastro" aria-hidden="true"></span>
+    <div class="wrap mc-abertura__conteudo">
+      <p class="mc-olho revela">Fórmula 1 · Grande Prêmio de Mônaco</p>
+      <h1 id="mc-titulo" class="mc-titulo revela" data-atraso="1">A velocidade <em>encontra a Riviera.</em></h1>
+      <p class="mc-datas revela" data-atraso="1">
+        <span>4</span><span>5</span><span>6</span><b>de junho de 2027</b>
+      </p>
+      <p class="mc-lead revela" data-atraso="2">
+        A Experiences do Francês selecionou para você um espaço único com vista privilegiada para o circuito e a cidade de Mônaco,
+        comidas e bebidas divinas, glamour e muita festa.
+      </p>
+      <div class="acoes revela" data-atraso="3">
+        <a class="btn mc-btn" data-wa="mc-abertura" href="#contato"><WhatsIcon /> Quero meu lugar em Mônaco</a>
+        <a class="btn mc-btn--linha" href="#experiencia">Ver a experiência</a>
+      </div>
+    </div>
+    <a class="mc-rolar" href="#palco" aria-label="Rolar para o circuito"><span></span></a>
+  </section>
+
+  <!-- O PALCO: VELOCIDADE NA PAISAGEM -->
+  <section class="mc-secao mc-secao--palco" id="palco" aria-labelledby="mc-palco">
+    <div class="wrap mc-palco">
+      <div>
+        <p class="mc-faixa revela">O circuito</p>
+        <h2 id="mc-palco" class="mc-h2 revela" data-atraso="1">Quase 300 km/h <em>entre iates e palácios.</em></h2>
+      </div>
+      <div>
+        <p class="mc-lead revela" data-atraso="2">
+          Não existe outra corrida assim. Os carros cruzam as ruas de Monte-Carlo, passam em frente ao Cassino, mergulham no túnel e
+          saem colados ao porto, onde os iates viram camarote.
+        </p>
+        <p class="revela" data-atraso="2">
+          Em 2027, Mônaco recebe pela primeira vez uma corrida sprint<sup class="nota"><a href="#fontes-mc">1</a></sup>: são duas
+          largadas no mesmo fim de semana, de 4 a 6 de junho.
+        </p>
+      </div>
+    </div>
+
+    <div class="mc-velocidade">
+      <figure class="mc-foto mc-foto--grande revela">
+        <img src={src(F.curvaDupla.src)} alt={F.curvaDupla.alt} loading="lazy" width="2400" height="1600" />
+      </figure>
+      <figure class="mc-foto revela" data-atraso="1">
+        <img src={src(F.chuva.src)} alt={F.chuva.alt} loading="lazy" width="2400" height="1600" />
+      </figure>
+      <figure class="mc-foto revela" data-atraso="2">
+        <img src={src(F.tunel.src)} alt={F.tunel.alt} loading="lazy" width="2400" height="1712" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- FAIXA: A RIVIERA -->
+  <section class="mc-faixa-foto" aria-label="O porto de Mônaco">
+    <img src={src(F.portHercule.src)} alt={F.portHercule.alt} loading="lazy" width="2400" height="1483" />
+    <div class="wrap">
+      <p class="mc-citacao revela">Um fim de semana <em>que não se repete.</em></p>
+    </div>
+  </section>
+
+  <!-- A EXPERIÊNCIA -->
+  <section class="mc-secao mc-secao--clara" id="experiencia" aria-labelledby="mc-exp">
+    <div class="wrap mc-exp">
+      <div class="mc-exp__texto">
+        <p class="mc-faixa revela">O fim de semana VIP</p>
+        <h2 id="mc-exp" class="mc-h2 revela" data-atraso="1">Luxo, emoção <em>e a melhor vista da festa.</em></h2>
+        <p class="mc-lead revela" data-atraso="2">
+          Aproveite toda a emoção e desfrute de um luxuoso fim de semana VIP no Principado.
+        </p>
+        <ul class="mc-inclui">
+          {
+            inclui.map((i, k) => (
+              <li class="revela" data-atraso={String(k % 3)}>
+                <b>{String(k + 1).padStart(2, '0')}</b>
+                <div>
+                  <h3>{i.t}</h3>
+                  <p>{i.d}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="acoes revela">
+          <a class="btn mc-btn" data-wa="mc-experiencia" href="#contato"><WhatsIcon /> Saber o que está incluído</a>
+        </div>
+      </div>
+      <div class="mc-exp__fotos">
+        <figure class="mc-foto mc-foto--alta revela">
+          <img src={m('mesa-terraco.jpg')} alt="Terraço com mesas postas, arranjos de rosas e o mar de Mônaco ao fundo" loading="lazy" width="1800" height="2250" />
+        </figure>
+        <figure class="mc-foto revela" data-atraso="1">
+          <img src={m('convidados-cassino.jpg')} alt="Alexis de Vaulx e uma convidada no terraço da Casino Square, com o Cassino de Monte-Carlo ao fundo" loading="lazy" width="2000" height="2000" />
+        </figure>
+        <figure class="mc-foto revela" data-atraso="2">
+          <img src={m('credenciais.jpg')} alt="Credenciais e cordões do Grande Prêmio de Mônaco sobre uma mesa" loading="lazy" width="1600" height="1600" />
+        </figure>
+        <figure class="mc-foto mc-foto--larga revela" data-atraso="1">
+          <img src={m('terraco-cassino.jpg')} alt="Convidados no terraço da Casino Square, ao lado do Hôtel de Paris, durante o Grande Prêmio" loading="lazy" width="1800" height="2250" />
+        </figure>
+        <p class="mc-legenda">Fotos do Francês com convidados no Grande Prêmio de 2025.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- O ANFITRIÃO + VÍDEO -->
+  <section class="mc-secao" id="frances" aria-labelledby="mc-frances">
+    <div class="wrap mc-anfitriao">
+      <div class="mc-reel revela">
+        <video
+          data-src={m('reel-alexis.mp4')}
+          poster={m('reel-alexis.jpg')}
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-label="Vídeo de divulgação do Francês em Mônaco: iates, champagne e convidados na Riviera"
+        ></video>
+        <button class="mc-reel__som" type="button" data-som aria-pressed="false">Ativar som</button>
+      </div>
+      <div>
+        <p class="mc-faixa revela">Quem leva você</p>
+        <h2 id="mc-frances" class="mc-h2 revela" data-atraso="1">Alexis de Vaulx, <em>o Francês da Riviera.</em></h2>
+        <p class="mc-lead revela" data-atraso="2">
+          Você ainda conta com a experiência de quem viveu 24 anos pela Côte d’Azur e é Embaixador da Côte d’Azur no Brasil desde
+          2010.
+        </p>
+        <p class="revela" data-atraso="2">
+          É ele quem escolhe o lugar, cuida dos detalhes e recebe cada convidado. Do primeiro oi no WhatsApp ao brinde de domingo, a
+          conversa é sempre direto com o Francês.
+        </p>
+        <div class="acoes revela" data-atraso="3">
+          <a class="btn mc-btn" data-wa="mc-frances" href="#contato"><WhatsIcon /> Montar a viagem com o Francês</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OS TRÊS DIAS -->
+  <section class="mc-secao mc-secao--escura" id="dias" aria-labelledby="mc-dias">
+    <div class="wrap">
+      <p class="mc-faixa revela">4, 5 e 6 de junho de 2027</p>
+      <h2 id="mc-dias" class="mc-h2 revela" data-atraso="1">Três dias <em>de pura adrenalina.</em></h2>
+      <ol class="mc-dias">
+        {
+          dias.map((d, i) => (
+            <li class="revela" data-atraso={String(i)}>
+              <span class="mc-dias__dia">{d.dia}</span>
+              <span class="mc-dias__data">{d.data}</span>
+              <h3>{d.t}</h3>
+              <p>{d.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mc-nota">Formato do fim de semana conforme o calendário 2027 da Fórmula 1<sup class="nota"><a href="#fontes-mc">1</a></sup>. Horários oficiais saem mais perto da prova.</p>
+      <div class="acoes">
+        <a class="btn mc-btn--linha" data-wa="mc-dias" href="#contato"><WhatsIcon /> Escolher meus dias</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- A RIVIERA EM FESTA -->
+  <section class="mc-secao" aria-labelledby="mc-festa">
+    <div class="wrap">
+      <p class="mc-faixa revela">Glamour</p>
+      <h2 id="mc-festa" class="mc-h2 revela" data-atraso="1">A Riviera inteira <em>em clima de festa.</em></h2>
+    </div>
+    <div class="wrap mc-festa">
+      <figure class="mc-foto revela">
+        <img src={src(F.iatesTorcida.src)} alt={F.iatesTorcida.alt} loading="lazy" width="2400" height="1600" />
+      </figure>
+      <figure class="mc-foto revela" data-atraso="1">
+        <img src={src(F.arquibancadaPorto.src)} alt={F.arquibancadaPorto.alt} loading="lazy" width="2400" height="1597" />
+      </figure>
+    </div>
+    <div class="wrap">
+      <p class="mc-lead revela">
+        Para casais, amigos ou convidados da sua empresa: o Francês monta o fim de semana do seu grupo.
+      </p>
+      <div class="acoes revela" data-atraso="1">
+        <a class="btn mc-btn" data-wa="mc-grupos" href="#contato"><WhatsIcon /> Levar um grupo a Mônaco</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONVERSA -->
+  <section class="mc-final" id="contato" aria-labelledby="mc-final">
+    <div class="mc-final__fundo" aria-hidden="true">
+      <img src={src(F.tunel.src)} alt="" loading="lazy" width="2400" height="1712" />
+    </div>
+    <div class="wrap">
+      <p class="mc-olho revela">GP de Mônaco · 4, 5 e 6 de junho de 2027</p>
+      <h2 id="mc-final" class="mc-titulo mc-titulo--final revela" data-atraso="1">Venha viver <em>o extraordinário.</em></h2>
+      <p class="mc-lead revela" data-atraso="2">Disponibilidade e condições direto com o Francês, pelo WhatsApp.</p>
+      <div class="acoes revela" data-atraso="3">
+        <a class="btn mc-btn" data-wa="mc-encerramento" href="#contato"><WhatsIcon /> Falar com o Francês</a>
+        <a class="btn mc-btn--linha" href={base + '/'}>Ver outras experiências</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="rodape mc-rodape" slot="rodape">
+    <div class="wrap rodape__grade">
+      <div>
+        <h4>GP de Mônaco 2027 · Experiences do Francês</h4>
+        <p>Circuito de Monte-Carlo · Principado de Mônaco</p>
+        <p><a href={base + '/'}>Todas as experiências do Francês</a> · <a href={base + '/creditos'}>Créditos das imagens</a></p>
+      </div>
+      <div id="fontes-mc">
+        <h4>Fontes dos dados</h4>
+        <ol>
+          <li><a href={fontes.calendario.url} target="_blank" rel="noopener">{fontes.calendario.titulo}</a></li>
+        </ol>
+        <p>Fotos do circuito e da cidade: Wikimedia Commons, com licenças livres. Fotos e vídeo do Francês: material próprio.</p>
+      </div>
+    </div>
+  </footer>
+</Base>
+
+<script>
+  // Botão de som do vídeo do Francês.
+  const botao = document.querySelector<HTMLButtonElement>('[data-som]');
+  const video = botao?.parentElement?.querySelector('video');
+  botao?.addEventListener('click', () => {
+    if (!video) return;
+    if (!video.src) video.src = video.dataset.src!;
+    video.muted = !video.muted;
+    if (!video.muted) video.play().catch(() => {});
+    botao.textContent = video.muted ? 'Ativar som' : 'Desativar som';
+    botao.setAttribute('aria-pressed', String(!video.muted));
+  });
+</script>

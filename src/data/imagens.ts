@@ -2,7 +2,9 @@ import { createHash } from 'node:crypto';
 
 /**
  * Fotos do Festival com licença livre, hospedadas no Wikimedia Commons.
- * O site carrega direto do servidor do Wikimedia (tamanhos padrão de miniatura).
+ * O site carrega direto do servidor do Wikimedia (tamanhos padrão de miniatura: 500 a 3840 px).
+ * Todos os originais têm 2520 px ou mais de largura (conferido em 2026-12-04), então
+ * o navegador pode pedir até 3840 px em telas retina sem a miniatura falhar.
  * Créditos exigidos pela licença aparecem na página /creditos.
  */
 export interface FotoWM {
@@ -15,7 +17,7 @@ export interface FotoWM {
 
 const enc = (s: string) => encodeURIComponent(s).replace(/%2C/g, ',').replace(/%28/g, '(').replace(/%29/g, ')');
 
-export const wmUrl = (arquivo: string, largura: 500 | 960 | 1920) => {
+export const wmUrl = (arquivo: string, largura: 500 | 960 | 1280 | 1920 | 3840) => {
   const fn = arquivo.replace(/ /g, '_');
   const h = createHash('md5').update(fn).digest('hex');
   const e = enc(fn);
@@ -26,7 +28,7 @@ export const wmPagina = (arquivo: string) =>
   `https://commons.wikimedia.org/wiki/File:${enc(arquivo.replace(/ /g, '_'))}`;
 
 export const wmSrcset = (arquivo: string) =>
-  `${wmUrl(arquivo, 500)} 500w, ${wmUrl(arquivo, 960)} 960w, ${wmUrl(arquivo, 1920)} 1920w`;
+  [500, 960, 1280, 1920, 3840].map((w) => `${wmUrl(arquivo, w as 500)} ${w}w`).join(', ');
 
 const MINC = 'Ministério da Cultura';
 

@@ -7,6 +7,7 @@ import {
   isWhatsAppConfigured,
   type OrigemWhatsApp,
 } from '../config/site';
+import { t } from './idioma';
 
 const CHAVE_VENDEDOR = 'cf-vendedor';
 
@@ -26,8 +27,9 @@ function lerVendedor(): string | null {
 
 export function montarMensagem(origem: OrigemWhatsApp, vendedor: string | null): string {
   const [evento, interesse] = WHATSAPP_ORIGENS[origem] ?? WHATSAPP_ORIGENS['hub-flutuante'];
-  let msg = WHATSAPP_TEMPLATE.replace('{evento}', WHATSAPP_EVENTOS[evento]).replace('{interesse}', interesse);
-  if (vendedor) msg += `\nIndicação: ${vendedor}`;
+  // A mensagem sai no idioma em que a pessoa está lendo o site.
+  let msg = t(WHATSAPP_TEMPLATE).replace('{evento}', t(WHATSAPP_EVENTOS[evento])).replace('{interesse}', t(interesse));
+  if (vendedor) msg += `\n${t('Indicação:')} ${vendedor}`;
   msg += `\n(ref: ${origem})`;
   return msg;
 }
@@ -63,7 +65,12 @@ export function iniciarWhatsApp() {
   const vendedor = lerVendedor();
   const configurado = isWhatsAppConfigured();
 
-  document.querySelectorAll<HTMLAnchorElement>('[data-wa]').forEach((a) => {
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-wa]');
+  const atualizar = () =>
+    links.forEach((a) => (a.href = montarLink((a.dataset.wa || 'hub-flutuante') as OrigemWhatsApp, vendedor)));
+  document.addEventListener('idioma', atualizar);
+
+  links.forEach((a) => {
     const origem = (a.dataset.wa || 'hub-flutuante') as OrigemWhatsApp;
     a.href = montarLink(origem, vendedor);
     a.target = '_blank';

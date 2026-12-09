@@ -13,8 +13,6 @@ export interface Experiencia {
   nome: string;
   /** Marca ou produto do Francês naquele evento. */
   marca: string;
-  /** Logo em versão clara, para fundo escuro (opcional). */
-  logo?: { src: string; w: number; h: number };
   local: string;
   quando: string;
   /** Frase curta que aparece embaixo do nome quando o painel abre. */
@@ -40,10 +38,9 @@ export const EXPERIENCIAS: Experiencia[] = [
     slug: 'parintins',
     nome: 'Festival de Parintins',
     marca: 'Camarote do Francês',
-    logo: { src: '/media/marca/logo-frances-negativo.png', w: 1133, h: 745 },
     local: 'Bumbódromo · Parintins, AM',
     quando: '25 a 27 de junho de 2027',
-    punchline: 'Parintins não se assiste. Se vive por dentro.',
+    punchline: 'Parintins não se assiste. Se sente na pele.',
     resumo: 'Dois camarotes no nível da arena do Bumbódromo, com hospedagem à beira do lago.',
     capa: '/media/festival/arena-2024.jpg',
     capaAlt: 'Arena do Bumbódromo lotada durante o Festival de Parintins',
@@ -57,7 +54,6 @@ export const EXPERIENCIAS: Experiencia[] = [
     slug: 'global-hospitality',
     nome: 'Carnaval do Rio',
     marca: 'Global Hospitality',
-    logo: { src: '/media/marca/logo-global-hospitality.png', w: 799, h: 346 },
     local: 'Marquês de Sapucaí · Setor 9',
     quando: 'Carnaval 2027',
     punchline: 'Celebrar é global.',
@@ -69,6 +65,22 @@ export const EXPERIENCIAS: Experiencia[] = [
     destaque: true,
     status: 'ativa',
     whatsapp: 'hub-global',
+  },
+  {
+    slug: 'monaco',
+    nome: 'GP de Mônaco',
+    marca: 'Fórmula 1 · Fim de semana VIP',
+    local: 'Monte-Carlo · Mônaco',
+    quando: '4 a 6 de junho de 2027',
+    punchline: 'Velocidade, glamour e a Riviera aos seus pés.',
+    resumo: 'Um fim de semana VIP com vista para o circuito e a cidade, comidas e bebidas divinas e muita festa.',
+    capa: '/media/monaco/porto-circuito.jpg',
+    capaAlt: 'Vista do alto do porto de Mônaco com iates, arquibancadas e o circuito de Fórmula 1',
+    sequencia: ['/media/monaco/porto-circuito.jpg', '/media/monaco/curva-dupla.jpg', '/media/monaco/convidados-cassino.jpg', '/media/monaco/iates-torcida.jpg'],
+    cor: '#e4343c',
+    destaque: true,
+    status: 'ativa',
+    whatsapp: 'hub-monaco',
   },
 ];
 

@@ -12,16 +12,16 @@ const LIMITE_PORTFOLIO = 6;
 
 <Base
   marca="hub"
-  titulo="Experiências do Francês · Parintins, Carnaval do Rio e mais"
-  descricao="Os camarotes e experiências de Alexis de Vaulx, o Francês: Festival de Parintins, Global Hospitality na Sapucaí e o que vem por aí."
+  titulo="Experiences do Francês · Parintins, Carnaval do Rio, GP de Mônaco e mais"
+  descricao="Os camarotes e experiências de Alexis de Vaulx, o Francês: Festival de Parintins, Global Hospitality na Sapucaí, GP de Mônaco e o que vem por aí."
   imagem="/media/global/parede-logo.jpg"
 >
   <!-- VITRINE: os eventos em destaque -->
   <section class="vitrine" id="experiencias" data-abertura aria-labelledby="titulo-vitrine">
     <div class="vitrine__topo wrap">
       <div>
-        <p class="olho revela">Experiências do Francês</p>
-        <h1 id="titulo-vitrine" class="revela" data-atraso="1">Os grandes palcos do Brasil, <em>vividos de dentro.</em></h1>
+        <p class="olho revela">Experiences do Francês</p>
+        <h1 id="titulo-vitrine" class="revela" data-atraso="1">Os grandes palcos, <em>vividos de dentro.</em></h1>
       </div>
       <p class="vitrine__dica revela" data-atraso="2" aria-hidden="true">
         <span class="so-hover">Passe o mouse para abrir · clique para entrar</span>
@@ -46,7 +46,6 @@ const LIMITE_PORTFOLIO = 6;
             </div>
             <div class="painel__info">
               <span class="painel__num">{num(i)}</span>
-              {e.logo && <img class="painel__logo" src={base + e.logo.src} alt={e.marca} width={e.logo.w} height={e.logo.h} />}
               <span class="painel__local">
                 {e.local} · {e.quando}
               </span>
@@ -79,7 +78,7 @@ const LIMITE_PORTFOLIO = 6;
           <h2 id="titulo-portfolio" class="revela" data-atraso="1">Cada evento, <em>um palco diferente.</em></h2>
         </div>
         <p class="lead revela" data-atraso="2">
-          Do Bumbódromo à Sapucaí, o mesmo jeito de receber: lugar privilegiado, serviço completo e atendimento direto com o Francês.
+          Do Bumbódromo à Sapucaí e às ruas de Monte-Carlo, o mesmo jeito de receber: lugar privilegiado, serviço completo e atendimento direto com o Francês.
         </p>
       </div>
 
@@ -146,7 +145,7 @@ const LIMITE_PORTFOLIO = 6;
         <p class="lead revela" data-atraso="2">
           Nascido em Limoges, na França, Alexis está no Brasil há cerca de duas décadas organizando eventos ligados à cultura e ao
           entretenimento<sup class="nota"><a href="#fontes-hub">1</a></sup>. Hoje, o que ele faz é simples de dizer e difícil de copiar:
-          colocar os convidados no melhor lugar das maiores festas do país.
+          colocar os convidados no melhor lugar das maiores festas do Brasil e do mundo.
         </p>
         <ul class="frances__fatos">
           <li class="revela">
@@ -162,6 +161,10 @@ const LIMITE_PORTFOLIO = 6;
           <li class="revela" data-atraso="2">
             <b>Festival de Parintins</b>
             <span>Chega ao Bumbódromo com o Camarote do Francês, em parceria com a Amazon Best.</span>
+          </li>
+          <li class="revela" data-atraso="3">
+            <b>Côte d’Azur</b>
+            <span>Viveu 24 anos pela Côte d’Azur e é Embaixador da Côte d’Azur no Brasil desde 2010. Leva convidados ao GP de Mônaco.</span>
           </li>
         </ul>
       </div>
@@ -195,7 +198,7 @@ const LIMITE_PORTFOLIO = 6;
       <img src={base + '/media/global/parede-logo.jpg'} alt="" loading="lazy" />
     </div>
     <div class="wrap">
-      <p class="olho revela" style="justify-content:center">Parintins · Carnaval do Rio · e o que vem por aí</p>
+      <p class="olho revela" style="justify-content:center">Parintins · Carnaval do Rio · Mônaco · e o que vem por aí</p>
       <h2 id="titulo-final" class="revela" data-atraso="1">Escolha o palco. <em>O resto é com o Francês.</em></h2>
       <p class="lead revela" data-atraso="2">Disponibilidade e condições de cada experiência direto com ele, pelo WhatsApp.</p>
       <div class="acoes revela" data-atraso="3">
@@ -207,7 +210,7 @@ const LIMITE_PORTFOLIO = 6;
   <footer class="rodape" slot="rodape">
     <div class="wrap rodape__grade">
       <div>
-        <h4>Experiências do Francês</h4>
+        <h4>Experiences do Francês</h4>
         <p>
           {
             PORTFOLIO.filter((e) => e.status === 'ativa').map((e, i) => (
