@@ -1,0 +1,611 @@
+/* ==========================================================================
+   Camarote Índia-Brasil · 80 anos de relações diplomáticas · Carnaval 2028
+   Noite azul-marinho (a roda da bandeira indiana), açafrão, verde e o dourado do selo dos 80 anos.
+   Em hindi, os textos usam Noto Sans/Serif Devanagari (importadas só nesta página).
+   ========================================================================== */
+
+.tema-india {
+  --in-noite: #07122b;
+  --in-noite-2: #0d1c42;
+  --in-marfim: #fbf6ec;
+  --in-tinta: #121a2e;
+  --in-acafrao: #ff9933;
+  --in-acafrao-2: #e07a12;
+  --in-verde: #138808;
+  --in-verde-br: #009c3b;
+  --in-ouro: #f2c24f;
+  --palha: var(--in-acafrao);
+  --texto-claro: rgba(251, 246, 236, 0.94);
+  --texto-claro-2: rgba(251, 246, 236, 0.7);
+  --linha-clara: rgba(251, 246, 236, 0.16);
+
+  background: var(--in-noite);
+}
+.tema-india .topo.is-solid {
+  background: rgba(7, 18, 43, 0.86);
+}
+.tema-india .topo__marca img {
+  height: 46px;
+}
+.tema-india h1 em,
+.tema-india h2 em {
+  color: var(--in-acafrao);
+}
+.tema-india .secao--clara {
+  background: var(--in-marfim);
+}
+.tema-india .secao--clara h2 em {
+  color: var(--in-acafrao-2);
+}
+.tema-india .secao--clara .olho {
+  color: #b35c00;
+}
+
+/* Hindi: Devanagari com fontes próprias, sem itálico nem caixa-alta. */
+html[lang='hi'] .tema-india {
+  font-family: 'Noto Sans Devanagari', var(--sans);
+}
+html[lang='hi'] .tema-india :is(h1, h2, h3, blockquote p) {
+  font-family: 'Noto Serif Devanagari', var(--serif);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+html[lang='hi'] .tema-india :is(h1, h2) em {
+  font-style: normal;
+}
+html[lang='hi'] .tema-india :is(.olho, .rodape h4, .in-ficha dt) {
+  letter-spacing: 0.04em;
+  font-size: 14px;
+}
+html[lang='hi'] .tema-india :is(.in-noites li, .in-contagem) {
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+html[lang='hi'] .tema-india h1 {
+  font-size: clamp(36px, 6vw, 92px);
+}
+
+
+/* No celular, o WhatsApp fica no botão flutuante: o cabeçalho tem só a volta, o selo e as bandeiras. */
+@media (max-width: 600px) {
+  .topo--india .topo__nav .btn--compacto {
+    display: none;
+  }
+}
+
+/* ---------- Botão ---------- */
+
+.in-btn {
+  background: var(--in-acafrao);
+  color: #1a0e00;
+}
+.in-btn:hover {
+  background: #ffad5c;
+}
+
+/* ---------- Abertura ---------- */
+
+.in-abertura {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 140px 0 56px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.in-abertura__midia {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.in-abertura__midia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 40%;
+}
+.in-abertura::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(7, 18, 43, 0.55) 0%, rgba(7, 18, 43, 0.15) 30%, rgba(7, 18, 43, 0.82) 72%, var(--in-noite) 100%),
+    linear-gradient(90deg, rgba(7, 18, 43, 0.82) 0%, rgba(7, 18, 43, 0.35) 45%, rgba(7, 18, 43, 0) 70%);
+}
+.in-abertura__grade {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 48px;
+}
+.in-abertura h1 {
+  max-width: 13ch;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+.in-abertura .lead {
+  max-width: 52ch;
+}
+.in-abertura__selo {
+  margin: 0;
+  width: clamp(160px, 18vw, 260px);
+  padding: 22px 22px 14px;
+  background: rgba(251, 246, 236, 0.94);
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+}
+.in-abertura__selo figcaption {
+  margin-top: 8px;
+  font: 600 13px/1 var(--sans);
+  letter-spacing: 0.22em;
+  color: var(--in-tinta);
+}
+.in-contagem {
+  margin-top: 48px;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  border-top: 1px solid var(--linha-clara);
+  padding-top: 20px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-claro-2);
+}
+.in-contagem[hidden] {
+  display: none;
+}
+.in-contagem strong {
+  font: 400 clamp(36px, 4vw, 56px)/1 var(--serif);
+  letter-spacing: 0;
+  color: var(--in-ouro);
+}
+@media (max-width: 760px) {
+  .in-abertura__grade {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .in-abertura__selo {
+    order: -1;
+    width: 132px;
+    padding: 14px 14px 10px;
+  }
+  .in-abertura__selo figcaption {
+    font-size: 11px;
+  }
+}
+
+/* ---------- 80 anos ---------- */
+
+.in-historia__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+.in-ano {
+  font: 400 clamp(96px, 16vw, 240px)/0.85 var(--serif);
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, var(--in-acafrao) 0 36%, var(--in-tinta) 36% 64%, var(--in-verde) 64%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.in-historia h2 {
+  max-width: 15ch;
+}
+.in-convergencia {
+  margin-top: clamp(64px, 9vw, 120px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+}
+.in-convergencia h3 {
+  margin-bottom: 24px;
+}
+.in-foruns,
+.in-setores {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.in-foruns li {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--linha-escura);
+  color: #2a2c33;
+}
+.in-foruns b {
+  font: 400 28px/1 var(--serif);
+  color: var(--in-tinta);
+}
+.in-setores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.in-setores li {
+  padding: 10px 18px;
+  border: 1px solid rgba(18, 26, 46, 0.2);
+  border-radius: 999px;
+  font-size: 15px;
+  color: var(--in-tinta);
+  background: #fff;
+}
+@media (max-width: 860px) {
+  .in-historia__grade,
+  .in-convergencia {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Linha do tempo ---------- */
+
+.in-tempo h2 {
+  max-width: 14ch;
+}
+.in-linha {
+  list-style: none;
+  margin: clamp(48px, 7vw, 88px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--linha-clara);
+}
+.in-linha li {
+  position: relative;
+  padding: 28px 18px 0 0;
+}
+.in-linha li::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--in-noite);
+  border: 1px solid var(--texto-claro-2);
+}
+.in-linha li.is-destaque::before {
+  background: var(--in-acafrao);
+  border-color: var(--in-acafrao);
+}
+.in-linha__ano {
+  display: block;
+  font: 400 clamp(24px, 2.2vw, 34px)/1 var(--serif);
+  color: var(--texto-claro);
+  margin-bottom: 12px;
+}
+.in-linha li.is-destaque .in-linha__ano {
+  color: var(--in-acafrao);
+}
+.in-linha p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--texto-claro-2);
+}
+@media (max-width: 1000px) {
+  .in-linha {
+    grid-template-columns: 1fr;
+    border-top: 0;
+    border-left: 1px solid var(--linha-clara);
+  }
+  .in-linha li {
+    padding: 0 0 28px 28px;
+  }
+  .in-linha li::before {
+    top: 8px;
+    left: -6px;
+  }
+}
+
+/* ---------- Diplomacia cultural ---------- */
+
+.in-cultura {
+  padding-top: 0;
+}
+.in-cultura__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+.in-foto {
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+}
+.in-cultura h2 {
+  max-width: 14ch;
+}
+@media (max-width: 860px) {
+  .in-cultura__grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- O camarote ---------- */
+
+.in-camarote__topo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: end;
+}
+.in-camarote h2 {
+  max-width: 14ch;
+}
+.in-galeria {
+  list-style: none;
+  margin: clamp(48px, 7vw, 88px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.in-galeria .foto {
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+}
+.in-galeria li:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.in-galeria li:first-child .foto {
+  aspect-ratio: auto;
+  height: 100%;
+}
+.in-galeria figcaption {
+  left: 14px;
+  bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: rgba(7, 18, 43, 0.62);
+  padding: 6px 10px;
+  border-radius: 999px;
+  text-shadow: none;
+}
+.in-nota {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #6b6d74;
+  max-width: none;
+}
+.tema-india .secao:not(.secao--clara) .in-nota {
+  color: var(--texto-claro-2);
+}
+.in-inclui {
+  margin-top: clamp(56px, 8vw, 96px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.in-inclui article {
+  background: #fff;
+  border-radius: 8px;
+  padding: 28px;
+  border-top: 4px solid var(--in-acafrao);
+}
+.in-inclui article:nth-child(2) {
+  border-top-color: var(--in-tinta);
+}
+.in-inclui article:nth-child(3) {
+  border-top-color: var(--in-verde);
+}
+.in-inclui h3 {
+  margin-bottom: 16px;
+}
+.in-inclui ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.in-inclui li {
+  padding: 10px 0;
+  border-top: 1px solid var(--linha-escura);
+  color: #2a2c33;
+}
+.in-noites {
+  margin-top: clamp(48px, 7vw, 80px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 32px;
+  border-radius: 8px;
+  background: var(--in-noite);
+  color: var(--texto-claro);
+}
+.in-noites h3 {
+  color: var(--texto-claro);
+  max-width: 14ch;
+}
+.in-noites ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 12px;
+}
+.in-noites li {
+  display: grid;
+  justify-items: center;
+  min-width: 76px;
+  padding: 12px 10px;
+  border: 1px solid var(--linha-clara);
+  border-radius: 8px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-claro-2);
+}
+.in-noites b {
+  font: 400 36px/1.1 var(--serif);
+  letter-spacing: 0;
+  color: var(--in-acafrao);
+}
+.in-camarote .acoes {
+  margin-top: 40px;
+}
+@media (max-width: 860px) {
+  .in-camarote__topo,
+  .in-inclui {
+    grid-template-columns: 1fr;
+  }
+  .in-galeria {
+    grid-template-columns: 1fr 1fr;
+  }
+  .in-galeria li:first-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .in-galeria li:first-child .foto {
+    aspect-ratio: 16 / 10;
+  }
+  .in-galeria li:last-child {
+    grid-column: 1 / -1;
+  }
+  .in-noites {
+    padding: 24px 20px;
+  }
+  .in-noites ol {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .in-noites li {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+/* ---------- Citação ---------- */
+
+.in-citacao blockquote {
+  margin: 0 auto;
+  max-width: 980px;
+  text-align: center;
+}
+.in-citacao blockquote p {
+  max-width: none;
+  font: 400 clamp(26px, 3vw, 44px)/1.25 var(--serif);
+  color: var(--texto-claro);
+}
+.in-citacao footer {
+  margin-top: 32px;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--texto-claro-2);
+}
+.in-citacao footer b {
+  font-weight: 600;
+  color: var(--in-acafrao);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Serviço ---------- */
+
+.in-servico__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: clamp(32px, 6vw, 96px);
+}
+.in-ficha {
+  margin: 0;
+}
+.in-ficha div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--linha-escura);
+}
+.in-ficha dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b35c00;
+  padding-top: 4px;
+}
+.in-ficha dd {
+  margin: 0;
+  font-size: 18px;
+  color: var(--in-tinta);
+}
+.in-ficha ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.in-servico .in-nota {
+  margin-top: 40px;
+}
+@media (max-width: 760px) {
+  .in-servico__grade {
+    grid-template-columns: 1fr;
+  }
+  .in-ficha div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+/* ---------- Encerramento ---------- */
+
+.in-final {
+  position: relative;
+  min-height: 88svh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 120px 0;
+}
+.in-final__fundo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.in-final__fundo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+}
+.in-final::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(7, 18, 43, 0.55), var(--in-noite) 80%);
+}
+.in-final__selo {
+  width: 150px;
+  margin: 0 auto 32px;
+  padding: 14px;
+  background: rgba(251, 246, 236, 0.94);
+  border-radius: 16px;
+}
+.in-final h2 {
+  max-width: 16ch;
+  margin: 0 auto;
+}
+.in-final .lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+.in-final .acoes {
+  justify-content: center;
+}

@@ -97,6 +97,22 @@ export const EXPERIENCIAS: Experiencia[] = [
     status: 'ativa',
     whatsapp: 'hub-feijoada',
   },
+  {
+    // Fica só no "Portfólio completo" (pedido do Francês, dez/2026): sem destaque na vitrine.
+    slug: 'india-brasil',
+    nome: 'Camarote Índia-Brasil',
+    marca: 'Global Hospitality · 80 anos Brasil–Índia',
+    local: 'Marquês de Sapucaí · Setor 9',
+    quando: 'Carnaval 2028',
+    punchline: '80 anos de amizade, celebrados na Sapucaí.',
+    resumo: 'Os 80 anos de relações diplomáticas entre Brasil e Índia celebrados num espaço exclusivo do Global Hospitality.',
+    capa: '/media/india/hero-party.jpg',
+    capaAlt: 'Convidados com trajes indianos e brasileiros aplaudindo o desfile no camarote',
+    cor: '#ff9933',
+    destaque: false,
+    status: 'ativa',
+    whatsapp: 'hub-india',
+  },
 ];
 
 export const DESTAQUES = EXPERIENCIAS.filter((e) => e.destaque);

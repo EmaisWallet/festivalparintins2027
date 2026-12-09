@@ -15,7 +15,9 @@ const { chromium } = await import('playwright').catch(() =>
 );
 
 const DIST = resolve('dist');
-const PAGINAS = ['/', '/parintins/', '/parintins/bois/', '/global-hospitality/', '/monaco/', '/feijoada/', '/creditos/'];
+const PAGINAS = ['/', '/parintins/', '/parintins/bois/', '/global-hospitality/', '/monaco/', '/feijoada/', '/india-brasil/', '/creditos/'];
+/** Páginas que também têm hindi. */
+const COM_HINDI = new Set(['/india-brasil/']);
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
 
 const server = createServer(async (req, res) => {
@@ -43,13 +45,14 @@ for (const p of PAGINAS) {
   await page.goto(base + p, { waitUntil: 'load' });
   await page.waitForFunction(() => window.__i18n);
   const blocos = await page.evaluate(() => window.__i18n.coletar());
+  const linguas = COM_HINDI.has(p) ? ['en', 'fr', 'hi'] : ['en', 'fr'];
   for (const b of blocos) {
     const e = dic.get(b.pt + '§' + b.partes.length) ?? dic.get(b.pt);
-    if (!e || !e.en || !e.fr) {
+    if (!e || linguas.some((l) => !e[l])) {
       if (!faltando.has(b.pt)) faltando.set(b.pt, { pt: b.pt, ...(b.partes.length > 1 ? { partes: b.partes } : {}), pagina: p });
       continue;
     }
-    for (const l of ['en', 'fr']) {
+    for (const l of linguas) {
       const n = Array.isArray(e[l]) ? e[l].length : 1;
       if (b.partes.length > 1 && n !== b.partes.length) partesErradas.push(`${l} [${n}≠${b.partes.length}] ${b.pt}`);
     }
