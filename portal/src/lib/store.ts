@@ -13,7 +13,20 @@ const FILE = path.join(process.cwd(), "data", "local", "store.json");
 
 async function read(): Promise<Store> {
   try {
-    return JSON.parse(await fs.readFile(FILE, "utf8")) as Store;
+    const store = JSON.parse(await fs.readFile(FILE, "utf8")) as Store;
+    // Traz para os dados locais o que entrou no seed depois (novas levas e peças), sem apagar nada.
+    for (const s of SEED.workspaces) {
+      const w = store.workspaces.find((x) => x.slug === s.slug);
+      if (!w) { store.workspaces.push(structuredClone(s)); continue; }
+      w.levas ??= [];
+      for (const l of s.levas) if (!w.levas.some((x) => x.id === l.id)) w.levas.push(l);
+      for (const p of s.pecas) {
+        const atual = w.pecas.find((x) => x.id === p.id);
+        if (!atual) w.pecas.push(structuredClone(p));
+        else atual.leva ??= p.leva;
+      }
+    }
+    return store;
   } catch {
     return structuredClone(SEED);
   }

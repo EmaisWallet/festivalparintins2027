@@ -1,4 +1,5 @@
 import type { Store, Workspace, Peca } from "@/lib/types";
+import { PECAS_V2 } from "./pecas-v2";
 
 // Dados iniciais do workspace Experiences do Francês.
 // Tudo aqui vem do projeto (peças produzidas, doc de estratégia, leitura do perfil).
@@ -10,7 +11,7 @@ const lam = (n: string) =>
 
 const criada = (em: string, nota?: string) => ({ em, por: "Agente de conteúdo", acao: "Criada", nota });
 
-const pecas: Peca[] = [
+const pecasV1: Peca[] = [
   {
     id: "rio-carrossel-ig", titulo: "5 curiosidades da Sapucaí", rede: "instagram", formato: "carrossel",
     formatoDetalhe: "Carrossel · 7 lâminas · 1080×1350", evento: "Sapucaí", pilar: "Cultura dos eventos",
@@ -73,6 +74,8 @@ const pecas: Peca[] = [
   },
 ];
 
+const pecas: Peca[] = [...PECAS_V2, ...pecasV1.map((p) => ({ ...p, leva: "v1" }))];
+
 const pauta = (id: string, data: string, rede: "instagram" | "linkedin", titulo: string, pecaId?: string, pilar?: string) =>
   ({ id, data, rede, titulo, pecaId, pilar, origem: "Calendário proposto (rodada 2)" });
 
@@ -116,6 +119,10 @@ const frances: Workspace = {
       id: "p_alexis_li", rede: "linkedin", handle: "Alexis de Vaulx (perfil)", tipo: "pessoal", status: "ativo",
       observacao: "Perfil pessoal do Alexis no LinkedIn: número de conexões ainda não medido.", medicoes: [],
     },
+  ],
+  levas: [
+    { id: "v2", nome: "Modelos novos", data: "2026-12-08", descricao: "Visual sem cara de IA: foto e legenda, bilhete do Alexis, detalhe, moldura, carrosséis mistos e Reel legendado." },
+    { id: "v1", nome: "Primeira leva", data: "2026-12-05", descricao: "Carrosséis de curiosidades, Reels com narração e documentos do LinkedIn." },
   ],
   pecas,
   pautas: [

@@ -33,6 +33,7 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginBottom: 10 }}>
               <span className={`tag ${p.rede}`}>{REDE[p.rede]}</span>
               <span className="tag">{p.evento}</span>
+              {p.leva ? <span className="tag">{ws.levas.find((l) => l.id === p.leva)?.nome}</span> : null}
               {p.pilar ? <span className="tag">{p.pilar}</span> : null}
               <span className={`pill ${p.status}`}>{STATUS_PECA[p.status]}</span>
             </div>

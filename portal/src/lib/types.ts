@@ -51,6 +51,7 @@ export interface Peca {
   rede: Rede;
   formato: "carrossel" | "reel" | "documento" | "imagem" | "story";
   formatoDetalhe: string;
+  leva?: string; // id da leva de produção (ver Workspace.levas)
   evento: string; // ex.: "Parintins", "Sapucaí"
   pilar?: string;
   status: StatusPeca;
@@ -122,6 +123,7 @@ export interface Workspace {
   regras: string[];
   usuarios: Usuario[];
   perfis: Perfil[];
+  levas: { id: string; nome: string; data: string; descricao: string }[];
   pecas: Peca[];
   pautas: Pauta[];
   referencias: Referencia[];

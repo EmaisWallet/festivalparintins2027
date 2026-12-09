@@ -27,4 +27,4 @@ export const STATUS_PECA: Record<StatusPeca, string> = {
   publicada: "Publicada",
 };
 export const REDE: Record<Rede, string> = { instagram: "Instagram", linkedin: "LinkedIn" };
-export const FORMATO: Record<string, string> = { carrossel: "Carrossel", reel: "Reel", documento: "Documento", imagem: "Imagem", story: "Story" };
+export const FORMATO: Record<string, string> = { carrossel: "Carrossel", reel: "Reel", documento: "Documento", imagem: "Post", story: "Story" };

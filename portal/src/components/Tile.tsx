@@ -15,7 +15,7 @@ export default function Tile({ p, base }: { p: Peca; base: string }) {
       <div className="thumb">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={capa(p)} alt="" loading="lazy" />
-        <span className="fmt">{p.formato === "reel" ? "▶ Reel" : p.formato === "documento" ? "PDF" : "Carrossel"}</span>
+        <span className="fmt">{p.formato === "reel" ? "▶ Reel" : p.formato === "documento" ? "PDF" : p.formato === "imagem" ? "Post" : "Carrossel"}</span>
         {imgs > 1 ? <span className="count">1/{imgs}</span> : null}
       </div>
       <div className="body">
