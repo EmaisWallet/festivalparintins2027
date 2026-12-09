@@ -53,3 +53,14 @@ Cada clique em WhatsApp envia o evento `whatsapp_click` (com `origem`) para `win
 - Global Hospitality: textos, citações, depoimentos, logo e fotos vêm da apresentação "Global Hospitality 2027" (PDF). As fotos são recortes do PDF comprimido e devem ser trocadas pelos originais. Fonte da marca: Montserrat, a mesma da apresentação. Para ligar o after movie, preencha `AFTER_MOVIE` na página.
 - O site não mostra preços, nem do camarote, nem da hospedagem.
 - A página está com `noindex`, porque é compartilhada só por link.
+
+## Idiomas (PT · EN · FR)
+
+O site é escrito em português. O seletor com bandeiras no cabeçalho troca o texto para inglês ou
+francês na própria página, sem recarregar (`src/scripts/idioma.ts`). As traduções ficam em
+`src/i18n/textos.json`, uma entrada por texto: `{ "pt": "...", "en": "...", "fr": "..." }`.
+Quando o texto tem marcação no meio (ex.: `<em>`), a tradução é uma lista com um trecho por pedaço.
+
+- Link já no idioma: `?lang=en` ou `?lang=fr` (a escolha também fica salva no navegador).
+- Mudou ou criou texto? Rode `npm run build && npm run i18n:verificar` para listar o que ficou sem tradução.
+- Para não traduzir um elemento (nome próprio, por exemplo), use o atributo `data-i18n-nao`.

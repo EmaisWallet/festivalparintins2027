@@ -393,6 +393,7 @@ const perguntas = [
 </style>
 
 <script>
+  import { t } from '../../scripts/idioma';
   const form = document.querySelector<HTMLFormElement>('[data-quiz]')!;
   const passos = [...form.querySelectorAll<HTMLFieldSetElement>('.quiz__q')];
   const barra = form.querySelector<HTMLSpanElement>('.quiz__barra span')!;
@@ -440,13 +441,13 @@ const perguntas = [
   document.querySelectorAll<HTMLButtonElement>('[data-compartilhar]').forEach((b) =>
     b.addEventListener('click', async () => {
       const lado = b.closest<HTMLElement>('[data-r]')?.dataset.r === 'azul' ? 'Caprichoso' : 'Garantido';
-      const texto = `Fiz o teste e deu ${lado}! Qual boi é você?`;
+      const texto = t('Fiz o teste e deu {lado}! Qual boi é você?').replace('{lado}', lado);
       const url = location.origin + location.pathname + '#quiz';
       try {
-        if (navigator.share) await navigator.share({ title: 'Qual boi é você?', text: texto, url });
+        if (navigator.share) await navigator.share({ title: t('Qual boi é você?'), text: texto, url });
         else {
           await navigator.clipboard.writeText(`${texto} ${url}`);
-          b.textContent = 'Link copiado';
+          b.textContent = t('Link copiado');
         }
       } catch {
         /* usuário cancelou */
