@@ -15,7 +15,7 @@ const { chromium } = await import('playwright').catch(() =>
 );
 
 const DIST = resolve('dist');
-const PAGINAS = ['/', '/parintins/', '/parintins/bois/', '/global-hospitality/', '/monaco/', '/creditos/'];
+const PAGINAS = ['/', '/parintins/', '/parintins/bois/', '/global-hospitality/', '/monaco/', '/feijoada/', '/creditos/'];
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
 
 const server = createServer(async (req, res) => {

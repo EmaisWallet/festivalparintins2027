@@ -960,6 +960,9 @@ h1 .quebra {
   align-self: flex-start;
   margin-top: 8px;
 }
+.opcoes--uma {
+  grid-template-columns: minmax(0, 720px);
+}
 @media (max-width: 700px) {
   .opcoes {
     grid-template-columns: 1fr;

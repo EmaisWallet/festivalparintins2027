@@ -82,6 +82,21 @@ export const EXPERIENCIAS: Experiencia[] = [
     status: 'ativa',
     whatsapp: 'hub-monaco',
   },
+  {
+    slug: 'feijoada',
+    nome: 'Feijoia 2027',
+    marca: 'Feijoada do Francês',
+    local: 'Hotel Nacional · São Conrado, Rio',
+    quando: '23 de janeiro de 2027',
+    punchline: 'A feijoada do Carnaval Carioca.',
+    resumo: 'Uma tarde de samba, feijoada e Carnaval no Hotel Nacional, em São Conrado.',
+    capa: '/media/feijoada/samba.jpg',
+    capaAlt: 'Passistas e mestre-sala sambando na Feijoada do Francês',
+    cor: '#f2a33a',
+    destaque: false,
+    status: 'ativa',
+    whatsapp: 'hub-feijoada',
+  },
 ];
 
 export const DESTAQUES = EXPERIENCIAS.filter((e) => e.destaque);

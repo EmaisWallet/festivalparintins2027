@@ -765,6 +765,70 @@ text.gh-marco:nth-of-type(4) {
   }
 }
 
+/* Para empresas: ativações */
+.gh-ativacoes {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.gh-ativacoes__lista {
+  list-style: none;
+  padding: 0;
+  margin: clamp(28px, 4vw, 44px) 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 28px;
+  counter-reset: none;
+}
+.gh-ativacoes__lista li {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(233, 185, 73, 0.25);
+}
+.gh-ativacoes__lista b {
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: #e9b949;
+}
+.gh-ativacoes__lista span {
+  font-size: 16px;
+  line-height: 1.4;
+}
+.gh-ativacoes__foto {
+  position: sticky;
+  top: 96px;
+  margin: 0;
+}
+.gh-ativacoes__foto img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 972 / 1338;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--gh-linha);
+}
+.gh-ativacoes__foto figcaption {
+  font-size: 13px;
+  color: var(--gh-texto-2);
+  margin-top: 10px;
+}
+@media (max-width: 860px) {
+  .gh-ativacoes {
+    grid-template-columns: 1fr;
+  }
+  .gh-ativacoes__lista {
+    grid-template-columns: 1fr;
+  }
+  .gh-ativacoes__foto {
+    position: static;
+    max-width: 420px;
+  }
+}
+
 .gh-after {
   width: 100%;
   margin-top: 40px;
@@ -878,4 +942,7 @@ text.gh-marco:nth-of-type(4) {
 }
 .gh-rodape p {
   max-width: 60ch;
+}
+.gh-ativacoes .gh-lead + p {
+  margin-top: 18px;
 }
