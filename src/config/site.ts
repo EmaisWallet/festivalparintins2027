@@ -23,6 +23,7 @@ export const WHATSAPP_EVENTOS = {
   parintins: 'do Camarote em Parintins 2027',
   global: 'do Global Hospitality no Carnaval 2027',
   monaco: 'do GP de Mônaco 2027',
+  india: 'do Camarote Índia-Brasil no Carnaval 2028',
 } as const;
 export type EventoWhatsApp = keyof typeof WHATSAPP_EVENTOS;
 
@@ -47,6 +48,12 @@ export const WHATSAPP_ORIGENS = {
   'gh-marcas': ['global', 'personalizar o camarote para a minha marca'],
   'gh-encerramento': ['global', 'conversar sobre o camarote'],
   'gh-flutuante': ['global', 'saber mais sobre o camarote'],
+  'hub-india': ['hub', 'o Camarote Índia-Brasil no Carnaval 2028'],
+  // Camarote Índia-Brasil (80 anos de relações diplomáticas, Carnaval 2028)
+  'in-abertura': ['india', 'receber convidados no Camarote Índia-Brasil'],
+  'in-camarote': ['india', 'saber mais sobre o camarote'],
+  'in-encerramento': ['india', 'conversar sobre o Camarote Índia-Brasil'],
+  'in-flutuante': ['india', 'saber mais sobre o Camarote Índia-Brasil'],
   // GP de Mônaco
   'mc-abertura': ['monaco', 'garantir lugar no fim de semana VIP'],
   'mc-experiencia': ['monaco', 'saber o que está incluído na experiência'],

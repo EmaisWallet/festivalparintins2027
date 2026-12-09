@@ -1,0 +1,334 @@
+---
+import '@fontsource/noto-sans-devanagari/devanagari-400.css';
+import '@fontsource/noto-sans-devanagari/devanagari-600.css';
+import '@fontsource/noto-serif-devanagari/devanagari-400.css';
+import '@fontsource/noto-serif-devanagari/devanagari-600.css';
+import Base from '../../layouts/Base.astro';
+import WhatsIcon from '../../components/WhatsIcon.astro';
+
+/**
+ * Camarote Índia-Brasil · 80 anos de relações diplomáticas (1948–2028) · Carnaval 2028
+ * Espaço exclusivo dentro do Global Hospitality, setor 9 da Sapucaí.
+ * Conteúdo: texto do projeto enviado pelo Francês (dez/2026) e a parte "camarote" do site
+ * "India na Avenida". Por pedido do Francês, a página fala só dos 80 anos e do camarote:
+ * nada de patrocínio de desfile, cotas ou valores.
+ * Fotos: imagens ilustrativas do material do projeto.
+ * Idiomas: PT, EN, FR e, só nesta página, hindi (src/i18n/textos.json, campo "hi").
+ */
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const m = (f: string) => `${base}/media/india/${f}`;
+
+/** Primeira noite de desfiles do Carnaval 2028 (contagem regressiva). */
+const INICIO = '2028-02-27T00:00:00-03:00';
+
+const foruns = [
+  { s: 'BRICS', d: 'O bloco das grandes economias emergentes' },
+  { s: 'G20', d: 'As maiores economias do mundo' },
+  { s: 'IBAS', d: 'Índia, Brasil e África do Sul' },
+];
+
+const setores = ['Agronegócio', 'Energia limpa', 'Tecnologia da informação', 'Indústria farmacêutica', 'Defesa', 'Transição energética'];
+
+const linha = [
+  { a: '1500', t: 'A frota de Cabral parte rumo às Índias e chega ao Brasil.' },
+  { a: 'Séc. XVI', t: 'A cana-de-açúcar, de origem asiática, vira o primeiro grande ciclo econômico do Brasil.' },
+  { a: 'Séc. XIX', t: 'O gado zebu, vindo da Índia, atravessa o oceano e transforma a pecuária brasileira.' },
+  { a: '1948', t: 'Brasil e Índia estabelecem relações diplomáticas, logo após a independência indiana.', destaque: true },
+  { a: '2009', t: 'A novela Caminho das Índias leva a cultura indiana a milhões de lares brasileiros.' },
+  { a: 'Séc. XXI', t: 'Parceria estratégica global: BRICS, G20, IBAS, comércio e investimentos.' },
+  { a: '2028', t: '80 anos de relações diplomáticas, celebrados na Marquês de Sapucaí.', destaque: true },
+];
+
+const galeria = [
+  { f: 'camarote-empty.jpg', a: 'Lounge do camarote com sofás azuis e o selo dos 80 anos, de frente para a arquibancada', t: 'De frente para a avenida' },
+  { f: 'camarote-buffet.jpg', a: 'Buffet com estações de sabores do Brasil e da Índia e chefs servindo os convidados', t: 'Gastronomia' },
+  { f: 'camarote-bar.jpg', a: 'Bar do camarote com bartender e convidados conversando', t: 'Open bar premium' },
+  { f: 'camarote-lounge.jpg', a: 'Lounge com mesas postas, buffet e flores tropicais', t: 'Lounge' },
+  { f: 'camarote-terrace.jpg', a: 'Terraço com sofás, almofadas coloridas e decoração indiana', t: 'Terraço' },
+  { f: 'camarote-beauty.jpg', a: 'Salão de beleza do camarote com espelhos iluminados', t: 'Salão de beleza' },
+];
+
+const inclui = [
+  { t: 'Gastronomia', i: ['Serviço completo de buffet', 'Open bar premium', 'Garçons dedicados'] },
+  { t: 'Experiência', i: ['Vista privilegiada do desfile', 'Shows ao vivo e DJs', 'Salão de beleza e styling'] },
+  { t: 'Atendimento', i: ['Equipe de recepção dedicada', 'Segurança e apoio médico', 'Concierge em português e inglês'] },
+];
+
+const publico = ['Empresários e investidores', 'Autoridades governamentais', 'Corpo diplomático', 'Representantes institucionais'];
+
+const noites = [
+  { d: 'Dom', n: '27', m: 'fev' },
+  { d: 'Seg', n: '28', m: 'fev' },
+  { d: 'Ter', n: '29', m: 'fev' },
+  { d: 'Sáb', n: '4', m: 'mar' },
+];
+---
+
+<Base
+  marca="india"
+  titulo="Camarote Índia-Brasil · 80 anos de relações diplomáticas · Carnaval 2028"
+  descricao="Brasil e Índia celebram 80 anos de relações diplomáticas (1948–2028) num camarote exclusivo no setor 9 da Marquês de Sapucaí, dentro do Global Hospitality, no Carnaval de 2028."
+  imagem="/media/india/hero-party.jpg"
+>
+  <!-- ABERTURA -->
+  <section class="in-abertura" data-abertura aria-labelledby="in-titulo">
+    <div class="in-abertura__midia" aria-hidden="true">
+      <img src={m('hero-party.jpg')} alt="" fetchpriority="high" width="1600" height="900" />
+    </div>
+    <div class="wrap in-abertura__grade">
+      <div>
+        <p class="olho revela">Carnaval 2028 · Marquês de Sapucaí · Setor 9</p>
+        <h1 id="in-titulo" class="revela" data-atraso="1">Brasil e Índia: 80 anos, <em>celebrados na Sapucaí.</em></h1>
+        <p class="lead revela" data-atraso="2">
+          O Camarote Índia-Brasil reúne empresários, autoridades e diplomatas dos dois países num espaço exclusivo do Global Hospitality,
+          durante os desfiles do Carnaval de 2028.
+        </p>
+        <div class="acoes revela" data-atraso="3">
+          <a class="btn in-btn" data-wa="in-abertura" href="#contato"><WhatsIcon /> Quero receber convidados</a>
+          <a class="btn btn--linha" href="#camarote">Conhecer o camarote</a>
+        </div>
+      </div>
+      <figure class="in-abertura__selo revela" data-atraso="2">
+        <img src={m('logo-80-anos.webp')} alt="Selo dos 80 anos de relações diplomáticas Brasil–Índia" width="600" height="451" />
+        <figcaption>1948 – 2028</figcaption>
+      </figure>
+    </div>
+    <div class="wrap in-contagem revela" data-atraso="3" data-contagem={INICIO} hidden>
+      <strong data-i18n-nao data-dias>—</strong>
+      <span>dias para o Carnaval de 2028</span>
+    </div>
+  </section>
+
+  <!-- 80 ANOS -->
+  <section class="secao secao--clara in-historia" id="historia" aria-labelledby="in-80">
+    <div class="wrap in-historia__grade">
+      <div class="in-ano revela" aria-hidden="true" data-i18n-nao>1948</div>
+      <div>
+        <p class="olho revela">80 anos de relações diplomáticas</p>
+        <h2 id="in-80" class="revela" data-atraso="1">O primeiro país da América Latina <em>ao lado da Índia.</em></h2>
+        <p class="lead revela" data-atraso="2">
+          Em 2028, Brasil e Índia completam oito décadas de relações diplomáticas, iniciadas oficialmente em 1948, logo após a
+          independência indiana. O Brasil foi o primeiro país da América Latina a estabelecer laços formais com a nação asiática.
+        </p>
+        <p class="revela" data-atraso="2">
+          Desde então, a relação evoluiu de uma afinidade diplomática histórica para uma parceria estratégica global.
+        </p>
+      </div>
+    </div>
+
+    <div class="wrap in-convergencia">
+      <div class="revela">
+        <h3>Lado a lado nos grandes fóruns</h3>
+        <ul class="in-foruns">
+          {
+            foruns.map((f) => (
+              <li>
+                <b>{f.s}</b>
+                <span>{f.d}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="revela" data-atraso="1">
+        <h3>Comércio e investimentos em setores-chave</h3>
+        <ul class="in-setores">{setores.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINHA DO TEMPO -->
+  <section class="secao in-tempo" aria-labelledby="in-tempo">
+    <div class="wrap">
+      <p class="olho revela">Uma história mais antiga que a diplomacia</p>
+      <h2 id="in-tempo" class="revela" data-atraso="1">Cinco séculos de <em>encontros.</em></h2>
+      <ol class="in-linha">
+        {
+          linha.map((l, i) => (
+            <li class:list={['revela', { 'is-destaque': l.destaque }]} data-atraso={String(i % 3)}>
+              <span class="in-linha__ano">{l.a}</span>
+              <p>{l.t}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- DIPLOMACIA CULTURAL -->
+  <section class="secao in-cultura" aria-labelledby="in-cultura">
+    <div class="wrap in-cultura__grade">
+      <figure class="foto in-foto revela">
+        <img src={m('camarote-show.jpg')} alt="Apresentação de dança indiana e brasileira no palco do camarote, com convidados assistindo" loading="lazy" width="1600" height="900" />
+      </figure>
+      <div>
+        <p class="olho revela">Diplomacia cultural na Sapucaí</p>
+        <h2 id="in-cultura" class="revela" data-atraso="1">Duas potências culturais, <em>uma só avenida.</em></h2>
+        <p class="lead revela" data-atraso="2">
+          A Marquês de Sapucaí simboliza a união de dois países reconhecidos no mundo inteiro pela riqueza das suas tradições, cores,
+          música e hospitalidade.
+        </p>
+        <p class="revela" data-atraso="2">
+          Nas noites de desfile, o camarote combina a energia do Carnaval carioca com a gastronomia, a arte e a hospitalidade indianas:
+          um ambiente pensado para networking, relacionamento qualificado e novas alianças institucionais.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- O CAMAROTE -->
+  <section class="secao secao--clara in-camarote" id="camarote" aria-labelledby="in-camarote">
+    <div class="wrap">
+      <div class="in-camarote__topo">
+        <div>
+          <p class="olho revela">Setor 9 · Global Hospitality</p>
+          <h2 id="in-camarote" class="revela" data-atraso="1">Um camarote exclusivo, <em>de frente para a avenida.</em></h2>
+        </div>
+        <p class="lead revela" data-atraso="2">
+          O Camarote Índia-Brasil fica dentro do Global Hospitality, o camarote corporativo do setor 9 da Sapucaí. Um espaço reservado
+          aos convidados do projeto, nas quatro noites de desfile.
+        </p>
+      </div>
+
+      <ul class="in-galeria">
+        {
+          galeria.map((g, i) => (
+            <li class="revela" data-atraso={String(i % 3)}>
+              <figure class="foto">
+                <img src={m(g.f)} alt={g.a} loading="lazy" width="1600" height="900" />
+                <figcaption>{g.t}</figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="in-nota">Imagens ilustrativas. O projeto final do espaço será apresentado ao longo dos próximos meses.</p>
+
+      <div class="in-inclui">
+        {
+          inclui.map((c, i) => (
+            <article class="revela" data-atraso={String(i)}>
+              <h3>{c.t}</h3>
+              <ul>{c.i.map((x) => <li>{x}</li>)}</ul>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="in-noites revela">
+        <h3>As quatro noites do camarote</h3>
+        <ol>
+          {
+            noites.map((n) => (
+              <li>
+                <span>{n.d}</span>
+                <b data-i18n-nao>{n.n}</b>
+                <span>{n.m}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="acoes">
+        <a class="btn in-btn" data-wa="in-camarote" href="#contato"><WhatsIcon /> Saber mais sobre o camarote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PALAVRA DOS ANFITRIÕES -->
+  <section class="secao in-citacao" aria-labelledby="in-citacao">
+    <div class="wrap">
+      <h2 id="in-citacao" class="sr-only">Palavra dos anfitriões</h2>
+      <blockquote class="revela">
+        <p>
+          “Celebrar 80 anos de amizade entre Brasil e Índia na Sapucaí é unir o melhor da diplomacia cultural com o dinamismo econômico
+          que move nossos dois países. Será um momento histórico de encontro entre tomadores de decisão que estão construindo os próximos
+          capítulos dessa parceria.”
+        </p>
+        <footer>
+          <b>Carlos Xavier e Alexis de Vaulx</b>
+          <span>À frente do camarote corporativo Global Hospitality desde 2010</span>
+        </footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- SERVIÇO -->
+  <section class="secao secao--clara in-servico" id="servico" aria-labelledby="in-servico">
+    <div class="wrap in-servico__grade">
+      <div>
+        <p class="olho revela">Serviço</p>
+        <h2 id="in-servico" class="revela" data-atraso="1">Anote <em>na agenda.</em></h2>
+      </div>
+      <dl class="in-ficha revela" data-atraso="1">
+        <div>
+          <dt>Evento</dt>
+          <dd>Camarote Índia-Brasil · Celebração dos 80 anos de relações diplomáticas (1948–2028)</dd>
+        </div>
+        <div>
+          <dt>Local</dt>
+          <dd>Global Hospitality · Setor 9 · Sambódromo da Marquês de Sapucaí, Rio de Janeiro</dd>
+        </div>
+        <div>
+          <dt>Data</dt>
+          <dd>Carnaval de 2028 · 27 de fevereiro a 4 de março</dd>
+        </div>
+        <div>
+          <dt>Público</dt>
+          <dd>
+            <ul>{publico.map((p) => <li>{p}</li>)}</ul>
+          </dd>
+        </div>
+      </dl>
+    </div>
+    <div class="wrap">
+      <p class="in-nota">
+        Programação oficial, curadoria gastronômica e atrações serão divulgadas ao longo dos próximos meses. Datas sujeitas à
+        confirmação do calendário oficial do Carnaval de 2028.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONVERSA -->
+  <section class="in-final" id="contato" aria-labelledby="in-final">
+    <div class="in-final__fundo" aria-hidden="true">
+      <img src={m('hero-party.jpg')} alt="" loading="lazy" width="1600" height="900" />
+    </div>
+    <div class="wrap">
+      <img class="in-final__selo revela" src={m('logo-80-anos.webp')} alt="" aria-hidden="true" width="600" height="451" loading="lazy" />
+      <h2 id="in-final" class="revela" data-atraso="1">Faça parte deste <em>encontro histórico.</em></h2>
+      <p class="lead revela" data-atraso="2">Convites, disponibilidade e detalhes direto com o Francês, pelo WhatsApp.</p>
+      <div class="acoes revela" data-atraso="3">
+        <a class="btn in-btn" data-wa="in-encerramento" href="#contato"><WhatsIcon /> Falar com o Francês</a>
+        <a class="btn btn--linha" href={base + '/'}>Ver outras experiências</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="rodape in-rodape" slot="rodape">
+    <div class="wrap rodape__grade">
+      <div>
+        <h4>Camarote Índia-Brasil · Carnaval 2028</h4>
+        <p>Global Hospitality · Marquês de Sapucaí · Setor 9 · Rio de Janeiro</p>
+        <p><a href={base + '/'}>Todas as experiências do Francês</a></p>
+      </div>
+      <div>
+        <h4>Sobre o conteúdo</h4>
+        <p>Textos e imagens ilustrativas do material do projeto Camarote Índia-Brasil 2028, enviado pelo Francês.</p>
+      </div>
+    </div>
+  </footer>
+</Base>
+
+<script>
+  // Contagem regressiva em dias até a primeira noite de desfiles.
+  const caixa = document.querySelector<HTMLElement>('[data-contagem]');
+  if (caixa) {
+    const dias = Math.ceil((Date.parse(caixa.dataset.contagem!) - Date.now()) / 86400000);
+    if (dias > 0) {
+      caixa.querySelector('[data-dias]')!.textContent = String(dias);
+      caixa.hidden = false;
+    }
+  }
+</script>

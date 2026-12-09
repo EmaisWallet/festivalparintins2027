@@ -7,7 +7,7 @@ import {
   isWhatsAppConfigured,
   type OrigemWhatsApp,
 } from '../config/site';
-import { t } from './idioma';
+import { t as traduzir, idiomaAtual } from './idioma';
 
 const CHAVE_VENDEDOR = 'cf-vendedor';
 
@@ -27,7 +27,9 @@ function lerVendedor(): string | null {
 
 export function montarMensagem(origem: OrigemWhatsApp, vendedor: string | null): string {
   const [evento, interesse] = WHATSAPP_ORIGENS[origem] ?? WHATSAPP_ORIGENS['hub-flutuante'];
-  // A mensagem sai no idioma em que a pessoa está lendo o site.
+  // A mensagem sai no idioma em que a pessoa está lendo o site (em hindi, sai em inglês para o Francês ler).
+  const idioma = idiomaAtual() === 'hi' ? 'en' : idiomaAtual();
+  const t = (s: string) => traduzir(s, idioma);
   let msg = t(WHATSAPP_TEMPLATE).replace('{evento}', t(WHATSAPP_EVENTOS[evento])).replace('{interesse}', t(interesse));
   if (vendedor) msg += `\n${t('Indicação:')} ${vendedor}`;
   msg += `\n(ref: ${origem})`;

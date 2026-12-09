@@ -1,5 +1,7 @@
 /**
- * Idiomas do site: português (padrão), inglês e francês.
+ * Idiomas do site: português (padrão), inglês e francês. A página do Camarote Índia-Brasil também
+ * tem hindi: cada página diz os seus idiomas em <html data-idiomas="pt,en,fr,hi"> (ver Base.astro).
+ * Quem escolheu hindi e abre uma página sem hindi vê o site em inglês.
  *
  * O HTML é sempre gerado em português. Quando o visitante escolhe outro idioma, este script troca
  * os textos na própria página, sem recarregar (troca fluida), usando src/i18n/textos.json.
@@ -14,8 +16,14 @@
  * Para um elemento não ser traduzido (ex.: nome próprio), use o atributo data-i18n-nao.
  */
 
-export type Idioma = 'pt' | 'en' | 'fr';
-export const IDIOMAS: Idioma[] = ['pt', 'en', 'fr'];
+export type Idioma = 'pt' | 'en' | 'fr' | 'hi';
+export const IDIOMAS: Idioma[] = ['pt', 'en', 'fr', 'hi'];
+
+/** Idiomas que a página atual oferece. */
+function idiomasDaPagina(): Idioma[] {
+  const lista = (document.documentElement.dataset.idiomas || 'pt,en,fr').split(',') as Idioma[];
+  return lista.filter((l) => IDIOMAS.includes(l));
+}
 export const CHAVE_IDIOMA = 'ef-idioma';
 
 type Traducao = string | string[];
@@ -25,6 +33,8 @@ interface Entrada {
   trechos?: number;
   en: Traducao;
   fr: Traducao;
+  /** Hindi: só nos textos da página do Camarote Índia-Brasil. */
+  hi?: Traducao;
 }
 
 const INLINE = new Set([
@@ -54,10 +64,10 @@ function carregar() {
 }
 
 /** Traduz uma frase solta (usada pelos scripts: mensagens do WhatsApp, quiz, botões). */
-export function t(pt: string): string {
-  if (atual === 'pt' || !dicionario) return pt;
+export function t(pt: string, idioma: Idioma = atual): string {
+  if (idioma === 'pt' || !dicionario) return pt;
   const e = dicionario.get(normalizar(pt));
-  const v = e?.[atual];
+  const v = e?.[idioma];
   if (!v) return pt;
   return Array.isArray(v) ? v.join(' ') : v;
 }
@@ -211,20 +221,26 @@ function observar() {
 }
 
 function lerPreferencia(): Idioma {
-  const p = new URLSearchParams(location.search).get('lang');
-  if (p && IDIOMAS.includes(p as Idioma)) return p as Idioma;
+  const disponiveis = idiomasDaPagina();
+  const valer = (l: string | null): Idioma | null => {
+    if (!l || !IDIOMAS.includes(l as Idioma)) return null;
+    if (disponiveis.includes(l as Idioma)) return l as Idioma;
+    return l === 'hi' ? 'en' : null; // hindi só existe na página Índia-Brasil
+  };
+  const p = valer(new URLSearchParams(location.search).get('lang'));
+  if (p) return p;
   try {
-    const s = localStorage.getItem(CHAVE_IDIOMA);
-    if (s && IDIOMAS.includes(s as Idioma)) return s as Idioma;
+    const s = valer(localStorage.getItem(CHAVE_IDIOMA));
+    if (s) return s;
   } catch {
     /* sem armazenamento */
   }
   return 'pt';
 }
 
-function guardar(idioma: Idioma) {
+function guardar(idioma: Idioma, lembrar = true) {
   try {
-    localStorage.setItem(CHAVE_IDIOMA, idioma);
+    if (lembrar) localStorage.setItem(CHAVE_IDIOMA, idioma);
   } catch {
     /* sem armazenamento */
   }
@@ -235,9 +251,9 @@ function guardar(idioma: Idioma) {
   history.replaceState(history.state, '', url);
 }
 
-export async function trocarIdioma(idioma: Idioma, animar = true) {
+export async function trocarIdioma(idioma: Idioma, animar = true, lembrar = true) {
   if (idioma !== 'pt') await carregar();
-  guardar(idioma);
+  guardar(idioma, lembrar);
   if (idioma === atual && idioma !== 'pt') return;
   const raiz = document.documentElement;
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -258,7 +274,14 @@ export function iniciarIdioma() {
     aplicar('pt');
     document.documentElement.classList.remove('idioma-carregando');
   } else {
-    trocarIdioma(pref, false).catch(() => document.documentElement.classList.remove('idioma-carregando'));
+    // Hindi trocado por inglês numa página sem hindi: não apaga a escolha guardada.
+    let guardado: string | null = null;
+    try {
+      guardado = localStorage.getItem(CHAVE_IDIOMA);
+    } catch {
+      /* sem armazenamento */
+    }
+    trocarIdioma(pref, false, !(guardado === 'hi' && pref === 'en')).catch(() => document.documentElement.classList.remove('idioma-carregando'));
   }
   // Usado por scripts/i18n-verificar.mjs para listar textos sem tradução.
   (window as unknown as { __i18n: object }).__i18n = { coletar };
