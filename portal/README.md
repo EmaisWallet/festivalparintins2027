@@ -1,6 +1,6 @@
 # Portal Social (nome provisório)
 
-Central de social media das Experiências do Francês: biblioteca com o histórico de todas as peças,
+Central de social media da Experiences do Francês: biblioteca com o histórico de todas as peças,
 calendário editorial, fluxo de criação e aprovação, painel de seguidores, mapeamento de mercado e
 área de campanhas e anúncios. Feito para rodar local agora e ir ao ar depois com login para o
 Francês, outros envolvidos e, se fizer sentido, outros clientes.

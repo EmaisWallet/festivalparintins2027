@@ -8,7 +8,7 @@ export const metadata = { title: "Campanhas e ads" };
 const ST = { rascunho: "Rascunho", pronta: "Pronta", "no-ar": "No ar", encerrada: "Encerrada" } as const;
 
 const PRONTIDAO = [
-  { item: "Instagram da marca como conta profissional, ligado a uma Página do Facebook", ok: false },
+  { item: "@experiencesdofrances como conta profissional, ligado a uma Página do Facebook", ok: false },
   { item: "Gerenciador de Anúncios da Meta com forma de pagamento", ok: false },
   { item: "Página da empresa no LinkedIn + Campaign Manager", ok: false },
   { item: "Pixel da Meta e Insight Tag do LinkedIn no site", ok: false },

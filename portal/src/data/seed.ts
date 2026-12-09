@@ -1,6 +1,6 @@
 import type { Store, Workspace, Peca } from "@/lib/types";
 
-// Dados iniciais do workspace Experiências do Francês.
+// Dados iniciais do workspace Experiences do Francês.
 // Tudo aqui vem do projeto (peças produzidas, doc de estratégia, leitura do perfil).
 // Onde não há número medido, o campo fica vazio: o portal nunca inventa métrica.
 
@@ -78,8 +78,8 @@ const pauta = (id: string, data: string, rede: "instagram" | "linkedin", titulo:
 
 const frances: Workspace = {
   id: "ws_frances",
-  slug: "experiencias-do-frances",
-  nome: "Experiências do Francês",
+  slug: "experiences-do-frances",
+  nome: "Experiences do Francês",
   cliente: "Alexis de Vaulx",
   porta_voz: "Alexis de Vaulx",
   whatsapp: WA,
@@ -104,12 +104,12 @@ const frances: Workspace = {
       medicoes: [{ data: "2026-12-05", seguidores: 38800, posts: 2793, fonte: "Leitura manual do perfil público" }],
     },
     {
-      id: "p_marca_ig", rede: "instagram", handle: "@experienciasdofrances", tipo: "marca", status: "proposto",
-      observacao: "Sugestão do doc de estratégia; ainda não criado. Publicaria em collab com @alexisdevaulx.",
+      id: "p_marca_ig", rede: "instagram", handle: "@experiencesdofrances", tipo: "marca", status: "ativo",
+      observacao: "Instagram oficial da marca, já criado pelo Francês. Posts em collab com @alexisdevaulx. Seguidores ainda não medidos.",
       medicoes: [],
     },
     {
-      id: "p_marca_li", rede: "linkedin", handle: "Página Experiências do Francês", tipo: "marca", status: "a-criar",
+      id: "p_marca_li", rede: "linkedin", handle: "Página Experiences do Francês", tipo: "marca", status: "a-criar",
       observacao: "Página da empresa, com o Alexis como administrador.", medicoes: [],
     },
     {
@@ -169,7 +169,6 @@ const frances: Workspace = {
     { id: "c4", objetivo: "Fechar quem já se interessou", rede: "Instagram e LinkedIn", formato: "Remarketing com o post de chamada", publico: "Quem viu 50% de um Reel, visitou o site ou salvou um carrossel", metrica: "Custo por conversa iniciada no WhatsApp", status: "rascunho", verba: null, janela: "Nas duas janelas" },
   ],
   pendencias: [
-    { texto: "Confirmar o @ do Instagram (sugestão @experienciasdofrances) e o nome da página no LinkedIn", dono: "Leonardo", feito: false },
     { texto: "Escolher a ferramenta de publicação e métricas (recomendação: Metricool)", dono: "Leonardo", feito: false },
     { texto: "Definir quem aprova os posts e em quanto tempo", dono: "Leonardo", feito: false },
     { texto: "Rotina de 3 vídeos curtos por semana gravados pelo Alexis", dono: "Alexis", feito: false },
@@ -179,7 +178,7 @@ const frances: Workspace = {
   links: [
     { rotulo: "Doc de estratégia de social media", url: "https://claude.ai/artifact/XsGtht1tWxg99hoJtyEPsc" },
     { rotulo: "Página de aprovação (rodada 2)", url: "https://claude.ai/artifact/UqjYtTvVELTzbip87Bd7LN" },
-    { rotulo: "Site Experiências do Francês", url: "https://experienciasdofrances.vercel.app" },
+    { rotulo: "Site Experiences do Francês", url: "https://experienciasdofrances.vercel.app" },
   ],
 };
 

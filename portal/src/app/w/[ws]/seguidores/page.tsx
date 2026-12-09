@@ -22,7 +22,7 @@ export default async function Seguidores({ params }: { params: Promise<{ ws: str
 
       <div className="banner">
         <span style={{ fontSize: 20 }}>⚡</span>
-        <div><b>Fonte automática pendente.</b> Hoje os números entram à mão. Quando o Instagram da marca existir como conta profissional e a ferramenta de métricas (proposta: Metricool) estiver conectada, o painel passa a se atualizar sozinho todo dia, com alcance, salvamentos e envios por post.</div>
+        <div><b>Fonte automática pendente.</b> Hoje os números entram à mão. Quando o Instagram da marca (@experiencesdofrances) estiver como conta profissional e a ferramenta de métricas (proposta: Metricool) estiver conectada, o painel passa a se atualizar sozinho todo dia, com alcance, salvamentos e envios por post.</div>
       </div>
 
       <div className="grid g2">

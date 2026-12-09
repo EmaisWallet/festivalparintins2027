@@ -85,7 +85,7 @@ export default async function Mercado({ params, searchParams }: { params: Promis
                 </tr>
               ))}
               <tr style={{ background: "#fbf3df" }}>
-                <td style={{ fontWeight: 700 }}>Experiências do Francês (proposta)</td>
+                <td style={{ fontWeight: 700 }}>Experiences do Francês (proposta)</td>
                 {TRACOS.map((t) => <td key={t} style={{ textAlign: "center", color: "var(--noite)", fontSize: 18 }}>{["Pessoa como rosto", "Jornada do convidado", "Resultado e números", "Relatório pós-evento", "Frase-conceito"].includes(t) ? "●" : <span style={{ color: "rgba(21,23,29,.15)" }}>·</span>}</td>)}
               </tr>
             </tbody>
