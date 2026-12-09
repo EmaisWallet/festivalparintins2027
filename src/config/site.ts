@@ -23,6 +23,7 @@ export const WHATSAPP_EVENTOS = {
   parintins: 'do Camarote em Parintins 2027',
   global: 'do Global Hospitality no Carnaval 2027',
   monaco: 'do GP de Mônaco 2027',
+  feijoada: 'da Feijoia 2027',
 } as const;
 export type EventoWhatsApp = keyof typeof WHATSAPP_EVENTOS;
 
@@ -36,6 +37,7 @@ export const WHATSAPP_ORIGENS = {
   'hub-parintins': ['hub', 'o camarote no Festival de Parintins'],
   'hub-global': ['hub', 'o Global Hospitality no Carnaval do Rio'],
   'hub-monaco': ['hub', 'o fim de semana VIP no GP de Mônaco'],
+  'hub-feijoada': ['hub', 'a Feijoia 2027, a feijoada do Carnaval Carioca'],
   'hub-portfolio': ['hub', 'conhecer o portfólio completo'],
   'hub-frances': ['hub', 'conversar sobre uma experiência para a minha empresa'],
   'hub-encerramento': ['hub', 'conversar sobre as experiências'],
@@ -45,8 +47,13 @@ export const WHATSAPP_ORIGENS = {
   'gh-localizacao': ['global', 'saber mais sobre o setor 9'],
   'gh-experiencia': ['global', 'receber convidados no camarote'],
   'gh-marcas': ['global', 'personalizar o camarote para a minha marca'],
+  'gh-ativacoes': ['global', 'ativar a minha marca no camarote'],
   'gh-encerramento': ['global', 'conversar sobre o camarote'],
   'gh-flutuante': ['global', 'saber mais sobre o camarote'],
+  // Feijoia 2027 (Feijoada do Francês)
+  'fj-abertura': ['feijoada', 'participar da Feijoia 2027'],
+  'fj-encerramento': ['feijoada', 'participar da Feijoia 2027'],
+  'fj-flutuante': ['feijoada', 'saber mais sobre a Feijoia 2027'],
   // GP de Mônaco
   'mc-abertura': ['monaco', 'garantir lugar no fim de semana VIP'],
   'mc-experiencia': ['monaco', 'saber o que está incluído na experiência'],
@@ -59,8 +66,7 @@ export const WHATSAPP_ORIGENS = {
   abertura: ['parintins', 'conhecer os camarotes'],
   'camarote-azul': ['parintins', 'o camarote azul (140 lugares)'],
   'camarote-vermelho': ['parintins', 'o camarote vermelho (80 lugares)'],
-  'kwati-pacote': ['parintins', 'o pacote camarote + hospedagem na Kwati'],
-  'kwati-avulso': ['parintins', 'a hospedagem na Kwati'],
+  'kwati-pacote': ['parintins', 'o pacote completo (camarote + hospedagem na Kwati)'],
   empresa: ['parintins', 'reservar lugares para a minha empresa'],
   'quiz-caprichoso': ['parintins', 'viver o Festival do lado azul'],
   'quiz-garantido': ['parintins', 'viver o Festival do lado vermelho'],
@@ -77,7 +83,7 @@ export type OrigemWhatsApp = keyof typeof WHATSAPP_ORIGENS;
  */
 export const VENDEDOR_PARAM = 'v';
 
-export const ASSINATURA = 'Camarote do Francês em parceria com Amazon Best';
+export const ASSINATURA = 'Camarote do Francês';
 
 /** Datas do 60º Festival (g1, 04/11/2026). */
 export const EDICAO_TEXTO = '25, 26 e 27 de junho de 2027';

@@ -30,7 +30,7 @@ const altDe = (s: string) => kwatiAlt[s.split('/').pop()!.replace('.jpg', '')] ?
 
 <Base
   titulo="Camarote do Francês · Festival de Parintins 2027"
-  descricao="Dois camarotes no nível da arena do Bumbódromo para a sua empresa viver o Festival de Parintins de perto. Camarote do Francês em parceria com Amazon Best."
+  descricao="Dois camarotes no nível da arena do Bumbódromo, com hospedagem na Kwati, num pacote completo para a sua empresa viver o Festival de Parintins de perto."
 >
   <!-- 01 · ABERTURA -->
   <section class="abertura" data-abertura aria-labelledby="titulo-abertura">
@@ -47,15 +47,14 @@ const altDe = (s: string) => kwatiAlt[s.split('/').pop()!.replace('.jpg', '')] ?
       <p class="olho revela">Festival de Parintins · {EDICAO_TEXTO}</p>
       <h1 id="titulo-abertura" class="revela" data-atraso="1">Parintins não se assiste. <em class="quebra">Se sente na pele.</em></h1>
       <p class="lead revela" data-atraso="2">
-        Dois camarotes no nível da arena do Bumbódromo para a sua empresa receber clientes, parceiros e equipe nas três noites do Festival.
+        Dois camarotes no nível da arena do Bumbódromo e hospedagem à beira do lago, num pacote completo para a sua empresa receber clientes, parceiros e equipe nas três noites do Festival.
       </p>
       <div class="acoes revela" data-atraso="3">
         <a class="btn btn--wa" data-wa="abertura" href="#contato"><WhatsIcon /> Consultar disponibilidade</a>
         <a class="btn btn--linha" href="#camarotes">Conhecer os camarotes</a>
       </div>
       <div class="abertura__assina revela" data-atraso="3">
-        <img src={base + '/media/marca/logo-frances-negativo.png'} alt="" width="1133" height="745" />
-        <span>em parceria com <strong>Amazon Best</strong></span>
+        <img src={base + '/media/marca/logo-frances-negativo.png'} alt="Camarote do Francês" width="1133" height="745" />
       </div>
     </div>
     <span class="abertura__rolar" aria-hidden="true">Role para entrar</span>
@@ -179,7 +178,6 @@ const altDe = (s: string) => kwatiAlt[s.split('/').pop()!.replace('.jpg', '')] ?
 
       <div class="mosaico">
         <Foto class="revela" src="/media/camarote/buffet.jpg" alt="Buffet do camarote com arranjos de helicônias" />
-        <Foto class="revela" src="/media/camarote/torcida-camarote.jpg" alt="Convidado do camarote comemorando com a camisa do camarote" />
         <Foto class="revela" src="/media/camarote/lounge.jpg" alt="Lounge com sofás brancos e plantas no camarote" />
         <Foto class="revela" src="/media/camarote/drink.jpg" alt="Bebida sendo servida em copo personalizado" />
         <Foto class="revela" src="/media/camarote/convidados.jpg" alt="Convidada se servindo no buffet" />
@@ -200,8 +198,8 @@ const altDe = (s: string) => kwatiAlt[s.split('/').pop()!.replace('.jpg', '')] ?
         <p class="olho revela">Quem recebe</p>
         <h2 id="titulo-anfitriao" class="revela" data-atraso="1">Um anfitrião do Carnaval do Rio. <em>Uma casa no Festival.</em></h2>
         <p class="lead revela" data-atraso="2">
-          O Camarote do Francês chega a Parintins em parceria com a Amazon Best, operadora que recebe grupos corporativos no Festival
-          desde 2003<sup class="nota"><a href="#fontes">{nota('parintins24')}</a></sup>.
+          O Camarote do Francês leva a Parintins o jeito de receber que o Francês construiu no Carnaval do Rio: grupos corporativos,
+          tudo resolvido, do aeroporto à arena.
         </p>
         <ul class="anfitriao__fatos">
           <li class="revela">
@@ -218,13 +216,6 @@ const altDe = (s: string) => kwatiAlt[s.split('/').pop()!.replace('.jpg', '')] ?
               voltado a convidados do meio empresarial<sup class="nota"><a href="#fontes">{nota('oglobo')}</a></sup>.
             </span>
           </li>
-          <li class="revela">
-            <b>Amazon Best</b>
-            <span>
-              Cria e opera camarotes personalizados para convidados de empresas no Festival, e mantém seu camarote no Bumbódromo desde
-              2017<sup class="nota"><a href="#fontes">{nota('parintins24')}</a></sup>.
-            </span>
-          </li>
         </ul>
       </div>
     </div>
@@ -236,7 +227,7 @@ const altDe = (s: string) => kwatiAlt[s.split('/').pop()!.replace('.jpg', '')] ?
       <div class="ato"><span>Ato 2 · A experiência</span><span>05</span></div>
       <p class="olho revela">Três noites</p>
       <h2 id="titulo-jornada" class="revela" data-atraso="1">Do avião à arena, <em>sem pensar em nada</em>.</h2>
-      <p class="lead revela" data-atraso="2">Assim fica a viagem de quem escolhe o pacote com hospedagem na Kwati.</p>
+      <p class="lead revela" data-atraso="2">O pacote é completo: ingresso do camarote e hospedagem na Kwati. Assim fica a viagem.</p>
       <ol class="jornada">
         <li class="revela">
           <h3>Chegada</h3>
@@ -267,8 +258,8 @@ const altDe = (s: string) => kwatiAlt[s.split('/').pop()!.replace('.jpg', '')] ?
           <p class="olho revela">Hospedagem</p>
           <h2 id="titulo-kwati" class="revela" data-atraso="1">À beira do Lago Macurany, <em>o tempo passa diferente.</em></h2>
           <p class="lead revela" data-atraso="2">
-            A Kwati é um river club em Parintins com piscina, deck, spa e gastronomia. Pode vir junto com o camarote ou ser reservada à
-            parte.
+            A Kwati é um river club em Parintins com piscina, deck, spa e gastronomia. A hospedagem faz parte do pacote, junto com o
+            camarote.
           </p>
         </div>
         <ul class="kwati__lista revela" data-atraso="2">
@@ -292,16 +283,11 @@ const altDe = (s: string) => kwatiAlt[s.split('/').pop()!.replace('.jpg', '')] ?
     </div>
     <div class="wrap">
       <p class="trilho-dica">Arraste para ver mais</p>
-      <div class="opcoes">
+      <div class="opcoes opcoes--uma">
         <div class="opcao revela">
-          <h3>Camarote + Kwati</h3>
-          <p>Hospedagem, transfers e as três noites no camarote, num pacote só.</p>
+          <h3>Pacote completo: camarote + Kwati</h3>
+          <p>Ingresso para as três noites no camarote, hospedagem e transfers, num pacote só. O camarote e a hospedagem não são vendidos separadamente.</p>
           <a class="btn btn--wa" data-wa="kwati-pacote" href="#contato"><WhatsIcon /> Quero o pacote completo</a>
-        </div>
-        <div class="opcao revela" data-atraso="1">
-          <h3>Só a hospedagem</h3>
-          <p>Para quem já tem ingresso ou vai ao Festival por conta própria.</p>
-          <a class="btn btn--linha" data-wa="kwati-avulso" href="#contato"><WhatsIcon /> Consultar a hospedagem</a>
         </div>
       </div>
     </div>
@@ -314,8 +300,8 @@ const altDe = (s: string) => kwatiAlt[s.split('/').pop()!.replace('.jpg', '')] ?
       <p class="olho revela">Para empresas</p>
       <h2 id="titulo-empresas" class="revela" data-atraso="1">Leve quem importa para <em>dentro do Festival</em>.</h2>
       <p class="lead revela" data-atraso="2">
-        Clientes, parceiros e equipe vivendo as três noites juntos, com tudo resolvido. Montamos a reserva com você, do número de
-        convidados à hospedagem.
+        Clientes, parceiros e equipe vivendo as três noites juntos, com tudo resolvido. O pacote é completo, com camarote e
+        hospedagem, e montamos a reserva com você.
       </p>
       <ol class="passos">
         <li class="revela">
@@ -330,8 +316,8 @@ const altDe = (s: string) => kwatiAlt[s.split('/').pop()!.replace('.jpg', '')] ?
         </li>
         <li class="revela" data-atraso="2">
           <b>3</b>
-          <h3>Inclua a Kwati, se quiser</h3>
-          <p>Hospedagem e transfers para o grupo.</p>
+          <h3>Hospedagem incluída</h3>
+          <p>Kwati e transfers para o grupo, já no pacote.</p>
         </li>
         <li class="revela" data-atraso="3">
           <b>4</b>

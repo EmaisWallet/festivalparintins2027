@@ -1,0 +1,153 @@
+---
+import Base from '../../layouts/Base.astro';
+import WhatsIcon from '../../components/WhatsIcon.astro';
+
+/**
+ * Feijoia 2027 · a Feijoada do Francês (23 de janeiro de 2027, Hotel Nacional, São Conrado).
+ * Dados: convite oficial "Feijoia 2027" (realização Camarotes do Francês + Global Hospitality).
+ * Página simples, só no Portfólio completo. CTA no WhatsApp do Francês, não nos e-mails do convite.
+ * Fotos: 15ª edição (fev/2025, Hotel Santa Teresa MGallery), cobertura do Portal IN. Sem preços.
+ */
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const m = (f: string) => `${base}/media/feijoada/${f}`;
+
+const atracoes = [
+  'Mirante Samba Show',
+  'Coroação da Rainha da Feijoada',
+  'Corte Real do Carnaval Carioca',
+  'DJ Flashback',
+  'G.R.E.S. Acadêmicos do Grande Rio',
+  'Désiré Cher & convidados',
+];
+
+const patrocinadores = ['Salton', 'Prezunic', 'Búzios Brut', 'Mirante Rocinha', 'Cachaça Sete Engenhos'];
+
+const fotos = [
+  { f: 'convidados-1.jpg', a: 'Grupo de convidados com a camisa da Feijoada do Francês diante das panelas de barro', c: 'larga' },
+  { f: 'buffet.jpg', a: 'Panelas de barro com couve, torresmo e farofa no buffet', c: 'alta' },
+  { f: 'convidados-2.jpg', a: 'Convidadas com a camisa da Feijoada do Francês' },
+  { f: 'alexis-passista.jpg', a: 'Alexis de Vaulx com uma passista e uma convidada', c: 'alta' },
+  { f: 'convidados-3.jpg', a: 'Três convidados brindando com taças de espumante' },
+  { f: 'prato.jpg', a: 'Prato de feijoada com arroz, couve, laranja e farofa' },
+  { f: 'convidados-5.jpg', a: 'Convidados de chapéu brindando no jardim' },
+];
+---
+
+<Base
+  marca="feijoada"
+  titulo="Feijoia 2027 · A feijoada do Carnaval Carioca · Feijoada do Francês"
+  descricao="Feijoia 2027, a Feijoada do Francês: 23 de janeiro, das 14h às 20h, no Hotel Nacional, em São Conrado. Samba, feijoada e Carnaval, com realização dos Camarotes do Francês e do Global Hospitality."
+  imagem="/media/feijoada/samba.jpg"
+>
+  <!-- ABERTURA -->
+  <section class="fj-abertura" data-abertura aria-labelledby="fj-titulo">
+    <div class="fj-abertura__midia" aria-hidden="true">
+      <img src={m('samba.jpg')} alt="" fetchpriority="high" width="1500" height="1000" />
+    </div>
+    <div class="wrap">
+      <div class="fj-realizacao revela">
+        <img src={base + '/media/marca/logo-frances-negativo.png'} alt="Camarotes do Francês" width="1133" height="745" />
+        <span aria-hidden="true"></span>
+        <img src={base + '/media/marca/logo-global-hospitality.png'} alt="Global Hospitality" width="799" height="346" />
+      </div>
+      <p class="fj-olho revela" data-atraso="1">Apresentam</p>
+      <h1 id="fj-titulo" class="fj-titulo revela" data-atraso="1">Feijoia <span>2027</span></h1>
+      <p class="fj-sub revela" data-atraso="2">A feijoada do Carnaval Carioca</p>
+      <dl class="fj-servico revela" data-atraso="2">
+        <div><dt>Data</dt><dd>23 de janeiro<small>Sábado</small></dd></div>
+        <div><dt>Horário</dt><dd>14h às 20h</dd></div>
+        <div><dt>Local</dt><dd>Hotel Nacional<small>São Conrado, Rio de Janeiro</small></dd></div>
+      </dl>
+      <div class="acoes revela" data-atraso="3">
+        <a class="btn btn--wa" data-wa="fj-abertura" href="#contato"><WhatsIcon /> Quero participar</a>
+        <a class="btn btn--linha" href="#atracoes">Ver as atrações</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- A FEIJOADA -->
+  <section class="secao fj-sobre" aria-labelledby="fj-sobre">
+    <div class="wrap fj-sobre__grade">
+      <div>
+        <p class="olho revela">Feijoada do Francês</p>
+        <h2 id="fj-sobre" class="revela" data-atraso="1">O Carnaval começa <em>à mesa.</em></h2>
+        <p class="lead revela" data-atraso="2">
+          Uma tarde de samba, feijoada e Carnaval no Hotel Nacional, em São Conrado, de frente para o mar. A Feijoada do Francês, que
+          Alexis de Vaulx comanda no Rio, chegou à 16ª edição em 2026 e abre a temporada de Carnaval com escola de samba, música e
+          convidados.
+        </p>
+      </div>
+      <figure class="fj-foto fj-foto--alta revela" data-atraso="2">
+        <img src={m('mesa.jpg')} alt="Prato de feijoada com arroz, couve, laranja e bolinhos" loading="lazy" width="1000" height="1500" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- ATRAÇÕES E PATROCINADORES -->
+  <section class="secao fj-atracoes" id="atracoes" aria-labelledby="fj-atracoes">
+    <div class="wrap">
+      <p class="olho revela">Atrações</p>
+      <h2 id="fj-atracoes" class="revela" data-atraso="1">Samba do começo <em>ao fim da tarde.</em></h2>
+      <ul class="fj-lista">
+        {atracoes.map((a, i) => <li class="revela" data-atraso={String(i % 3)}>{a}</li>)}
+      </ul>
+      <div class="fj-patrocinio revela">
+        <p class="fj-rotulo">Patrocinadores oficiais</p>
+        <ul>
+          {patrocinadores.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOTOS -->
+  <section class="secao fj-fotos" id="fotos" aria-labelledby="fj-fotos">
+    <div class="wrap">
+      <p class="olho revela">Edições anteriores</p>
+      <h2 id="fj-fotos" class="revela" data-atraso="1">Quem foi, <em>volta.</em></h2>
+      <div class="fj-galeria">
+        {
+          fotos.map((f) => (
+            <figure class:list={['fj-foto revela', f.c && 'fj-foto--' + f.c]}>
+              <img src={m(f.f)} alt={f.a} loading="lazy" />
+            </figure>
+          ))
+        }
+      </div>
+      <p class="fj-nota">Fotos da 15ª edição, em 2025: Paulla Pinheiro e Reginaldo Teixeira, para o Portal IN.</p>
+    </div>
+  </section>
+
+  <!-- CONVERSA -->
+  <section class="fj-final" id="contato" aria-labelledby="fj-final">
+    <div class="wrap">
+      <p class="fj-olho revela">23 de janeiro de 2027 · Hotel Nacional</p>
+      <h2 id="fj-final" class="revela" data-atraso="1">Vem para a <em>Feijoia?</em></h2>
+      <p class="lead revela" data-atraso="2">Convites e informações direto com o Francês, pelo WhatsApp.</p>
+      <div class="acoes revela" data-atraso="3">
+        <a class="btn btn--wa" data-wa="fj-encerramento" href="#contato"><WhatsIcon /> Falar com o Francês</a>
+        <a class="btn btn--linha" href={base + '/'}>Ver outras experiências</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="rodape fj-rodape" slot="rodape">
+    <div class="wrap rodape__grade">
+      <div>
+        <h4>Feijoia 2027 · A feijoada do Carnaval Carioca</h4>
+        <p>Hotel Nacional · São Conrado · Rio de Janeiro</p>
+        <p>Realização: Camarotes do Francês e Global Hospitality</p>
+        <p><a href={base + '/'}>Todas as experiências do Francês</a></p>
+      </div>
+      <div>
+        <h4>Sobre o conteúdo</h4>
+        <p>
+          Data, horário, local, atrações e patrocinadores vêm do convite oficial da Feijoia 2027. A 16ª edição em 2026 é citada pelo
+          <a href="https://oglobo.globo.com/ela/gente/noticia/2026/01/30/quem-e-alexis-de-vaulx-o-frances-que-atua-entre-feijoadas-camarotes-e-festivais-no-carnaval-do-rio.ghtml" target="_blank" rel="noopener">O Globo</a>.
+          Fotos da 15ª edição:
+          <a href="https://www.portalin.com.br/galerias/feijoada-do-frances-reune-gastronomia-e-samba-no-hotel-santa-teresa-mgallery/" target="_blank" rel="noopener">Portal IN</a>.
+        </p>
+      </div>
+    </div>
+  </footer>
+</Base>
