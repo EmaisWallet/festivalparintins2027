@@ -41,7 +41,7 @@ Estrutura da proposta (10 páginas, 9 sem hospedagem):
 | 4 | A experiência: frase, espaços escolhidos, fotos, números com fonte | catálogo |
 | 5 | Jornada do convidado, do convite à volta | proposta (ou jornada padrão do catálogo) |
 | 6 | O que está incluído | catálogo |
-| 7 | Hospedagem (opcional) | catálogo |
+| 7 | Hospedagem (opcional; sempre em Parintins) | catálogo |
 | 8 | Formatos: 1 a 3 opções, uma recomendada, investimento opcional | proposta |
 | 9 | Depois do evento, próximos passos e condições | proposta |
 | 10 | Contato com o WhatsApp do Francês | catálogo + config |
@@ -63,7 +63,9 @@ Cole isto no Claude junto com o briefing:
 > 2. Escreva em PT-BR, frases curtas, tom de anfitrião. Carta em primeira pessoa do Francês, 2 a 4 parágrafos,
 >    citando o objetivo do cliente com as palavras do briefing.
 > 3. Título da capa = a ideia da proposta em uma frase (não o nome do evento).
-> 4. 1 a 3 formatos, um recomendado. Investimento só se o Francês tiver passado o valor; senão "Sob consulta".
+> 4. 1 a 3 formatos, um recomendado. Em Parintins só existe o pacote completo (ingresso + hospedagem):
+>    um formato só, nunca camarote ou hospedagem avulsos. Não cite a Amazon Best; o camarote é do Francês.
+>    Investimento só se o Francês tiver passado o valor; senão "Sob consulta".
 > 5. `status: 'rascunho'`. Liste no fim o que ficou em aberto para o Francês confirmar.
 > 6. Rode `npm run build`, abra `/propostas/<slug>` e confira o PDF antes de abrir o PR.
 

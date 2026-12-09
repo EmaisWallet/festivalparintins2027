@@ -58,6 +58,8 @@ export interface EventoCatalogo {
   pagina: string;
   /** Aviso sobre a origem das fotos. */
   notaFotos: string;
+  /** Só vende o pacote completo (evento + hospedagem): a hospedagem entra sempre e não há opção avulsa. */
+  soPacoteCompleto?: boolean;
 }
 
 export const CATALOGO: Record<SlugEvento, EventoCatalogo> = {
@@ -65,7 +67,7 @@ export const CATALOGO: Record<SlugEvento, EventoCatalogo> = {
     slug: 'parintins',
     nome: 'Festival de Parintins 2027',
     marca: 'Camarote do Francês',
-    assinatura: 'Camarote do Francês em parceria com Amazon Best',
+    assinatura: 'Camarote do Francês · Festival de Parintins',
     local: 'Bumbódromo · Parintins, Amazonas',
     datas: '25, 26 e 27 de junho de 2027',
     frase: 'Parintins não se assiste. Se vive por dentro.',
@@ -79,7 +81,7 @@ export const CATALOGO: Record<SlugEvento, EventoCatalogo> = {
       { src: '/media/camarote/buffet.jpg', alt: 'Buffet do camarote com arranjos de helicônias' },
       { src: '/media/camarote/fogos-camarote.jpg', alt: 'Convidados no camarote com fogos ao fundo' },
       { src: '/media/camarote/lounge.jpg', alt: 'Lounge com sofás brancos e plantas no camarote' },
-      { src: '/media/camarote/torcida-camarote.jpg', alt: 'Convidado comemorando com a camisa do camarote' },
+      { src: '/media/camarote/convidados.jpg', alt: 'Convidada se servindo no buffet do camarote' },
       { src: '/media/festival/alegoria-noite.jpg', alt: 'Alegoria iluminada na arena do Bumbódromo' },
     ],
     fatos: [
@@ -140,6 +142,8 @@ export const CATALOGO: Record<SlugEvento, EventoCatalogo> = {
     ],
     pagina: '/parintins',
     notaFotos: 'Fotos de edições anteriores do camarote e da Kwati.',
+    // Regra do Francês (09/12/2026): em Parintins só se vende o pacote completo, ingresso + hospedagem.
+    soPacoteCompleto: true,
   },
 
   'global-hospitality': {

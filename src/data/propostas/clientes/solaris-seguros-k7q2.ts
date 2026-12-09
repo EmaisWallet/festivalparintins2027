@@ -27,7 +27,7 @@ const proposta: Proposta = {
   carta: [
     'Marina, obrigado pela conversa. Você me contou que a Rota Solaris precisa de um prêmio que os corretores não consigam comprar sozinhos, e que dê vontade de contar para todo mundo na volta.',
     'Parintins é isso. São três noites que quase ninguém vive de dentro, numa ilha no meio do Amazonas, com a arena a poucos metros. Montei esta proposta para que o seu grupo só precise fazer a mala: do aeroporto à última toada, a gente cuida.',
-    'Separei duas formas de fazer. Escolha a que encaixa melhor no orçamento da campanha e me chame no WhatsApp para ajustarmos os detalhes.',
+    'O pacote já inclui camarote, hospedagem e transfers. Me chame no WhatsApp para ajustarmos os detalhes do grupo.',
   ],
 
   entendimento: {
@@ -51,27 +51,14 @@ const proposta: Proposta = {
 
   opcoes: [
     {
-      nome: 'Rota completa',
+      nome: 'Pacote completo',
       resumo: 'Camarote e hospedagem num pacote só. O grupo não pensa em nada.',
-      recomendada: true,
       itens: [
         '34 lugares no camarote azul nas três noites',
         'Hospedagem na Kwati de quinta a domingo, em suítes duplas',
         'Pensão completa e transfers aeroporto, centro e Bumbódromo',
         'Kit de cada noite: ingresso, camisa de acesso e brindes',
         'Shows do Club na área VIP',
-        'Relatório pós-evento',
-      ],
-      investimento: 'Sob consulta',
-      investimentoNota: 'Valor por convidado, três noites',
-    },
-    {
-      nome: 'Só as noites',
-      resumo: 'Para quando a Solaris já cuida da viagem e da hospedagem.',
-      itens: [
-        '34 lugares no camarote azul nas três noites',
-        'Buffet completo e open bar',
-        'Kit de cada noite: ingresso, camisa de acesso e brindes',
         'Relatório pós-evento',
       ],
       investimento: 'Sob consulta',
@@ -86,7 +73,7 @@ const proposta: Proposta = {
   ],
 
   proximos: [
-    'Escolher o formato e confirmar o número de convidados',
+    'Confirmar o número de convidados',
     'Reservar os lugares com o sinal',
     'Enviar a lista de nomes até 30 dias antes da viagem',
   ],

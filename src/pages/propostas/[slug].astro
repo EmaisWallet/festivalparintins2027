@@ -31,7 +31,7 @@ const dataLonga = (iso: string) =>
 
 const espacos = p.incluir.espacos?.length ? ev.espacos.filter((e) => p.incluir.espacos!.includes(e.id)) : ev.espacos;
 const jornada = p.jornada?.length ? p.jornada : ev.jornadaPadrao;
-const hosp = p.incluir.hospedagem ? ev.hospedagem : undefined;
+const hosp = p.incluir.hospedagem || ev.soPacoteCompleto ? ev.hospedagem : undefined;
 const temInvestimento = p.opcoes.some((o) => o.investimento);
 
 const msgWhats = `Olá, Francês! Recebi a proposta ${p.codigo} (${ev.nome}) para a ${p.cliente.nome} e quero seguir com a conversa.`;
@@ -273,7 +273,7 @@ const total = String(paginas.length).padStart(2, '0');
         <header class="pp-cab"><span>Formatos</span><span>{n('formatos')} / {total}</span></header>
         <div>
           <p class="pp-olho">Desenhados para a {p.cliente.nome}</p>
-          <h2 id="pp-for-t" class="pp-h2">{p.opcoes.length > 1 ? <>Duas formas de <em>viver isso.</em></> : <>A proposta.</>}</h2>
+          <h2 id="pp-for-t" class="pp-h2">{p.opcoes.length > 1 ? <>Duas formas de <em>viver isso.</em></> : <>Tudo num pacote <em>só.</em></>}</h2>
         </div>
         <div class:list={['pp-opcoes', 'pp-opcoes--' + p.opcoes.length]}>
           {
