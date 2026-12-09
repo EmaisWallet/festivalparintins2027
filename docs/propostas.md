@@ -31,7 +31,12 @@ Regras do catálogo:
 Copie `clientes/solaris-seguros-k7q2.ts` (o exemplo) e troque o conteúdo. O slug é `nome-do-cliente` + 4
 caracteres aleatórios, para o link não ser adivinhável. A página é gerada sozinha no próximo deploy.
 
-Estrutura da proposta (10 páginas, 9 sem hospedagem):
+Modelos prontos (empresas fictícias), um por evento:
+- Parintins: `clientes/solaris-seguros-k7q2.ts` (pacote completo, tema noite)
+- Carnaval do Rio / Global Hospitality: `clientes/vertice-energia-r3m8.ts` (com ativações de marca, tema vinho)
+- GP de Mônaco: `clientes/atlantica-investimentos-p9w4.ts` (tema riviera)
+
+Estrutura da proposta (9 a 12 páginas, conforme hospedagem e ativações):
 
 | # | Página | De onde vem |
 |---|--------|-------------|
@@ -42,7 +47,9 @@ Estrutura da proposta (10 páginas, 9 sem hospedagem):
 | 5 | Jornada do convidado, do convite à volta | proposta (ou jornada padrão do catálogo) |
 | 6 | O que está incluído | catálogo |
 | 7 | Hospedagem (opcional; sempre em Parintins) | catálogo |
-| 8 | Formatos: 1 a 3 opções, uma recomendada, investimento opcional | proposta |
+| 8 | Ativações de marca (opcional, `incluir.ativacoes`; só Global por ora) | catálogo |
+| 9 | Formatos: 1 a 3 opções, uma recomendada | proposta |
+| 10 | Investimento: valor de cada formato ou "A definir", e o que define o valor | proposta |
 | 9 | Depois do evento, próximos passos e condições | proposta |
 | 10 | Contato com o WhatsApp do Francês | catálogo + config |
 
@@ -65,7 +72,7 @@ Cole isto no Claude junto com o briefing:
 > 3. Título da capa = a ideia da proposta em uma frase (não o nome do evento).
 > 4. 1 a 3 formatos, um recomendado. Em Parintins só existe o pacote completo (ingresso + hospedagem):
 >    um formato só, nunca camarote ou hospedagem avulsos. Não cite a Amazon Best; o camarote é do Francês.
->    Investimento só se o Francês tiver passado o valor; senão "Sob consulta".
+>    Investimento só se o Francês tiver passado o valor; senão deixe `investimento` vazio (sai "A definir").
 > 5. `status: 'rascunho'`. Liste no fim o que ficou em aberto para o Francês confirmar.
 > 6. Rode `npm run build`, abra `/propostas/<slug>` e confira o PDF antes de abrir o PR.
 

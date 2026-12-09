@@ -1,6 +1,6 @@
 /**
  * PROPOSTA DE EXEMPLO · empresa fictícia.
- * Mostra o modelo preenchido. Os valores de investimento ficam "sob consulta" até o Francês definir a política de preços.
+ * Mostra o modelo preenchido. Valores em aberto ("A definir") até o Francês fechar com o cliente.
  */
 import type { Proposta } from '../tipos';
 
@@ -61,10 +61,14 @@ const proposta: Proposta = {
         'Shows do Club na área VIP',
         'Relatório pós-evento',
       ],
-      investimento: 'Sob consulta',
       investimentoNota: 'Valor por convidado, três noites',
     },
   ],
+
+  investimento: {
+    variaveis: ['Número de convidados', 'Tipo de suíte na Kwati', 'Personalização do kit e dos brindes'],
+    nota: 'Os valores são fechados com o Francês depois de confirmado o grupo.',
+  },
 
   posEvento: [
     'Seleção de fotos das três noites para uso interno da Solaris',

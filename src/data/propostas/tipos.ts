@@ -23,8 +23,8 @@ export interface Opcao {
   itens: string[];
   recomendada?: boolean;
   /**
-   * Valor exibido. Texto livre ("R$ 000.000,00", "sob consulta").
-   * Deixe vazio para esconder a linha de investimento.
+   * Valor exibido na página de investimento. Texto livre ("R$ 000.000,00").
+   * Vazio = "A definir" (o slide já sai pronto, com o valor em aberto).
    */
   investimento?: string;
   /** Observação abaixo do valor ("por convidado, 3 noites"). */
@@ -54,8 +54,8 @@ export interface Proposta {
 
   /** Qual experiência do catálogo. Puxa fotos, fatos, inclusos e jornada padrão. */
   evento: SlugEvento;
-  /** Partes do catálogo que entram (ex.: hospedagem só se o pacote tiver). */
-  incluir: { hospedagem?: boolean; espacos?: string[] };
+  /** Partes do catálogo que entram (ex.: hospedagem só se o pacote tiver; ativações de marca, onde o evento tiver). */
+  incluir: { hospedagem?: boolean; espacos?: string[]; ativacoes?: boolean };
 
   /** Título da capa: a ideia da proposta em uma frase. */
   titulo: string;
@@ -80,6 +80,12 @@ export interface Proposta {
 
   /** Formatos/opções da proposta (1 a 3). */
   opcoes: Opcao[];
+
+  /**
+   * Página de investimento. Sai sempre; cada formato mostra o valor ou "A definir".
+   * `variaveis` lista o que muda o valor (convidados, noites, personalização...).
+   */
+  investimento?: { variaveis: string[]; nota?: string };
 
   /** O que entregamos depois do evento. */
   posEvento: string[];

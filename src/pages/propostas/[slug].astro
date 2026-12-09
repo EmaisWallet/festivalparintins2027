@@ -32,12 +32,14 @@ const dataLonga = (iso: string) =>
 const espacos = p.incluir.espacos?.length ? ev.espacos.filter((e) => p.incluir.espacos!.includes(e.id)) : ev.espacos;
 const jornada = p.jornada?.length ? p.jornada : ev.jornadaPadrao;
 const hosp = p.incluir.hospedagem || ev.soPacoteCompleto ? ev.hospedagem : undefined;
-const temInvestimento = p.opcoes.some((o) => o.investimento);
+const ativ = p.incluir.ativacoes ? ev.ativacoes : undefined;
+const nOpcoes = ['', 'Tudo num pacote', 'Duas formas de', 'Três formas de'][p.opcoes.length] ?? 'Formas de';
+const variaveis = p.investimento?.variaveis ?? [];
 
 const msgWhats = `Olá, Francês! Recebi a proposta ${p.codigo} (${ev.nome}) para a ${p.cliente.nome} e quero seguir com a conversa.`;
 
 // Numeração das páginas: monta a lista e depois usa o índice.
-const paginas = ['capa', 'carta', 'entendimento', 'experiencia', 'jornada', 'incluso', ...(hosp ? ['hospedagem'] : []), 'formatos', 'depois', 'contato'];
+const paginas = ['capa', 'carta', 'entendimento', 'experiencia', 'jornada', 'incluso', ...(hosp ? ['hospedagem'] : []), ...(ativ ? ['ativacoes'] : []), 'formatos', 'investimento', 'depois', 'contato'];
 const n = (id: string) => String(paginas.indexOf(id) + 1).padStart(2, '0');
 const total = String(paginas.length).padStart(2, '0');
 ---
@@ -213,7 +215,7 @@ const total = String(paginas.length).padStart(2, '0');
       <section class="pp pp-clara pp-incluso" aria-labelledby="pp-inc-t">
         <header class="pp-cab"><span>O que está incluído</span><span>{n('incluso')} / {total}</span></header>
         <div>
-          <p class="pp-olho">Em cada noite</p>
+          <p class="pp-olho">{ev.inclusoOlho}</p>
           <h2 id="pp-inc-t" class="pp-h2">Tudo resolvido, <em>do primeiro ao último minuto.</em></h2>
         </div>
         <div class="pp-inc__grade">
@@ -249,7 +251,7 @@ const total = String(paginas.length).padStart(2, '0');
               <div>
                 <p class="pp-olho">{hosp.nome}</p>
                 <h2 id="pp-hosp-t" class="pp-h2">
-                  À beira do lago, <em>o tempo passa diferente.</em>
+                  {hosp.titulo} <em>{hosp.tituloDestaque}</em>
                 </h2>
                 <p class="pp-lead">{hosp.texto}</p>
                 <ul class="pp-lista">
@@ -268,12 +270,44 @@ const total = String(paginas.length).padStart(2, '0');
         )
       }
 
+      {
+        ativ && (
+          <section class="pp pp-ativ" aria-labelledby="pp-ativ-t">
+            <header class="pp-cab">
+              <span>Para a sua marca</span>
+              <span>
+                {n('ativacoes')} / {total}
+              </span>
+            </header>
+            <div class="pp-hosp__grade">
+              <div>
+                <p class="pp-olho">Ativações para empresas</p>
+                <h2 id="pp-ativ-t" class="pp-h2">
+                  {ativ.titulo} <em>{ativ.tituloDestaque}</em>
+                </h2>
+                <p class="pp-lead">{ativ.texto}</p>
+                <ol class="pp-ativ__lista">
+                  {ativ.itens.map((i) => (
+                    <li>{i}</li>
+                  ))}
+                </ol>
+              </div>
+              <div class="pp-ativ__fotos">
+                {ativ.fotos.map((f) => (
+                  <img src={u(f.src)} alt={f.alt} loading="lazy" />
+                ))}
+              </div>
+            </div>
+          </section>
+        )
+      }
+
       <!-- FORMATOS -->
       <section class="pp pp-formatos" aria-labelledby="pp-for-t">
         <header class="pp-cab"><span>Formatos</span><span>{n('formatos')} / {total}</span></header>
         <div>
           <p class="pp-olho">Desenhados para a {p.cliente.nome}</p>
-          <h2 id="pp-for-t" class="pp-h2">{p.opcoes.length > 1 ? <>Duas formas de <em>viver isso.</em></> : <>Tudo num pacote <em>só.</em></>}</h2>
+          <h2 id="pp-for-t" class="pp-h2">{nOpcoes} <em>{p.opcoes.length > 1 ? 'viver isso.' : 'só.'}</em></h2>
         </div>
         <div class:list={['pp-opcoes', 'pp-opcoes--' + p.opcoes.length]}>
           {
@@ -287,15 +321,53 @@ const total = String(paginas.length).padStart(2, '0');
                     <li>{i}</li>
                   ))}
                 </ul>
-                {temInvestimento && o.investimento && (
-                  <div class="pp-opcao__inv">
-                    <small>Investimento</small>
-                    <strong>{o.investimento}</strong>
-                    {o.investimentoNota && <span>{o.investimentoNota}</span>}
-                  </div>
-                )}
               </article>
             ))
+          }
+        </div>
+      </section>
+
+      <!-- INVESTIMENTO -->
+      <section class="pp pp-inv" aria-labelledby="pp-inv-t">
+        <header class="pp-cab"><span>Investimento</span><span>{n('investimento')} / {total}</span></header>
+        <div>
+          <p class="pp-olho">Valores para a {p.cliente.nome}</p>
+          <h2 id="pp-inv-t" class="pp-h2">O investimento, <em>sob medida.</em></h2>
+        </div>
+        <div class="pp-inv__grade">
+          <table class="pp-inv__tabela">
+            <thead>
+              <tr><th scope="col">Formato</th><th scope="col">Investimento</th></tr>
+            </thead>
+            <tbody>
+              {
+                p.opcoes.map((o) => (
+                  <tr>
+                    <th scope="row">
+                      {o.nome}
+                      <small>{o.resumo}</small>
+                    </th>
+                    <td class:list={{ 'is-aberto': !o.investimento }}>
+                      <strong>{o.investimento || 'A definir'}</strong>
+                      {o.investimentoNota && <small>{o.investimentoNota}</small>}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+          {
+            variaveis.length > 0 && (
+              <div class="pp-inv__var">
+                <p class="pp-olho">O que define o valor</p>
+                <ul class="pp-lista pp-lista--escura">
+                  {variaveis.map((v) => (
+                    <li>{v}</li>
+                  ))}
+                </ul>
+                {p.investimento?.nota && <p class="pp-inv__nota">{p.investimento.nota}</p>}
+              </div>
+            )
           }
         </div>
       </section>

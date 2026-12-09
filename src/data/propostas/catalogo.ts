@@ -7,7 +7,7 @@
  */
 import type { Passo } from './tipos';
 
-export type SlugEvento = 'parintins' | 'global-hospitality';
+export type SlugEvento = 'parintins' | 'global-hospitality' | 'monaco';
 
 export interface Foto {
   src: string;
@@ -45,14 +45,18 @@ export interface EventoCatalogo {
   frase: string;
   apresentacao: string;
   /** Tema visual da proposta. */
-  tema: 'noite' | 'vinho';
+  tema: 'noite' | 'vinho' | 'riviera';
   logo: { src: string; w: number; h: number };
   capa: Foto;
   galeria: Foto[];
   fatos: Fato[];
   espacos: Espaco[];
   inclusos: GrupoIncluso[];
-  hospedagem?: { nome: string; texto: string; itens: string[]; fotos: Foto[] };
+  /** Olho da página "O que está incluído" ("Em cada noite"). */
+  inclusoOlho: string;
+  hospedagem?: { nome: string; titulo: string; tituloDestaque: string; texto: string; itens: string[]; fotos: Foto[] };
+  /** Oportunidades de marca para empresas (entram com `incluir.ativacoes`). */
+  ativacoes?: { titulo: string; tituloDestaque: string; texto: string; itens: string[]; fotos: Foto[] };
   jornadaPadrao: Passo[];
   /** Página pública do evento, para o cliente ver mais. */
   pagina: string;
@@ -70,7 +74,7 @@ export const CATALOGO: Record<SlugEvento, EventoCatalogo> = {
     assinatura: 'Camarote do Francês · Festival de Parintins',
     local: 'Bumbódromo · Parintins, Amazonas',
     datas: '25, 26 e 27 de junho de 2027',
-    frase: 'Parintins não se assiste. Se vive por dentro.',
+    frase: 'Parintins não se assiste. Se sente na pele.',
     apresentacao:
       'Três noites de duelo entre Caprichoso e Garantido, vistas de dois camarotes no nível da arena do Bumbódromo. O complexo cultural do boi-bumbá é Patrimônio Cultural do Brasil, reconhecido pelo Iphan em 2018.',
     tema: 'noite',
@@ -114,8 +118,11 @@ export const CATALOGO: Record<SlugEvento, EventoCatalogo> = {
       },
       { titulo: 'Kit de cada noite', itens: ['Ingresso e camisa de acesso para cada noite', 'Toalhas refrescantes', 'Brindes'] },
     ],
+    inclusoOlho: 'Em cada noite',
     hospedagem: {
       nome: 'Kwati River Club',
+      titulo: 'À beira do lago,',
+      tituloDestaque: 'o tempo passa diferente.',
       texto: 'Um river club à beira do Lago Macurany, com piscina, deck, spa e gastronomia.',
       itens: [
         'Suíte dupla com cama queen, de quinta a domingo',
@@ -188,6 +195,29 @@ export const CATALOGO: Record<SlugEvento, EventoCatalogo> = {
       },
       { titulo: 'Chegada', itens: ['Meeting point exclusivo', 'Camiseta customizada no local', 'Transporte do camarote'] },
     ],
+    inclusoOlho: 'Em cada noite',
+    // Slide "Para empresas" da apresentação Global Hospitality 2027 (Leonardo, 09/12/2026).
+    ativacoes: {
+      titulo: 'A sua marca',
+      tituloDestaque: 'no maior espetáculo da Terra.',
+      texto:
+        'Além dos ingressos para endomarketing, networking e relacionamento, o camarote abre espaço para a empresa apresentar produtos e serviços a um público selecionado, de alto poder aquisitivo.',
+      itens: [
+        'Sampling no credenciamento',
+        'Logomarca nas camisas e pulseiras dos convidados',
+        'Plotagem das vans e dos ônibus dos traslados',
+        'Naming rights da fachada monumental do camarote',
+        'Anúncios no LED interno e nas 10 TVs do camarote',
+        'Coluna envelopada do camarote',
+        'Publicidade em produtos',
+        'Marketing de influência com influenciadores',
+      ],
+      fotos: [
+        { src: '/media/global/espaco-marca-bar.jpg', alt: 'Bar personalizado com a marca de uma empresa no camarote' },
+        { src: '/media/global/ativacao-painel.jpg', alt: 'Painel de ativação de marca no camarote' },
+        { src: '/media/global/customizacao-1.jpg', alt: 'Convidados customizando camisetas no meeting point' },
+      ],
+    },
     jornadaPadrao: [
       { quando: 'Antes', titulo: 'Meeting point', texto: 'Os convidados se encontram, customizam a camiseta e seguem juntos para a avenida.' },
       { quando: 'Chegada', titulo: 'Setor 9', texto: 'Recepção no camarote, com open bar e buffet desde o primeiro minuto.' },
@@ -196,5 +226,56 @@ export const CATALOGO: Record<SlugEvento, EventoCatalogo> = {
     ],
     pagina: '/global-hospitality',
     notaFotos: 'Fotos da apresentação Global Hospitality 2027.',
+  },
+
+  monaco: {
+    slug: 'monaco',
+    nome: 'GP de Mônaco 2027',
+    marca: 'Fim de semana VIP em Mônaco',
+    assinatura: 'Experiences do Francês · Grande Prêmio de Mônaco',
+    local: 'Monte-Carlo · Principado de Mônaco',
+    datas: '4, 5 e 6 de junho de 2027',
+    frase: 'A velocidade encontra a Riviera.',
+    apresentacao:
+      'Um espaço único, selecionado pelo Francês, com vista privilegiada para o circuito e para a cidade de Mônaco, comidas e bebidas divinas, glamour e muita festa. Em 2027, Mônaco recebe pela primeira vez uma corrida sprint.',
+    tema: 'riviera',
+    logo: { src: '/media/marca/logo-frances-negativo.png', w: 1133, h: 745 },
+    capa: { src: '/media/monaco/porto-circuito.jpg', alt: 'Circuito de Mônaco ao lado do porto, com iates e prédios da cidade' },
+    galeria: [
+      { src: '/media/monaco/terraco-cassino.jpg', alt: 'Convidados no terraço da Casino Square durante o Grande Prêmio' },
+      { src: '/media/monaco/curva-dupla.jpg', alt: 'Carros de Fórmula 1 numa curva do circuito de Mônaco' },
+      { src: '/media/monaco/iates-torcida.jpg', alt: 'Iates e torcida no porto de Mônaco durante a corrida' },
+      { src: '/media/monaco/mesa-terraco.jpg', alt: 'Terraço com mesas postas e o mar de Mônaco ao fundo' },
+      { src: '/media/monaco/credenciais.jpg', alt: 'Credenciais do Grande Prêmio de Mônaco sobre uma mesa' },
+      { src: '/media/monaco/convidados-cassino.jpg', alt: 'Alexis de Vaulx e uma convidada com o Cassino de Monte-Carlo ao fundo' },
+    ],
+    fatos: [
+      { valor: '1ª', texto: 'corrida sprint da história de Mônaco, em 2027', fonte: 'Autosport, calendário 2027 da F1' },
+      { valor: '3 dias', texto: 'de pista: treinos, sprint, classificação e o Grande Prêmio' },
+      { valor: '24 anos', texto: 'do Francês vivendo pela Côte d’Azur' },
+      { valor: 'Desde 2010', texto: 'Alexis de Vaulx é Embaixador da Côte d’Azur no Brasil' },
+    ],
+    espacos: [
+      {
+        id: 'espaco',
+        nome: 'Espaço selecionado pelo Francês',
+        destaque: 'Vista para o circuito e a cidade',
+        texto: 'Um lugar escolhido a dedo para ver a corrida e viver o clima de Monte-Carlo, do primeiro treino à bandeirada.',
+      },
+    ],
+    inclusos: [
+      { titulo: 'Vista privilegiada', itens: ['Espaço com vista para o circuito e a cidade', 'Acesso nos dias escolhidos'] },
+      { titulo: 'Gastronomia e bar', itens: ['Comidas e bebidas à altura da Riviera', 'Do primeiro treino à bandeirada final'] },
+      { titulo: 'O anfitrião', itens: ['O Francês cuida dos detalhes e recebe cada convidado', 'Conversa direta pelo WhatsApp, do convite ao brinde de domingo'] },
+    ],
+    inclusoOlho: 'No fim de semana',
+    jornadaPadrao: [
+      { quando: 'Sexta, 4 de junho', titulo: 'Os motores acordam', texto: 'Treino livre e a classificação para a corrida sprint.' },
+      { quando: 'Sábado, 5 de junho', titulo: 'Sprint e classificação', texto: 'A primeira sprint de Mônaco e a disputa pelo grid de domingo.' },
+      { quando: 'Domingo, 6 de junho', titulo: 'O Grande Prêmio', texto: 'A corrida mais glamourosa do calendário, nas ruas de Monte-Carlo.' },
+      { quando: 'Depois', titulo: 'O relatório', texto: 'Fotos e destaques do fim de semana reunidos para o grupo.' },
+    ],
+    pagina: '/monaco',
+    notaFotos: 'Fotos do Francês com convidados no Grande Prêmio de 2025 e do circuito (Wikimedia Commons).',
   },
 };
