@@ -1,5 +1,5 @@
 /**
- * Modelo de dados de uma proposta comercial das Experiências do Francês.
+ * Modelo de dados de uma proposta comercial da Experiences do Francês.
  *
  * Cada proposta é um arquivo em src/data/propostas/clientes/<slug>.ts que exporta `default` com este formato.
  * A página fica em /propostas/<slug> e imprime em PDF (A4 deitado, uma seção por página).

@@ -1,4 +1,4 @@
-# Vertical de propostas comerciais · Experiências do Francês
+# Vertical de propostas comerciais · Experiences do Francês
 
 Cada empresa recebe uma proposta própria: uma página com link privado (`/propostas/<slug>`) que também vira PDF
 (botão **Baixar PDF** ou Ctrl+P → Salvar como PDF, A4 deitado, uma seção por página).
@@ -16,7 +16,7 @@ Cada empresa recebe uma proposta própria: uma página com link privado (`/propo
 
 ### 1. Briefing
 O formulário em `/propostas/briefing` não guarda nada: gera um texto que começa com
-`BRIEFING DE PROPOSTA · Experiências do Francês`. Copie e cole para o agente, ou envie pelo WhatsApp.
+`BRIEFING DE PROPOSTA · Experiences do Francês`. Copie e cole para o agente, ou envie pelo WhatsApp.
 
 ### 2. Conteúdo do evento (catálogo)
 Tudo o que é sobre o **evento** vem do catálogo: datas, local, capacidade dos espaços, o que está incluído,
@@ -56,7 +56,7 @@ Estrutura da proposta (10 páginas, 9 sem hospedagem):
 
 Cole isto no Claude junto com o briefing:
 
-> Você é o agente de propostas das Experiências do Francês. Com o briefing abaixo, crie
+> Você é o agente de propostas da Experiences do Francês. Com o briefing abaixo, crie
 > `src/data/propostas/clientes/<slug>.ts` seguindo `src/data/propostas/tipos.ts` e o exemplo
 > `solaris-seguros-k7q2.ts`. Regras:
 > 1. Fatos do evento só do `catalogo.ts`. Não invente números, serviços, capacidades ou preços.

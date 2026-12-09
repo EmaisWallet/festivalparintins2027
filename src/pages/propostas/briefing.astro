@@ -1,6 +1,6 @@
 ---
 /**
- * Briefing de proposta · Experiências do Francês
+ * Briefing de proposta · Experiences do Francês
  * Formulário para o Francês, o Hélio ou o próprio cliente registrar o pedido.
  * Não guarda nada no servidor: gera um texto padronizado para copiar ou mandar pelo WhatsApp.
  * Esse texto é a entrada do agente de propostas (ver docs/propostas.md).
@@ -21,14 +21,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Briefing de proposta · Experiências do Francês</title>
+    <title>Briefing de proposta · Experiences do Francês</title>
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/png" href={base + '/media/marca/favicon.png'} />
   </head>
   <body class="pp-corpo pp-tema-noite">
     <main class="bf">
       <header class="bf-topo">
-        <span class="pp-marca">Experiências <em>do Francês</em></span>
+        <span class="pp-marca">Experiences <em>do Francês</em></span>
         <p class="pp-olho">Briefing de proposta</p>
         <h1 class="pp-h2">Conte o que a empresa quer viver. <em>A proposta sai daqui.</em></h1>
         <p class="pp-lead">Leva uns 5 minutos. Ao final, copie o briefing ou envie direto para o Francês pelo WhatsApp.</p>
@@ -129,7 +129,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
       function texto() {
         const d = new FormData(form);
-        const linhas = ['BRIEFING DE PROPOSTA · Experiências do Francês'];
+        const linhas = ['BRIEFING DE PROPOSTA · Experiences do Francês'];
         for (const [k, r] of Object.entries(rotulos)) {
           const v = String(d.get(k) ?? '').trim();
           if (v) linhas.push(`${r}: ${v}`);
