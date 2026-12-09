@@ -1164,3 +1164,11 @@
     background: #1d1d22;
   }
 }
+@media print {
+  .pp-inc__fotos {
+    height: 52mm;
+  }
+  .pp-inc__grupo ul {
+    gap: 1mm;
+  }
+}
