@@ -35,10 +35,6 @@ export const FONTES = {
     titulo: 'O Globo, 30/01/2026 — Quem é Alexis de Vaulx',
     url: 'https://oglobo.globo.com/ela/gente/noticia/2026/01/30/quem-e-alexis-de-vaulx-o-frances-que-atua-entre-feijoadas-camarotes-e-festivais-no-carnaval-do-rio.ghtml',
   },
-  parintins24: {
-    titulo: 'Parintins 24hs, 07/06/2017 — Camarote Amazon Best no Bumbódromo',
-    url: 'https://parintins24hs.com.br/camarote-amazon-best-e-lancado-com-134-m2-no-bumbodromo-e-abre-vendas-de-ingressos/',
-  },
   kwati: {
     titulo: 'Kwati River Club',
     url: 'https://kwaticlub.com/',
@@ -57,7 +53,6 @@ export const ORDEM_FONTES: ChaveFonte[] = [
   'propmark',
   'estadoMinas',
   'oglobo',
-  'parintins24',
   'kwati',
 ];
 

@@ -1,0 +1,138 @@
+// Modelo de dados pensado para vários clientes (workspaces) desde o início.
+// Hoje roda com um arquivo JSON local; ao ir ao ar, o mesmo formato vira tabelas
+// num banco (ex.: Postgres/Supabase), uma linha por registro, sempre com workspaceId.
+
+export type Rede = "instagram" | "linkedin";
+export type Papel = "admin" | "aprovador" | "colaborador" | "leitor";
+
+export interface Usuario {
+  id: string;
+  nome: string;
+  papel: Papel;
+  funcao: string;
+}
+
+export interface Medicao {
+  data: string; // ISO yyyy-mm-dd
+  seguidores: number;
+  posts?: number;
+  fonte: string; // de onde veio o número (nunca inventado)
+}
+
+export interface Perfil {
+  id: string;
+  rede: Rede;
+  handle: string;
+  tipo: "pessoal" | "marca";
+  status: "ativo" | "proposto" | "a-criar";
+  observacao?: string;
+  medicoes: Medicao[];
+}
+
+export type StatusPeca = "rascunho" | "em-aprovacao" | "aprovada" | "ajustes" | "agendada" | "publicada";
+
+export interface Arquivo {
+  tipo: "imagem" | "video" | "pdf";
+  src: string;
+  poster?: string;
+  rotulo?: string;
+}
+
+export interface EventoHistorico {
+  em: string; // ISO
+  por: string; // nome
+  acao: string; // ex.: "Criada", "Aprovada", "Ajuste pedido"
+  nota?: string;
+}
+
+export interface Peca {
+  id: string;
+  titulo: string;
+  rede: Rede;
+  formato: "carrossel" | "reel" | "documento" | "imagem" | "story";
+  formatoDetalhe: string;
+  evento: string; // ex.: "Parintins", "Sapucaí"
+  pilar?: string;
+  status: StatusPeca;
+  dataSugerida?: string; // ISO yyyy-mm-dd
+  horario?: string;
+  legenda: string;
+  nota?: string;
+  arquivos: Arquivo[];
+  historico: EventoHistorico[];
+  metricas?: { alcance?: number; salvamentos?: number; envios?: number; fonte: string } | null;
+}
+
+export interface Pauta {
+  id: string;
+  data?: string;
+  rede: Rede;
+  titulo: string;
+  pilar?: string;
+  pecaId?: string;
+  origem: string;
+}
+
+export interface Referencia {
+  id: string;
+  nome: string;
+  tipo: string;
+  comunicacao: string;
+  licao: string;
+  seguidores?: number | null;
+  frequencia?: string | null;
+  segmento: "camarote" | "rp" | "hospitality" | "incentivo";
+}
+
+export interface Achado {
+  texto: string;
+  fonte: string;
+  tema: "comprador" | "instagram" | "linkedin" | "segmento";
+}
+
+export interface Pesquisa {
+  id: string;
+  titulo: string;
+  data: string;
+  status: "concluida" | "parcial" | "planejada";
+  resumo: string;
+  link?: string;
+}
+
+export interface Campanha {
+  id: string;
+  objetivo: string;
+  rede: string;
+  formato: string;
+  publico: string;
+  metrica: string;
+  status: "rascunho" | "pronta" | "no-ar" | "encerrada";
+  verba: number | null;
+  janela?: string;
+}
+
+export interface Workspace {
+  id: string;
+  slug: string;
+  nome: string;
+  cliente: string;
+  porta_voz: string;
+  whatsapp: string;
+  site: string;
+  regras: string[];
+  usuarios: Usuario[];
+  perfis: Perfil[];
+  pecas: Peca[];
+  pautas: Pauta[];
+  referencias: Referencia[];
+  achados: Achado[];
+  pesquisas: Pesquisa[];
+  campanhas: Campanha[];
+  pendencias: { texto: string; dono: string; feito: boolean }[];
+  links: { rotulo: string; url: string }[];
+}
+
+export interface Store {
+  versao: number;
+  workspaces: Workspace[];
+}

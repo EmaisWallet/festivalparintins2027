@@ -11,6 +11,7 @@ import '../styles/global.css';
 import '../styles/hub.css';
 import '../styles/global-hospitality.css';
 import '../styles/monaco.css';
+import '../styles/feijoada.css';
 import '../styles/india.css';
 import { ASSINATURA } from '../config/site';
 import WhatsIcon from '../components/WhatsIcon.astro';
@@ -21,7 +22,7 @@ interface Props {
   descricao: string;
   imagem?: string;
   /** Experiência da página: define cabeçalho, tema e botão flutuante. */
-  marca?: 'hub' | 'parintins' | 'global' | 'monaco' | 'india';
+  marca?: 'hub' | 'parintins' | 'global' | 'monaco' | 'feijoada' | 'india';
 }
 const { titulo, descricao, imagem = '/media/festival/arena-2024.jpg', marca = 'parintins' } = Astro.props;
 const flutuante =
@@ -31,10 +32,13 @@ const flutuante =
       ? 'gh-flutuante'
       : marca === 'monaco'
         ? 'mc-flutuante'
-        : marca === 'india'
-          ? 'in-flutuante'
-          : 'flutuante';
-const temaCor = marca === 'global' ? '#3d0103' : marca === 'monaco' || marca === 'india' ? '#07122b' : '#0b0e17';
+        : marca === 'feijoada'
+          ? 'fj-flutuante'
+          : marca === 'india'
+            ? 'in-flutuante'
+            : 'flutuante';
+const temaCor =
+  marca === 'global' ? '#3d0103' : marca === 'monaco' || marca === 'india' ? '#07122b' : marca === 'feijoada' ? '#0a1322' : '#0b0e17';
 /** Só a página Índia-Brasil tem hindi, além de português, inglês e francês. */
 const idiomas = marca === 'india' ? 'pt,en,fr,hi' : 'pt,en,fr';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -124,8 +128,27 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <a class="so-desktop" href="#localizacao">Setor 9</a>
               <a class="so-desktop" href="#experiencia">A experiência</a>
               <a class="so-desktop" href="#marcas">Para marcas</a>
+              <a class="so-desktop" href="#ativacoes">Ativações</a>
               <SeletorIdioma />
               <a class="btn btn--wa btn--compacto" data-wa="gh-flutuante" href="#contato">Falar com o Francês</a>
+            </nav>
+          </>
+        )
+      }
+      {
+        marca === 'feijoada' && (
+          <>
+            <a class="topo__voltar" href={base + '/'} aria-label="Todas as experiências da Experiences do Francês">
+              <span aria-hidden="true">←</span>
+            </a>
+            <a class="topo__marca" href={base + '/feijoada'} aria-label="Camarotes do Francês — Feijoia 2027">
+              <img src={base + '/media/marca/logo-frances-negativo.png'} alt="Camarotes do Francês" width="1133" height="745" />
+            </a>
+            <nav class="topo__nav" aria-label="Seções">
+              <a class="so-desktop" href="#atracoes">Atrações</a>
+              <a class="so-desktop" href="#fotos">Fotos</a>
+              <SeletorIdioma />
+              <a class="btn btn--wa btn--compacto" data-wa="fj-flutuante" href="#contato">Falar com o Francês</a>
             </nav>
           </>
         )
