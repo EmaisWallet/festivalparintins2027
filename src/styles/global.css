@@ -737,13 +737,10 @@ h1 .quebra {
   grid-column: span 1;
 }
 .mosaico .foto:nth-child(5) {
-  grid-column: span 2;
+  grid-column: span 3;
 }
 .mosaico .foto:nth-child(6) {
-  grid-column: span 2;
-}
-.mosaico .foto:nth-child(7) {
-  grid-column: span 2;
+  grid-column: span 3;
 }
 @media (max-width: 760px) {
   .mosaico {
@@ -754,8 +751,11 @@ h1 .quebra {
     grid-column: span 1;
     grid-row: span 1;
   }
-  .mosaico .foto:nth-child(1) {
+  .mosaico .foto:nth-child(1),
+  .mosaico .foto:nth-child(6) {
     grid-column: span 2;
+  }
+  .mosaico .foto:nth-child(1) {
     grid-row: span 2;
   }
 }
