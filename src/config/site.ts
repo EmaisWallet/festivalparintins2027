@@ -19,7 +19,7 @@ export const WHATSAPP_TEMPLATE = 'Olá, Francês! Vi a apresentação {evento} e
 
 /** Como cada experiência aparece na mensagem ("Vi a apresentação ..."). */
 export const WHATSAPP_EVENTOS = {
-  hub: 'das experiências do Francês',
+  hub: 'da Experiences do Francês',
   parintins: 'do Camarote em Parintins 2027',
   global: 'do Global Hospitality no Carnaval 2027',
   monaco: 'do GP de Mônaco 2027',

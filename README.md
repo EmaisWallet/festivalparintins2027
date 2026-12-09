@@ -1,4 +1,4 @@
-# Experiências do Francês
+# Experiences do Francês
 
 Site-apresentação comercial das experiências de Alexis de Vaulx, o Francês. A entrada é um hub com os eventos em destaque; cada evento tem a sua página, e todos os botões levam ao WhatsApp do Francês. Sem preços.
 
