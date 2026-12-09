@@ -39,6 +39,18 @@ const ambientes = [
   { f: 'bar-verde-2.jpg', t: 'Bar personalizado', a: 'Bar verde e dourado personalizado por uma marca de champagne' },
 ];
 
+// Slide "Para empresas" (pedido do Leonardo, dez/2026): propriedades de marca no camarote. Sem preços.
+const ativacoes = [
+  'Sampling no credenciamento',
+  'Logomarca nas camisas e pulseiras dos convidados',
+  'Plotagem das vans e dos ônibus dos traslados',
+  'Naming rights da fachada monumental do camarote',
+  'Anúncios no LED interno e nas 10 TVs do camarote',
+  'Coluna envelopada do camarote',
+  'Publicidade em produtos',
+  'Marketing de influência com influenciadores',
+];
+
 const depoimentos = [
   {
     q: 'Experiência impecável do início ao fim! O Camarote oferece um atendimento de excelência, estrutura premium e uma vista privilegiada que tornam qualquer evento ainda mais especial.',
@@ -365,6 +377,41 @@ const setoresPar = [2, 4, 6, 8, 10];
       <div class="acoes">
         <a class="btn gh-btn" data-wa="gh-marcas" href="#contato"><WhatsIcon /> Personalizar para a minha marca</a>
       </div>
+    </div>
+  </section>
+
+  <!-- PARA EMPRESAS: ATIVAÇÕES -->
+  <section class="gh-secao" id="ativacoes" aria-labelledby="gh-ativacoes">
+    <div class="wrap gh-ativacoes">
+      <div>
+        <p class="gh-faixa revela">Para empresas</p>
+        <h2 id="gh-ativacoes" class="gh-h2 revela" data-atraso="1">Onde e como investir <span class="gh-ouro">no maior evento do mundo.</span></h2>
+        <p class="gh-lead revela" data-atraso="2">
+          Além dos ingressos para ações de endomarketing, networking e marketing de relacionamento, o camarote abre oportunidades
+          exclusivas para uma empresa apresentar produtos e serviços a um público selecionado, de alto poder aquisitivo.
+        </p>
+        <p class="revela" data-atraso="2">
+          Do branding à presença no dia a dia dos convidados: veja como colocar a sua marca no topo da mente do público no maior
+          espetáculo da Terra.
+        </p>
+        <ol class="gh-ativacoes__lista">
+          {
+            ativacoes.map((a, i) => (
+              <li class="revela" data-atraso={String(i % 4)}>
+                <b>{String(i + 1).padStart(2, '0')}</b>
+                <span>{a}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="acoes revela">
+          <a class="btn gh-btn" data-wa="gh-ativacoes" href="#contato"><WhatsIcon /> Quero ativar a minha marca</a>
+        </div>
+      </div>
+      <figure class="gh-ativacoes__foto revela" data-atraso="1">
+        <img src={m('ativacao-vitrine.jpg')} alt="Vitrine com colar e anéis de uma joalheria parceira" loading="lazy" width="972" height="1338" />
+        <figcaption>Exemplo de ativação: a vitrine de uma joalheria parceira.</figcaption>
+      </figure>
     </div>
   </section>
 
