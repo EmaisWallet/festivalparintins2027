@@ -23,6 +23,7 @@ export const WHATSAPP_EVENTOS = {
   parintins: 'do Camarote em Parintins 2027',
   global: 'do Global Hospitality no Carnaval 2027',
   monaco: 'do GP de Mônaco 2027',
+  gpsp: 'do GP de São Paulo 2027',
   india: 'do Camarote Índia-Brasil no Carnaval 2028',
   feijoada: 'da Feijoia 2027',
   rioopen: 'do Rio Open 2027',
@@ -78,6 +79,15 @@ export const WHATSAPP_ORIGENS = {
   'mc-grupos': ['monaco', 'levar um grupo ou convidados da minha empresa'],
   'mc-encerramento': ['monaco', 'viver o GP de Mônaco'],
   'mc-flutuante': ['monaco', 'saber mais sobre o GP de Mônaco'],
+  // GP de São Paulo (Fórmula 1 em Interlagos)
+  'hub-gp-sp': ['hub', 'a hospitalidade no GP de São Paulo de Fórmula 1'],
+  'hub-calendario': ['hub', 'o calendário de experiências de 2027'],
+  'sp-abertura': ['gpsp', 'garantir lugar no GP de São Paulo'],
+  'sp-experiencia': ['gpsp', 'saber o que está incluído na hospitalidade'],
+  'sp-dias': ['gpsp', 'escolher os dias do fim de semana'],
+  'sp-grupos': ['gpsp', 'levar um grupo ou convidados da minha empresa'],
+  'sp-encerramento': ['gpsp', 'viver o GP de São Paulo'],
+  'sp-flutuante': ['gpsp', 'saber mais sobre o GP de São Paulo'],
   // Parintins
   abertura: ['parintins', 'conhecer os camarotes'],
   'camarote-azul': ['parintins', 'o camarote azul (140 lugares)'],

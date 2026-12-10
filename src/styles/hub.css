@@ -595,3 +595,276 @@
 .final--hub .final__fundo img {
   opacity: 0.32;
 }
+
+/* ---------- Calendário do ano ---------- */
+
+.calendario {
+  background: #0b0d13;
+  border-top: 1px solid var(--linha-clara);
+}
+.regua {
+  margin: clamp(48px, 7vw, 88px) 0 0;
+}
+.regua__meses {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 34px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-claro-2);
+}
+.regua__meses li {
+  border-left: 1px solid var(--linha-clara);
+  padding-left: 8px;
+}
+.regua__linha {
+  position: relative;
+  height: 2px;
+  background: var(--linha-clara);
+  margin-bottom: 8px;
+}
+.regua__marco {
+  position: absolute;
+  left: var(--x);
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cor);
+  color: #0b0d13;
+  font-size: 12px;
+  box-shadow: 0 0 0 6px #0b0d13, 0 0 24px color-mix(in srgb, var(--cor) 55%, transparent);
+}
+.agenda {
+  list-style: none;
+  padding: 0;
+  margin: 48px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 12px;
+}
+.agenda__item a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 22px 20px 20px;
+  border: 1px solid var(--linha-clara);
+  border-top: 3px solid var(--cor);
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+  background: #11141c;
+  transition: border-color 0.4s, transform 0.6s var(--ease);
+}
+.agenda__item a:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--cor) 60%, transparent);
+  border-top-color: var(--cor);
+}
+.agenda__num {
+  font-family: var(--serif);
+  font-size: 32px;
+  line-height: 1;
+  color: var(--cor);
+}
+.agenda__quando {
+  margin-top: 18px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texto-claro);
+}
+.agenda__item h3 {
+  font-size: 24px;
+  margin: 8px 0 6px;
+}
+.agenda__local {
+  font-size: 13px;
+  color: var(--texto-claro-2);
+  margin-bottom: 18px;
+}
+.agenda__cta {
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 600;
+}
+.agenda__cta span {
+  color: var(--cor);
+}
+@media (max-width: 700px) {
+  .regua {
+    display: none;
+  }
+}
+
+/* ---------- Portfólio em linha do tempo ---------- */
+
+.linha-tempo {
+  list-style: none;
+  padding: 0;
+  margin: clamp(48px, 7vw, 88px) auto 0;
+  max-width: 980px;
+  position: relative;
+}
+.linha-tempo::before {
+  content: '';
+  position: absolute;
+  left: 96px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--linha-clara);
+}
+.marco {
+  position: relative;
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 40px;
+  padding-bottom: 18px;
+}
+.marco.is-extra {
+  display: none;
+}
+.linha-tempo.is-aberto .marco.is-extra {
+  display: grid;
+}
+.marco::before {
+  /* ponto da linha do tempo */
+  content: '';
+  position: absolute;
+  left: 91px;
+  top: 14px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--cor);
+  box-shadow: 0 0 0 5px #0d0f15;
+}
+.marco__data {
+  text-align: right;
+  padding-top: 6px;
+  line-height: 1.1;
+}
+.marco__data span {
+  display: block;
+  font-family: var(--serif);
+  font-size: 26px;
+  text-transform: capitalize;
+  color: var(--texto-claro);
+}
+.marco__data b {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--texto-claro-2);
+}
+.marco__cartao {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  border: 1px solid var(--linha-clara);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #11141c;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.4s, transform 0.6s var(--ease);
+}
+.marco__cartao:hover {
+  border-color: color-mix(in srgb, var(--cor) 60%, transparent);
+  transform: translateX(4px);
+}
+.marco__midia {
+  position: relative;
+  overflow: hidden;
+  min-height: 140px;
+  background: #1a1d27;
+}
+.marco__midia img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s var(--ease);
+}
+.marco__cartao:hover .marco__midia img {
+  transform: scale(1.05);
+}
+.marco__texto {
+  padding: 18px 22px 20px;
+}
+.marco h3 {
+  font-size: 24px;
+  margin: 6px 0 4px;
+}
+.marco .cartao__local {
+  margin-bottom: 8px;
+}
+.marco p {
+  font-size: 14px;
+  color: var(--texto-claro-2);
+  margin: 0 0 10px;
+}
+@media (max-width: 700px) {
+  .linha-tempo::before {
+    left: 5px;
+  }
+  .marco {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-left: 26px;
+  }
+  .marco::before {
+    left: 0;
+    top: 10px;
+  }
+  .marco__data {
+    text-align: left;
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .marco__cartao {
+    grid-template-columns: 1fr;
+  }
+  .marco__midia {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Lista de eventos no encerramento */
+.final__agenda {
+  list-style: none;
+  padding: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.final__agenda li + li::before {
+  content: '·';
+  margin: 0 10px;
+}
+.final__agenda {
+  gap: 0;
+}
+.final__agenda::before {
+  display: none;
+}
+.rodape__marcas {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1em;
+  display: flex;
+  flex-wrap: wrap;
+}
+.rodape__marcas li + li::before {
+  content: '·';
+  margin: 0 8px;
+}
