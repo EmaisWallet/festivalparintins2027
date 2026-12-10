@@ -1,11 +1,13 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
+import { exigirSessao } from "@/lib/auth-server";
 import { getWorkspace, updateWorkspace, currentUser, podeAprovar, podeEditar } from "@/lib/store";
 
 const s = (v: FormDataEntryValue | null) => String(v ?? "").trim();
 
 export async function decidirPeca(fd: FormData) {
+  await exigirSessao();
   const slug = s(fd.get("ws")), id = s(fd.get("id")), acao = s(fd.get("acao")), nota = s(fd.get("nota"));
   const ws = await getWorkspace(slug);
   const u = await currentUser(ws);
@@ -21,6 +23,7 @@ export async function decidirPeca(fd: FormData) {
 }
 
 export async function novaPauta(fd: FormData) {
+  await exigirSessao();
   const slug = s(fd.get("ws"));
   const ws = await getWorkspace(slug);
   if (!podeEditar(await currentUser(ws))) return;
@@ -40,6 +43,7 @@ export async function novaPauta(fd: FormData) {
 }
 
 export async function registrarMedicao(fd: FormData) {
+  await exigirSessao();
   const slug = s(fd.get("ws")), perfil = s(fd.get("perfil"));
   const seguidores = Number(s(fd.get("seguidores")).replace(/\D/g, ""));
   const data = s(fd.get("data"));
@@ -58,6 +62,7 @@ export async function registrarMedicao(fd: FormData) {
 }
 
 export async function alternarPendencia(fd: FormData) {
+  await exigirSessao();
   const slug = s(fd.get("ws")), i = Number(s(fd.get("i")));
   const ws = await getWorkspace(slug);
   if (!podeEditar(await currentUser(ws))) return;
@@ -68,6 +73,7 @@ export async function alternarPendencia(fd: FormData) {
 }
 
 export async function trocarUsuario(fd: FormData) {
+  await exigirSessao();
   (await cookies()).set("portal_user", s(fd.get("id")), { path: "/", sameSite: "lax" });
   revalidatePath("/", "layout");
 }

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Icon from "./Icon";
+import { sair } from "@/app/login/actions";
 
 type Item = { href: string; label: string; icon: string; badge?: number; soon?: boolean };
 
@@ -53,7 +54,8 @@ export default function Sidebar({
       </nav>
       <div className="side-foot">
         <div className="avatar">{user.nome.slice(0, 1)}</div>
-        <div><b>{user.nome}</b><small>{user.funcao}</small></div>
+        <div style={{ flex: 1, minWidth: 0 }}><b>{user.nome}</b><small>{user.funcao}</small></div>
+        <form action={sair}><button className="side-sair" title="Sair">Sair</button></form>
       </div>
     </aside>
   );

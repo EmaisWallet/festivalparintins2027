@@ -201,3 +201,36 @@ details.adj summary::-webkit-details-marker { display: none; }
   .dow { display: none; }
   .flow { grid-template-columns: 1fr 1fr; }
 }
+
+/* Janela da peça no calendário (abre por #ver-<pauta>, sem depender de JavaScript) */
+.collab { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--palha); margin: 0 0 12px; }
+.collab::before { content: "⇄"; font-weight: 400; }
+.card .collab { margin: 12px 0 0; }
+.modal { display: none; position: fixed; inset: 0; z-index: 100; align-items: center; justify-content: center; padding: 24px; }
+.modal:target { display: flex; }
+.modal-fundo { position: absolute; inset: 0; background: rgba(13, 17, 32, .62); }
+.modal-caixa { position: relative; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 420px); gap: 28px; background: var(--papel); border-radius: 16px; padding: 24px; max-height: calc(100vh - 48px); overflow: auto; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.modal-midia img, .modal-midia video { width: 100%; display: block; border-radius: 10px; }
+.modal-midia .rail img { border-radius: 0; }
+.modal-texto h2 { font: 400 28px/1.15 var(--serif); margin: 4px 0 0; }
+.modal-texto .caption { font-size: 14.5px; }
+.modal-x { position: absolute; top: 10px; right: 14px; font-size: 28px; line-height: 1; color: var(--tinta, #15171d); text-decoration: none; z-index: 2; }
+@media (max-width: 860px) {
+  .modal { padding: 0; align-items: stretch; }
+  .modal-caixa { grid-template-columns: 1fr; border-radius: 0; max-height: 100vh; gap: 18px; padding: 48px 16px 24px; }
+}
+
+/* Tela de login */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(1200px 600px at 20% 0%, #1b2140, var(--noite)); }
+.login-caixa { width: 100%; max-width: 380px; background: var(--papel); border-radius: 16px; padding: 32px 28px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.login-marca { display: flex; gap: 12px; align-items: center; margin-bottom: 26px; }
+.login-marca b { display: block; font: 400 22px/1.1 var(--serif); }
+.login-marca small { color: var(--mudo); font-size: 13px; }
+.login-logo { width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center; background: linear-gradient(135deg, #d4a853, var(--palha)); color: var(--noite); font: 400 22px var(--serif); }
+.login h1 { font: 400 32px/1.1 var(--serif); margin: 0; }
+.login-form { display: grid; gap: 14px; margin-top: 20px; }
+.login-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.login-form input { height: 42px; border-radius: 9px; border: 1px solid var(--linha); padding: 0 12px; font: inherit; background: #fff; }
+.login-erro { color: #b3261e; font-size: 13.5px; margin: 0; }
+.side-sair { background: none; border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.75); border-radius: 7px; font: 600 12px var(--sans, inherit); padding: 5px 9px; cursor: pointer; }
+.side-sair:hover { color: #fff; border-color: rgba(255,255,255,.4); }
