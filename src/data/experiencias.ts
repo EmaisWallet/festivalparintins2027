@@ -15,6 +15,9 @@ export interface Experiencia {
   marca: string;
   local: string;
   quando: string;
+  /** Datas para ordenar o calendário (AAAA-MM-DD). `fim` é opcional. */
+  inicio?: string;
+  fim?: string;
   /** Frase curta que aparece embaixo do nome quando o painel abre. */
   punchline: string;
   /** Uma ou duas linhas para o cartão do portfólio. */
@@ -83,21 +86,6 @@ export const EXPERIENCIAS: Experiencia[] = [
     whatsapp: 'hub-monaco',
   },
   {
-    slug: 'feijoada',
-    nome: 'Feijoia 2027',
-    marca: 'Feijoada do Francês',
-    local: 'Hotel Nacional · São Conrado, Rio',
-    quando: '23 de janeiro de 2027',
-    punchline: 'A feijoada do Carnaval Carioca.',
-    resumo: 'Uma tarde de samba, feijoada e Carnaval no Hotel Nacional, em São Conrado.',
-    capa: '/media/feijoada/samba.jpg',
-    capaAlt: 'Passistas e mestre-sala sambando na Feijoada do Francês',
-    cor: '#f2a33a',
-    destaque: false,
-    status: 'ativa',
-    whatsapp: 'hub-feijoada',
-  },
-  {
     // Fica só no "Portfólio completo" (pedido do Francês, dez/2026): sem destaque na vitrine.
     slug: 'india-brasil',
     nome: 'Camarote Índia-Brasil',
@@ -112,6 +100,48 @@ export const EXPERIENCIAS: Experiencia[] = [
     destaque: false,
     status: 'ativa',
     whatsapp: 'hub-india',
+  },
+];
+
+/**
+ * Experiências fora do ar, guardadas para voltar. Não aparecem no site.
+ * Feijoia 2027: não acontece em 2027 por força maior (Leonardo, 10/12/2026). Pode voltar em 2028
+ * ou numa edição especial. Página guardada em src/pages/_feijoada (ver LEIA-ME.md lá).
+ * Rio Open 2027: página pronta (sem os entregáveis de hospitalidade), mas o Francês pediu para deixar
+ * fora do site (Leonardo, 10/12/2026). Guardada em src/pages/_rio-open (ver LEIA-ME.md lá).
+ */
+export const EXPERIENCIAS_ARQUIVADAS: Experiencia[] = [
+  {
+    slug: 'rio-open',
+    nome: 'Rio Open 2027',
+    marca: 'Tênis · ATP 500',
+    local: 'Jockey Club Brasileiro · Gávea, Rio',
+    quando: '13 a 21 de fevereiro de 2027',
+    inicio: '2027-02-13',
+    fim: '2027-02-21',
+    punchline: 'O Rio entra em quadra.',
+    resumo: 'O único ATP 500 da América do Sul, no saibro do Jockey Club, entre a Lagoa e o Cristo.',
+    capa: '/media/rio-open/jockey-lagoa.jpg',
+    capaAlt: 'O Jockey Club Brasileiro visto do alto, entre a Lagoa Rodrigo de Freitas e os morros da Gávea',
+    cor: '#e0703a',
+    destaque: false,
+    status: 'ativa',
+    whatsapp: 'hub-rio-open',
+  },
+  {
+    slug: 'feijoada',
+    nome: 'Feijoia 2027',
+    marca: 'Feijoada do Francês',
+    local: 'Hotel Nacional · São Conrado, Rio',
+    quando: '23 de janeiro de 2027',
+    punchline: 'A feijoada do Carnaval Carioca.',
+    resumo: 'Uma tarde de samba, feijoada e Carnaval no Hotel Nacional, em São Conrado.',
+    capa: '/media/feijoada/samba.jpg',
+    capaAlt: 'Passistas e mestre-sala sambando na Feijoada do Francês',
+    cor: '#f2a33a',
+    destaque: false,
+    status: 'ativa',
+    whatsapp: 'hub-feijoada',
   },
 ];
 
