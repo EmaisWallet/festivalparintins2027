@@ -16,8 +16,9 @@ const FLUXO = [
 ];
 
 const MODELOS = [
-  { nome: "Carrossel de 7 lâminas", spec: "PNG 1080×1350 · Instagram", arq: "slides.js", img: "/midia/pecas/parintins-01.jpg" },
-  { nome: "Motion com narração", spec: "MP4 1080×1920 · Reel, 30 a 45 s", arq: "motion.js + reel.py", img: "/midia/pecas/reel-rio.jpg" },
+  { nome: "Foto e legenda", spec: "PNG 1080×1350 · curiosidade do evento", arq: "modelos-v3/calendario.js", img: "/midia/pecas/v3/m3-monaco-grampo.jpg" },
+  { nome: "Bilhete do Alexis", spec: "PNG 1080×1350 · frase ou hospitalidade", arq: "modelos-v3/calendario.js", img: "/midia/pecas/v3/m3-kwati.jpg" },
+  { nome: "Moldura com contato", spec: "PNG 1080×1350 · fecho do carrossel", arq: "modelos-v3/calendario.js", img: "/midia/pecas/v3/c3-sapucai-04.jpg" },
   { nome: "Documento do LinkedIn", spec: "PDF de 6 a 10 páginas", arq: "slides.js (saída PDF)", img: "/midia/pecas/rio-01.jpg" },
 ];
 

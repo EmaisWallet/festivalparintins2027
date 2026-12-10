@@ -105,4 +105,7 @@ export const PAUTAS_V3: Pauta[] = [
 ];
 
 // Pautas antigas do Instagram nesse período, substituídas por esta leva.
-export const PAUTAS_SUBSTITUIDAS = ["pa1", "pa2", "pa4", "pa6", "pa8", "pa9", "pa11"];
+export const PAUTAS_SUBSTITUIDAS = ["pa1", "pa2", "pa4", "pa6", "pa8", "pa9", "pa11", "pa12", "pa14"];
+
+// Posts e Reels da primeira leva no formato antigo, apagados a pedido do Leonardo (10/12/2026).
+export const PECAS_REMOVIDAS = ["rio-carrossel-ig", "rio-reel-ig", "parintins-carrossel-ig", "parintins-reel-ig"];
