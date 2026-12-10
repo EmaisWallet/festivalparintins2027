@@ -27,4 +27,8 @@ export const STATUS_PECA: Record<StatusPeca, string> = {
   publicada: "Publicada",
 };
 export const REDE: Record<Rede, string> = { instagram: "Instagram", linkedin: "LinkedIn" };
-export const FORMATO: Record<string, string> = { carrossel: "Carrossel", reel: "Reel", documento: "Documento", imagem: "Imagem", story: "Story" };
+export const FORMATO: Record<string, string> = { carrossel: "Carrossel", reel: "Reel", documento: "Documento", imagem: "Post", story: "Story" };
+
+// Regra do Leonardo (10/12/2026): todo post do Instagram da marca sai em collab com o perfil pessoal do Alexis.
+export const COLLAB_PADRAO = ["@alexisdevaulx"];
+export const collabDe = (p: { rede: Rede; collab?: string[] }) => p.collab ?? (p.rede === "instagram" ? COLLAB_PADRAO : []);

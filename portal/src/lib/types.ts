@@ -51,11 +51,13 @@ export interface Peca {
   rede: Rede;
   formato: "carrossel" | "reel" | "documento" | "imagem" | "story";
   formatoDetalhe: string;
+  leva?: string; // id da leva de produção (ver Workspace.levas)
   evento: string; // ex.: "Parintins", "Sapucaí"
   pilar?: string;
   status: StatusPeca;
   dataSugerida?: string; // ISO yyyy-mm-dd
   horario?: string;
+  collab?: string[]; // perfis convidados no collab do Instagram
   legenda: string;
   nota?: string;
   arquivos: Arquivo[];
@@ -122,6 +124,7 @@ export interface Workspace {
   regras: string[];
   usuarios: Usuario[];
   perfis: Perfil[];
+  levas: { id: string; nome: string; data: string; descricao: string }[];
   pecas: Peca[];
   pautas: Pauta[];
   referencias: Referencia[];

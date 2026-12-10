@@ -3,3 +3,6 @@ node_modules
 next-env.d.ts
 data/local/
 *.tsbuildinfo
+.env
+.env.local
+.env.*.local

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Head from "@/components/Head";
 import Tile from "@/components/Tile";
 import { getWorkspace } from "@/lib/store";
-import { STATUS_PECA, REDE, FORMATO } from "@/lib/format";
+import { STATUS_PECA, REDE, FORMATO, data } from "@/lib/format";
 
 export const metadata = { title: "Biblioteca" };
 type SP = Promise<Record<string, string | undefined>>;
@@ -12,14 +12,14 @@ export default async function Biblioteca({ params, searchParams }: { params: Pro
   const sp = await searchParams;
   const ws = await getWorkspace(slug);
   const base = `/w/${slug}`;
-  const visao = sp.visao === "arquivos" ? "arquivos" : "pecas";
-  const filtros = { rede: sp.rede, formato: sp.formato, evento: sp.evento, status: sp.status };
+  const visao = sp.visao === "arquivos" ? "arquivos" : sp.visao === "comparar" ? "comparar" : "pecas";
+  const filtros = { leva: sp.leva, rede: sp.rede, formato: sp.formato, evento: sp.evento, status: sp.status };
   const lista = ws.pecas.filter((p) =>
-    (!filtros.rede || p.rede === filtros.rede) && (!filtros.formato || p.formato === filtros.formato) &&
+    (!filtros.leva || p.leva === filtros.leva) && (!filtros.rede || p.rede === filtros.rede) && (!filtros.formato || p.formato === filtros.formato) &&
     (!filtros.evento || p.evento === filtros.evento) && (!filtros.status || p.status === filtros.status));
 
   const href = (k: string, v?: string) => {
-    const q = new URLSearchParams(Object.entries({ ...filtros, visao: visao === "arquivos" ? "arquivos" : undefined }).filter(([, x]) => x) as [string, string][]);
+    const q = new URLSearchParams(Object.entries({ ...filtros, visao: visao !== "pecas" ? visao : undefined }).filter(([, x]) => x) as [string, string][]);
     if (v) q.set(k, v); else q.delete(k);
     const s = q.toString();
     return `${base}/biblioteca${s ? `?${s}` : ""}`;
@@ -41,17 +41,39 @@ export default async function Biblioteca({ params, searchParams }: { params: Pro
   return (
     <>
       <Head eyebrow="Conteúdo" title="Biblioteca" lead="Histórico completo do que foi produzido: cada peça com seus arquivos, legenda, data e todas as decisões tomadas sobre ela.">
-        <Link className="chip" href={`${base}/biblioteca${visao === "arquivos" ? "" : "?visao=arquivos"}`}>{visao === "arquivos" ? "Ver por peça" : "Ver todos os arquivos"}</Link>
+        <div className="filters" style={{ margin: 0 }}>
+          <Link className="chip" href={`${base}/biblioteca`} aria-current={visao === "pecas" ? "true" : undefined}>Por peça</Link>
+          <Link className="chip" href={`${base}/biblioteca?visao=comparar`} aria-current={visao === "comparar" ? "true" : undefined}>Comparar levas</Link>
+          <Link className="chip" href={`${base}/biblioteca?visao=arquivos`} aria-current={visao === "arquivos" ? "true" : undefined}>Todos os arquivos</Link>
+        </div>
       </Head>
 
       <div className="card" style={{ marginBottom: 20, display: "grid", gap: 10 }}>
+        {grupo("leva", ws.levas.map((l) => [l.id, `${l.nome} · ${data(l.data)}`]))}
         {grupo("rede", Object.entries(REDE))}
         {grupo("formato", formatos.map((f) => [f, FORMATO[f]]))}
         {grupo("evento", eventos.map((e) => [e, e]))}
         {grupo("status", status.map((s) => [s, STATUS_PECA[s]]))}
       </div>
 
-      {visao === "pecas" ? (
+      {visao === "comparar" ? (
+        <div className="grid g2" style={{ alignItems: "start" }}>
+          {ws.levas.map((l) => {
+            const daLeva = lista.filter((p) => p.leva === l.id);
+            return (
+              <section key={l.id} className="card" style={{ background: "transparent" }}>
+                <h2>{l.nome}</h2>
+                <p className="sub">{data(l.data, true)} · {daLeva.length} peças. {l.descricao}</p>
+                {daLeva.length ? (
+                  <div className="lib" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(170px, 1fr))" }}>
+                    {daLeva.map((p) => <Tile key={p.id} p={p} base={base} />)}
+                  </div>
+                ) : <div className="empty">Nenhuma peça desta leva com esses filtros.</div>}
+              </section>
+            );
+          })}
+        </div>
+      ) : visao === "pecas" ? (
         lista.length ? <div className="lib">{lista.map((p) => <Tile key={p.id} p={p} base={base} />)}</div>
           : <div className="empty"><b>Nenhuma peça com esses filtros</b><Link href={`${base}/biblioteca`}>Limpar filtros</Link></div>
       ) : (

@@ -4,16 +4,37 @@ import path from "path";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { SEED } from "@/data/seed";
+import { PAUTAS_SUBSTITUIDAS } from "@/data/pecas-v3";
 import type { Store, Workspace, Usuario } from "./types";
 
 // Camada de dados. Hoje: um arquivo JSON local (data/local/store.json), criado a partir
 // do seed na primeira execução. Para ir ao ar, só esta camada muda (banco + login);
 // as telas continuam iguais.
-const FILE = path.join(process.cwd(), "data", "local", "store.json");
+// Na Vercel o disco do projeto é só leitura: os dados vão para /tmp, que é temporário
+// (some quando o servidor reinicia). Para guardar de vez, o próximo passo é um banco.
+const FILE = process.env.VERCEL
+  ? path.join("/tmp", "bastidor", "store.json")
+  : path.join(process.cwd(), "data", "local", "store.json");
 
 async function read(): Promise<Store> {
   try {
-    return JSON.parse(await fs.readFile(FILE, "utf8")) as Store;
+    const store = JSON.parse(await fs.readFile(FILE, "utf8")) as Store;
+    // Traz para os dados locais o que entrou no seed depois (novas levas e peças), sem apagar nada.
+    for (const s of SEED.workspaces) {
+      const w = store.workspaces.find((x) => x.slug === s.slug);
+      if (!w) { store.workspaces.push(structuredClone(s)); continue; }
+      w.levas ??= [];
+      for (const l of s.levas) if (!w.levas.some((x) => x.id === l.id)) w.levas.push(l);
+      for (const p of s.pecas) {
+        const atual = w.pecas.find((x) => x.id === p.id);
+        if (!atual) w.pecas.push(structuredClone(p));
+        else { atual.leva ??= p.leva; atual.collab ??= p.collab; }
+      }
+      // Pautas novas do seed entram; as que o seed substituiu saem.
+      w.pautas = w.pautas.filter((x) => !PAUTAS_SUBSTITUIDAS.includes(x.id));
+      for (const pa of s.pautas) if (!w.pautas.some((x) => x.id === pa.id)) w.pautas.push(structuredClone(pa));
+    }
+    return store;
   } catch {
     return structuredClone(SEED);
   }
