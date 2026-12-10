@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Carousel from "@/components/Carousel";
 import { getWorkspace, currentUser, podeAprovar } from "@/lib/store";
 import { decidirPeca } from "@/app/actions";
-import { STATUS_PECA, REDE, data, dataHora, diaSemana } from "@/lib/format";
+import { STATUS_PECA, REDE, data, dataHora, diaSemana, collabDe } from "@/lib/format";
 
 export default async function PecaPage({ params }: { params: Promise<{ ws: string; id: string }> }) {
   const { ws: slug, id } = await params;
@@ -44,6 +44,7 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
           <div className="card">
             <h3>Legenda</h3>
             <p className="caption">{p.legenda}</p>
+            {collabDe(p).length ? <p className="collab">Collab com {collabDe(p).join(", ")}</p> : null}
             {p.nota ? <p className="note" style={{ marginTop: 14 }}><b>Nota de publicação:</b> {p.nota}</p> : null}
           </div>
 

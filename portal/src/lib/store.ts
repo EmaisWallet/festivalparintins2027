@@ -4,6 +4,7 @@ import path from "path";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { SEED } from "@/data/seed";
+import { PAUTAS_SUBSTITUIDAS } from "@/data/pecas-v3";
 import type { Store, Workspace, Usuario } from "./types";
 
 // Camada de dados. Hoje: um arquivo JSON local (data/local/store.json), criado a partir
@@ -23,8 +24,11 @@ async function read(): Promise<Store> {
       for (const p of s.pecas) {
         const atual = w.pecas.find((x) => x.id === p.id);
         if (!atual) w.pecas.push(structuredClone(p));
-        else atual.leva ??= p.leva;
+        else { atual.leva ??= p.leva; atual.collab ??= p.collab; }
       }
+      // Pautas novas do seed entram; as que o seed substituiu saem.
+      w.pautas = w.pautas.filter((x) => !PAUTAS_SUBSTITUIDAS.includes(x.id));
+      for (const pa of s.pautas) if (!w.pautas.some((x) => x.id === pa.id)) w.pautas.push(structuredClone(pa));
     }
     return store;
   } catch {

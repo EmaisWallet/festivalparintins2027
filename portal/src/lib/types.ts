@@ -57,6 +57,7 @@ export interface Peca {
   status: StatusPeca;
   dataSugerida?: string; // ISO yyyy-mm-dd
   horario?: string;
+  collab?: string[]; // perfis convidados no collab do Instagram
   legenda: string;
   nota?: string;
   arquivos: Arquivo[];

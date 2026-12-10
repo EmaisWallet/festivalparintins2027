@@ -1,5 +1,6 @@
 import type { Store, Workspace, Peca } from "@/lib/types";
 import { PECAS_V2 } from "./pecas-v2";
+import { PECAS_V3, PAUTAS_V3, PAUTAS_SUBSTITUIDAS } from "./pecas-v3";
 
 // Dados iniciais do workspace Experiences do Francês.
 // Tudo aqui vem do projeto (peças produzidas, doc de estratégia, leitura do perfil).
@@ -74,7 +75,7 @@ const pecasV1: Peca[] = [
   },
 ];
 
-const pecas: Peca[] = [...PECAS_V2, ...pecasV1.map((p) => ({ ...p, leva: "v1" }))];
+const pecas: Peca[] = [...PECAS_V3, ...PECAS_V2, ...pecasV1.map((p) => ({ ...p, leva: "v1" }))];
 
 const pauta = (id: string, data: string, rede: "instagram" | "linkedin", titulo: string, pecaId?: string, pilar?: string) =>
   ({ id, data, rede, titulo, pecaId, pilar, origem: "Calendário proposto (rodada 2)" });
@@ -121,11 +122,13 @@ const frances: Workspace = {
     },
   ],
   levas: [
+    { id: "v3", nome: "Calendário dez–jan", data: "2026-12-10", descricao: "Posts de 15/12 a 09/01 no formato dos modelos novos: curiosidade do evento, frase do Francês ou hospitalidade, contato. Todos em collab com @alexisdevaulx." },
     { id: "v2", nome: "Modelos novos", data: "2026-12-08", descricao: "Visual sem cara de IA: foto e legenda, bilhete do Alexis, detalhe, moldura, carrosséis mistos e Reel legendado." },
     { id: "v1", nome: "Primeira leva", data: "2026-12-05", descricao: "Carrosséis de curiosidades, Reels com narração e documentos do LinkedIn." },
   ],
   pecas,
   pautas: [
+    ...PAUTAS_V3,
     pauta("pa1", "2026-12-14", "instagram", "9 posts de abertura do perfil (grid)"),
     pauta("pa2", "2026-12-15", "instagram", "Carrossel: 5 curiosidades da Sapucaí", "rio-carrossel-ig"),
     pauta("pa3", "2026-12-16", "linkedin", "Documento: Sapucaí e desfiles de 2027", "rio-doc-li"),
@@ -188,5 +191,7 @@ const frances: Workspace = {
     { rotulo: "Site Experiences do Francês", url: "https://experienciasdofrances.vercel.app" },
   ],
 };
+
+frances.pautas = frances.pautas.filter((p) => !PAUTAS_SUBSTITUIDAS.includes(p.id));
 
 export const SEED: Store = { versao: 1, workspaces: [frances] };

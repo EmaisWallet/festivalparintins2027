@@ -201,3 +201,21 @@ details.adj summary::-webkit-details-marker { display: none; }
   .dow { display: none; }
   .flow { grid-template-columns: 1fr 1fr; }
 }
+
+/* Janela da peça no calendário (abre por #ver-<pauta>, sem depender de JavaScript) */
+.collab { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--palha); margin: 0 0 12px; }
+.collab::before { content: "⇄"; font-weight: 400; }
+.card .collab { margin: 12px 0 0; }
+.modal { display: none; position: fixed; inset: 0; z-index: 100; align-items: center; justify-content: center; padding: 24px; }
+.modal:target { display: flex; }
+.modal-fundo { position: absolute; inset: 0; background: rgba(13, 17, 32, .62); }
+.modal-caixa { position: relative; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 420px); gap: 28px; background: var(--papel); border-radius: 16px; padding: 24px; max-height: calc(100vh - 48px); overflow: auto; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.modal-midia img, .modal-midia video { width: 100%; display: block; border-radius: 10px; }
+.modal-midia .rail img { border-radius: 0; }
+.modal-texto h2 { font: 400 28px/1.15 var(--serif); margin: 4px 0 0; }
+.modal-texto .caption { font-size: 14.5px; }
+.modal-x { position: absolute; top: 10px; right: 14px; font-size: 28px; line-height: 1; color: var(--tinta, #15171d); text-decoration: none; z-index: 2; }
+@media (max-width: 860px) {
+  .modal { padding: 0; align-items: stretch; }
+  .modal-caixa { grid-template-columns: 1fr; border-radius: 0; max-height: 100vh; gap: 18px; padding: 48px 16px 24px; }
+}
