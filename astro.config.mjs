@@ -9,5 +9,7 @@ export default defineConfig({
   // A página de Parintins saiu da raiz quando o site virou o hub de experiências.
   redirects: {
     '/bois': '/parintins/bois',
+    // Feijoia 2027 saiu do ar (página guardada em src/pages/_feijoada).
+    '/feijoada': '/',
   },
 });

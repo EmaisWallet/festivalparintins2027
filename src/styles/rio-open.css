@@ -1,0 +1,571 @@
+/* ==========================================================================
+   Rio Open 2027 · Experiences do Francês
+   Verde-noite da Gávea, saibro laranja e creme de quadra.
+   ========================================================================== */
+
+.tema-rio-open {
+  --ro-noite: #0f241c;
+  --ro-noite-2: #153227;
+  --ro-creme: #f5efe4;
+  --ro-tinta: #1a1f1c;
+  --ro-saibro: #e0703a;
+  --ro-saibro-luz: #f08a52;
+  --ro-bola: #dfe86a;
+  --ro-texto: rgba(245, 239, 228, 0.94);
+  --ro-texto-2: rgba(245, 239, 228, 0.68);
+  --ro-linha: rgba(245, 239, 228, 0.16);
+  --palha: var(--ro-saibro-luz);
+  --texto-claro: var(--ro-texto);
+  --texto-claro-2: var(--ro-texto-2);
+  --linha-clara: var(--ro-linha);
+
+  background: var(--ro-noite);
+  color: var(--ro-texto);
+}
+.tema-rio-open .topo.is-solid {
+  background: rgba(15, 36, 28, 0.88);
+}
+
+/* ---------- Tipografia ---------- */
+
+.tema-rio-open h1 em,
+.tema-rio-open h2 em {
+  color: var(--ro-saibro-luz);
+}
+.ro-titulo {
+  font-size: clamp(52px, 9.5vw, 156px);
+  line-height: 0.95;
+  max-width: 10ch;
+}
+.ro-titulo--final {
+  font-size: clamp(44px, 7vw, 112px);
+  max-width: 12ch;
+  margin: 0 auto;
+}
+.ro-h2 {
+  font-size: clamp(34px, 5vw, 76px);
+  max-width: 16ch;
+}
+.ro-olho,
+.ro-rotulo {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ro-saibro-luz);
+  margin: 0 0 24px;
+}
+.ro-lead {
+  font-size: clamp(18px, 1.3vw + 10px, 22px);
+  line-height: 1.55;
+  max-width: 56ch;
+  margin: 28px 0 0;
+}
+.ro-legenda {
+  font-size: 13px;
+  color: var(--ro-texto-2);
+  margin-top: 20px;
+}
+.ro-datas {
+  margin: 28px 0 0;
+  font-size: clamp(15px, 1vw + 9px, 18px);
+  letter-spacing: 0.04em;
+}
+.ro-datas b {
+  font: 400 clamp(28px, 3vw, 40px) / 1 var(--serif);
+  color: var(--ro-bola);
+  margin-right: 6px;
+}
+
+/* Faixa: linha de quadra branca sobre o saibro */
+.ro-faixa {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 24px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ro-saibro-luz);
+}
+.ro-faixa::before {
+  content: '';
+  width: 40px;
+  height: 6px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, var(--ro-saibro) 0 35%, var(--ro-creme) 35% 65%, var(--ro-saibro) 65%);
+}
+
+/* ---------- Botões ---------- */
+
+.ro-btn {
+  background: var(--ro-saibro);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(224, 112, 58, 0.3);
+}
+.ro-btn:hover {
+  background: var(--ro-saibro-luz);
+}
+.ro-btn--linha {
+  border-color: var(--ro-linha);
+  color: var(--ro-texto);
+  background: transparent;
+}
+.ro-btn--linha:hover {
+  border-color: var(--ro-saibro-luz);
+}
+.ro-btn--linha-escura {
+  border-color: rgba(26, 31, 28, 0.22);
+  color: var(--ro-tinta);
+  background: transparent;
+}
+.ro-btn--linha-escura:hover {
+  border-color: var(--ro-saibro);
+}
+
+/* ---------- Abertura ---------- */
+
+.ro-abertura {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding: 140px 0 clamp(72px, 10vw, 120px);
+  overflow: hidden;
+  isolation: isolate;
+}
+.ro-abertura__midia {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.ro-abertura__midia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 55%;
+  animation: ro-zoom 24s ease-out both;
+}
+.ro-abertura::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(15, 36, 28, 0.6) 0%, rgba(15, 36, 28, 0.15) 30%, rgba(15, 36, 28, 0.75) 70%, var(--ro-noite) 100%),
+    linear-gradient(90deg, rgba(15, 36, 28, 0.75) 0%, transparent 62%);
+}
+@keyframes ro-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+/* Bolinha de tênis quicando no canto */
+.ro-bola {
+  position: absolute;
+  right: clamp(24px, 8vw, 120px);
+  bottom: clamp(80px, 14vw, 180px);
+  width: clamp(28px, 3vw, 44px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.5), transparent 40%),
+    var(--ro-bola);
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35);
+  animation: ro-quica 2.4s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+.ro-bola::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.85) transparent rgba(255, 255, 255, 0.85) transparent;
+  transform: rotate(35deg);
+}
+@keyframes ro-quica {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-60px);
+  }
+}
+
+/* ---------- Seções ---------- */
+
+.ro-secao {
+  padding: clamp(88px, 12vw, 160px) 0;
+}
+.ro-secao--clara {
+  background: var(--ro-creme);
+  color: var(--ro-tinta);
+}
+.ro-secao--clara h1 em,
+.ro-secao--clara h2 em {
+  color: var(--ro-saibro);
+}
+.ro-secao--clara .ro-faixa,
+.ro-secao--clara .ro-rotulo {
+  color: #b5532a;
+}
+.ro-secao--clara .ro-legenda {
+  color: rgba(26, 31, 28, 0.62);
+}
+.ro-secao--clara sup.nota a {
+  color: #b5532a;
+}
+
+/* Números */
+.ro-numeros {
+  list-style: none;
+  padding: 0;
+  margin: clamp(48px, 7vw, 88px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--ro-linha);
+}
+.ro-numeros li {
+  padding: 36px 28px 36px 0;
+  border-bottom: 1px solid var(--ro-linha);
+}
+.ro-numeros li:not(:nth-child(3n + 1)) {
+  padding-left: 28px;
+  border-left: 1px solid var(--ro-linha);
+}
+.ro-numeros b {
+  display: block;
+  font: 400 clamp(44px, 5vw, 80px) / 1 var(--serif);
+  color: var(--ro-saibro-luz);
+}
+.ro-numeros span {
+  display: block;
+  margin-top: 12px;
+  max-width: 26ch;
+  color: var(--ro-texto-2);
+}
+
+/* Encanto */
+.ro-encanto {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.ro-foto {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--raio);
+}
+.ro-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ro-foto--alta {
+  aspect-ratio: 4 / 5;
+}
+.ro-foto--alta img {
+  object-position: 18% 50%;
+}
+.ro-encanto__texto > .ro-lead + p {
+  margin: 20px 0 0;
+  max-width: 56ch;
+  line-height: 1.6;
+  color: rgba(26, 31, 28, 0.78);
+}
+.ro-momentos {
+  list-style: none;
+  padding: 0;
+  margin: clamp(64px, 9vw, 120px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.ro-momentos li {
+  position: relative;
+  padding: 32px 24px 28px;
+  border-top: 6px solid var(--ro-saibro);
+  background: rgba(26, 31, 28, 0.04);
+}
+.ro-momentos li:last-child {
+  border-top-color: var(--ro-noite);
+  background: rgba(224, 112, 58, 0.1);
+}
+.ro-momentos__ano {
+  font: 400 40px/1 var(--serif);
+  color: var(--ro-saibro);
+}
+.ro-momentos h3 {
+  font: 600 18px/1.3 var(--sans);
+  margin: 18px 0 8px;
+}
+.ro-momentos p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(26, 31, 28, 0.78);
+}
+
+/* Vídeo */
+.ro-secao--video {
+  background: var(--ro-noite-2);
+}
+.ro-video {
+  position: relative;
+  margin-top: clamp(40px, 6vw, 72px);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--raio);
+  overflow: hidden;
+  background: #000;
+}
+.ro-video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+.ro-video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.ro-video__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  border: 0;
+  background: transparent;
+  color: var(--ro-creme);
+  font: 600 15px/1 var(--sans);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.ro-video__play span {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--ro-saibro);
+  box-shadow: 0 16px 40px rgba(224, 112, 58, 0.45);
+  position: relative;
+  transition: transform 0.3s var(--ease);
+}
+.ro-video__play span::after {
+  content: '';
+  position: absolute;
+  left: 38%;
+  top: 30%;
+  border-style: solid;
+  border-width: 18px 0 18px 30px;
+  border-color: transparent transparent transparent #fff;
+}
+.ro-video__play:hover span,
+.ro-video__play:focus-visible span {
+  transform: scale(1.08);
+}
+
+/* 2027 */
+.ro-ciclo {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: end;
+}
+.ro-confirmados {
+  padding: 36px;
+  border: 1px solid var(--ro-linha);
+  border-radius: var(--raio);
+  background: linear-gradient(180deg, rgba(224, 112, 58, 0.12), transparent);
+}
+.ro-confirmados ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ro-confirmados li {
+  font: 400 clamp(26px, 2.4vw, 36px) / 1.25 var(--serif);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--ro-linha);
+}
+
+/* Faixa de foto */
+.ro-faixa-foto {
+  position: relative;
+  min-height: clamp(420px, 70vh, 760px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  padding-bottom: clamp(48px, 8vw, 96px);
+}
+.ro-faixa-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.ro-faixa-foto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, var(--ro-noite) 0%, transparent 20%, transparent 40%, rgba(15, 36, 28, 0.85) 100%),
+    linear-gradient(90deg, rgba(15, 36, 28, 0.7) 0%, transparent 55%);
+}
+.ro-citacao {
+  font: 400 clamp(36px, 5.5vw, 84px) / 1.02 var(--serif);
+  max-width: 14ch;
+  margin: 0;
+}
+.ro-citacao em {
+  color: var(--ro-bola);
+}
+
+/* Hospitalidade */
+.ro-hosp {
+  list-style: none;
+  padding: 0;
+  margin: clamp(48px, 7vw, 80px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.ro-hosp li {
+  position: relative;
+  padding: 32px 24px 28px;
+  border: 1px solid rgba(26, 31, 28, 0.14);
+  border-radius: var(--raio);
+  background: #fff;
+}
+.ro-hosp li.is-pendente {
+  border-style: dashed;
+  border-color: rgba(181, 83, 42, 0.5);
+  background: transparent;
+}
+.ro-hosp b {
+  font: 400 32px/1 var(--serif);
+  color: var(--ro-saibro);
+}
+.ro-hosp h3 {
+  font: 600 18px/1.3 var(--sans);
+  margin: 18px 0 8px;
+}
+.ro-hosp p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(26, 31, 28, 0.72);
+}
+.ro-selo {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b5532a;
+  background: rgba(224, 112, 58, 0.12);
+}
+
+/* Final */
+.ro-final {
+  position: relative;
+  padding: clamp(120px, 16vw, 220px) 0;
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ro-final__fundo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.ro-final__fundo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ro-final::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(15, 36, 28, 0.78);
+}
+.ro-final .ro-lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+.ro-final .acoes {
+  justify-content: center;
+}
+
+.ro-rodape {
+  background: #0a1913;
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 960px) {
+  .ro-encanto,
+  .ro-ciclo {
+    grid-template-columns: 1fr;
+  }
+  .ro-foto--alta {
+    aspect-ratio: 3 / 2;
+  }
+  .ro-momentos,
+  .ro-hosp {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ro-numeros {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ro-numeros li,
+  .ro-numeros li:not(:nth-child(3n + 1)) {
+    padding: 28px 20px 28px 0;
+    border-left: 0;
+  }
+  .ro-numeros li:nth-child(2n) {
+    padding-left: 20px;
+    border-left: 1px solid var(--ro-linha);
+  }
+}
+@media (max-width: 640px) {
+  .ro-abertura::after {
+    background: linear-gradient(180deg, rgba(15, 36, 28, 0.6) 0%, rgba(15, 36, 28, 0.55) 30%, rgba(15, 36, 28, 0.88) 60%, var(--ro-noite) 100%);
+  }
+  .ro-momentos,
+  .ro-hosp {
+    grid-template-columns: 1fr;
+  }
+  .ro-bola {
+    display: none;
+  }
+  .ro-video__play span {
+    width: 72px;
+    height: 72px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ro-abertura__midia img,
+  .ro-bola {
+    animation: none;
+  }
+}
