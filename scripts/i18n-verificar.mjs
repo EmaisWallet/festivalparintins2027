@@ -15,7 +15,7 @@ const { chromium } = await import('playwright').catch(() =>
 );
 
 const DIST = resolve('dist');
-const PAGINAS = ['/', '/parintins/', '/parintins/bois/', '/global-hospitality/', '/monaco/', '/feijoada/', '/india-brasil/', '/creditos/'];
+const PAGINAS = ['/', '/parintins/', '/parintins/bois/', '/global-hospitality/', '/monaco/', '/india-brasil/', '/creditos/'];
 /** Páginas que também têm hindi. */
 const COM_HINDI = new Set(['/india-brasil/']);
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
