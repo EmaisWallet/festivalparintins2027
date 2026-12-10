@@ -95,22 +95,6 @@ export const EXPERIENCIAS: Experiencia[] = [
     whatsapp: 'hub-monaco',
   },
   {
-    slug: 'feijoada',
-    nome: 'Feijoia 2027',
-    marca: 'Feijoada do Francês',
-    local: 'Hotel Nacional · São Conrado, Rio',
-    quando: '23 de janeiro de 2027',
-    inicio: '2027-01-23',
-    punchline: 'A feijoada do Carnaval Carioca.',
-    resumo: 'Uma tarde de samba, feijoada e Carnaval no Hotel Nacional, em São Conrado.',
-    capa: '/media/feijoada/samba.jpg',
-    capaAlt: 'Passistas e mestre-sala sambando na Feijoada do Francês',
-    cor: '#f2a33a',
-    destaque: false,
-    status: 'ativa',
-    whatsapp: 'hub-feijoada',
-  },
-  {
     // Fica só no "Portfólio completo" (pedido do Francês, dez/2026): sem destaque na vitrine.
     slug: 'india-brasil',
     nome: 'Camarote Índia-Brasil',
@@ -129,8 +113,7 @@ export const EXPERIENCIAS: Experiencia[] = [
     whatsapp: 'hub-india',
   },
   {
-    // 5ª e última experiência do calendário 2027. Pacote ainda não confirmado pelo Francês (dez/2026):
-    // a página mostra o formato provável, com o aviso de que os itens são confirmados no WhatsApp.
+    // 5ª e última experiência do calendário 2027. Pacote confirmado em 10/12/2026 (ver a página).
     slug: 'gp-sao-paulo',
     nome: 'GP de São Paulo',
     marca: 'Fórmula 1 · Hospitalidade em Interlagos',
@@ -139,7 +122,7 @@ export const EXPERIENCIAS: Experiencia[] = [
     inicio: '2027-11-05',
     fim: '2027-11-07',
     punchline: 'Onde o Brasil acelera junto.',
-    resumo: 'Três dias de Fórmula 1 em Interlagos com hospitalidade completa: vista para a pista, open bar e gastronomia.',
+    resumo: 'Três dias de Fórmula 1 em Interlagos com traslado, open food, open bar e recepcionistas.',
     capa: wmUrl(GP_SP_FOTOS.aereaGp.arquivo, 1920),
     capaAlt: 'Vista aérea do Autódromo de Interlagos lotado no fim de semana do Grande Prêmio',
     video: '/media/gp-sao-paulo/gp-vitrine.mp4',
@@ -147,6 +130,30 @@ export const EXPERIENCIAS: Experiencia[] = [
     destaque: true,
     status: 'ativa',
     whatsapp: 'hub-gp-sp',
+  },
+];
+
+/**
+ * Experiências fora do ar, guardadas para voltar. Não aparecem no site.
+ * Feijoia 2027: não acontece em 2027 por força maior (Leonardo, 10/12/2026). Pode voltar em 2028
+ * ou numa edição especial. Página guardada em src/pages/_feijoada (ver LEIA-ME.md lá).
+ */
+export const EXPERIENCIAS_ARQUIVADAS: Experiencia[] = [
+  {
+    slug: 'feijoada',
+    nome: 'Feijoia 2027',
+    marca: 'Feijoada do Francês',
+    local: 'Hotel Nacional · São Conrado, Rio',
+    quando: '23 de janeiro de 2027',
+    inicio: '2027-01-23',
+    punchline: 'A feijoada do Carnaval Carioca.',
+    resumo: 'Uma tarde de samba, feijoada e Carnaval no Hotel Nacional, em São Conrado.',
+    capa: '/media/feijoada/samba.jpg',
+    capaAlt: 'Passistas e mestre-sala sambando na Feijoada do Francês',
+    cor: '#f2a33a',
+    destaque: false,
+    status: 'ativa',
+    whatsapp: 'hub-feijoada',
   },
 ];
 

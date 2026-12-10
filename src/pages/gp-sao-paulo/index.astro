@@ -8,10 +8,8 @@ import { GP_SP_FOTOS as F } from '../../data/imagens-gp-sao-paulo';
  * GP de São Paulo 2027 · hospitalidade em Interlagos com o Francês (5 a 7 de novembro de 2027).
  * 5ª e última experiência do calendário 2027.
  *
- * ATENÇÃO (dez/2026): o Francês ainda não mandou o pacote. Os itens de `inclui` são o formato provável,
- * montado a partir do vídeo de divulgação recebido e do que a hospitalidade oficial de Interlagos oferece.
- * Confirmados: datas e formato sprint (calendário F1 2027), ingresso para os 3 dias.
- * A confirmar com o Francês: área exata, open bar, gastronomia, arquibancada exclusiva, simulador, pit lane, transfer.
+ * Pacote confirmado pelo Leonardo (10/12/2026): ingresso para os 3 dias, open food, open bar, traslados de ida e volta
+ * a partir de um meeting point e recepcionistas. Não prometer nada além disso (área, vista, simulador etc.).
  * Nunca citar o nome, o contato ou a marca do fornecedor dos ingressos. Sem preços: tudo vai para o WhatsApp.
  */
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -30,11 +28,10 @@ const fontes = {
 
 const inclui = [
   { t: 'Ingresso para os 3 dias', d: 'Sexta, sábado e domingo em Interlagos, do primeiro treino à bandeirada.' },
-  { t: 'Lounge com vista para a pista', d: 'Um espaço coberto e confortável, a poucos metros do asfalto, com telões para não perder nada.' },
-  { t: 'Open bar e drinques autorais', d: 'Bar aberto o dia inteiro, com coquetéis preparados na hora.' },
-  { t: 'Gastronomia o dia todo', d: 'Comida servida ao longo de cada dia, para você só se preocupar com a corrida.' },
-  { t: 'Arquibancada exclusiva', d: 'Lugar reservado para ver a largada e as disputas de perto, junto com o seu grupo.' },
-  { t: 'Simulador e ativações', d: 'Simulador de Fórmula 1 e experiências para os convidados entre uma sessão e outra.' },
+  { t: 'Traslado de ida e volta', d: 'Saída e retorno a partir de um ponto de encontro, sem se preocupar com trânsito nem estacionamento.' },
+  { t: 'Open food', d: 'Gastronomia liberada ao longo de cada dia, para você só se preocupar com a corrida.' },
+  { t: 'Open bar', d: 'Bebida liberada o dia inteiro, do primeiro treino à bandeirada.' },
+  { t: 'Recepcionistas', d: 'Uma equipe para receber e acompanhar cada convidado do começo ao fim.' },
 ];
 
 const dias = [
@@ -48,16 +45,14 @@ const galeria = [
   { f: 'pista.jpg', alt: 'Carro de Fórmula 1 laranja passando em alta velocidade em frente à área de hospitalidade' },
   { f: 'drinque.jpg', alt: 'Drinque autoral com folhas de manjericão servido no bar' },
   { f: 'arquibancada.jpg', alt: 'Grupo de convidados na arquibancada coberta de frente para a pista' },
-  { f: 'simulador.jpg', alt: 'Convidado pilotando um simulador de Fórmula 1' },
   { f: 'convidados.jpg', alt: 'Amigos de boné assistindo à corrida juntos' },
-  { f: 'lounge.jpg', alt: 'Lounge com mesas de madeira e janelas para o autódromo' },
 ];
 ---
 
 <Base
   marca="gpsp"
   titulo="GP de São Paulo 2027 · Hospitalidade em Interlagos · Experiences do Francês"
-  descricao="5, 6 e 7 de novembro de 2027: Fórmula 1 em Interlagos com hospitalidade completa, vista para a pista, open bar e gastronomia. Com o Francês."
+  descricao="5, 6 e 7 de novembro de 2027: Fórmula 1 em Interlagos com hospitalidade completa, traslado, open food e open bar. Com o Francês."
   imagem={wmUrl(F.aereaGp.arquivo, 1280)}
 >
   <!-- ABERTURA -->
@@ -73,8 +68,8 @@ const galeria = [
         <span>5</span><span>6</span><span>7</span><b>de novembro de 2027</b>
       </p>
       <p class="sp-lead revela" data-atraso="2">
-        Três dias de Fórmula 1 em Interlagos, com hospitalidade completa: vista para a pista, open bar, gastronomia e o seu grupo
-        reunido no melhor clima do autódromo.
+        Três dias de Fórmula 1 em Interlagos, com hospitalidade completa: traslado de ida e volta, open food, open bar e
+        recepcionistas cuidando do seu grupo.
       </p>
       <div class="acoes revela" data-atraso="3">
         <a class="btn sp-btn" data-wa="sp-abertura" href="#contato"><WhatsIcon /> Quero meu lugar em Interlagos</a>
@@ -124,14 +119,14 @@ const galeria = [
           loop
           playsinline
           preload="none"
-          aria-label="Convidados no lounge de hospitalidade de Interlagos: drinques, arquibancada e carros passando na pista"
+          aria-label="Convidados em Interlagos: drinques, arquibancada e carros passando na pista"
         ></video>
       </div>
       <div class="sp-exp__texto">
         <p class="sp-faixa revela">A hospitalidade</p>
         <h2 id="sp-exp" class="sp-h2 revela" data-atraso="1">A corrida inteira <em>com tudo resolvido.</em></h2>
         <p class="sp-lead revela" data-atraso="2">
-          Você chega, encontra o seu lugar e vive o fim de semana sem fila, sem calor e sem perder uma volta.
+          Do ponto de encontro à volta para casa, você só precisa curtir a corrida. O resto já está resolvido.
         </p>
         <ul class="sp-inclui">
           {
@@ -146,7 +141,6 @@ const galeria = [
             ))
           }
         </ul>
-        <p class="sp-nota">Os itens do pacote 2027 são confirmados com o Francês na hora da reserva.</p>
         <div class="acoes revela">
           <a class="btn sp-btn" data-wa="sp-experiencia" href="#contato"><WhatsIcon /> Saber o que está incluído</a>
         </div>
