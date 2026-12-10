@@ -1,19 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
 import WhatsIcon from '../components/WhatsIcon.astro';
-import { DESTAQUES, PORTFOLIO } from '../data/experiencias';
+import { ANO_CALENDARIO, CALENDARIO, DESTAQUES, PORTFOLIO } from '../data/experiencias';
 import { FONTES } from '../data/fontes';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const num = (i: number) => String(i + 1).padStart(2, '0');
+/** Foto local (public/) ou externa (Wikimedia). */
+const midia = (s: string) => (/^https?:/.test(s) ? s : base + s);
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const mesDe = (d?: string) => (d ? MESES[Number(d.slice(5, 7)) - 1] : '');
+const anoDe = (d?: string) => (d ? d.slice(0, 4) : '');
+/** Posição da data no ano (0 a 100), para a régua do calendário. */
+const posicaoNoAno = (d: string) => {
+  const t = new Date(d + 'T12:00:00Z').getTime();
+  const ini = Date.UTC(Number(d.slice(0, 4)), 0, 1);
+  const fim = Date.UTC(Number(d.slice(0, 4)) + 1, 0, 1);
+  return ((t - ini) / (fim - ini)) * 100;
+};
 /** Quantos cartões o portfólio mostra antes do botão "ver todas". */
 const LIMITE_PORTFOLIO = 6;
 ---
 
 <Base
   marca="hub"
-  titulo="Experiences do Francês · Parintins, Carnaval do Rio, GP de Mônaco e mais"
-  descricao="Os camarotes e experiências de Alexis de Vaulx, o Francês: Festival de Parintins, Global Hospitality na Sapucaí, GP de Mônaco e o que vem por aí."
+  titulo="Experiences do Francês · Carnaval do Rio, GP de Mônaco, Parintins, GP de São Paulo e mais"
+  descricao="Os camarotes e experiências de Alexis de Vaulx, o Francês: Global Hospitality na Sapucaí, GP de Mônaco, Festival de Parintins, GP de São Paulo e o que vem por aí."
   imagem="/media/global/parede-logo.jpg"
 >
   <!-- VITRINE: os eventos em destaque -->
@@ -34,7 +46,7 @@ const LIMITE_PORTFOLIO = 6;
         DESTAQUES.map((e, i) => (
           <a class="painel" href={base + '/' + e.slug} style={`--cor:${e.cor}`} data-painel>
             <div class="painel__midia" aria-hidden="true">
-              <img class="painel__capa" src={base + e.capa} alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+              <img class="painel__capa" src={midia(e.capa)} alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
               {e.sequencia && (
                 <div class="painel__seq">
                   {e.sequencia.map((s) => (
@@ -64,8 +76,57 @@ const LIMITE_PORTFOLIO = 6;
     </div>
 
     <div class="vitrine__base wrap">
-      <a class="vitrine__portfolio" href="#portfolio">Ver portfólio completo <span aria-hidden="true">↓</span></a>
+      <a class="vitrine__portfolio" href="#calendario">Ver o calendário {ANO_CALENDARIO} <span aria-hidden="true">↓</span></a>
       <span class="vitrine__conta">{PORTFOLIO.length} experiências</span>
+    </div>
+  </section>
+
+  <!-- CALENDÁRIO: as experiências do ano, em ordem -->
+  <section class="secao calendario" id="calendario" aria-labelledby="titulo-calendario">
+    <div class="wrap">
+      <div class="portfolio__topo">
+        <div>
+          <p class="olho revela">Calendário {ANO_CALENDARIO}</p>
+          <h2 id="titulo-calendario" class="revela" data-atraso="1">Um ano inteiro <em>de grandes palcos.</em></h2>
+        </div>
+        <p class="lead revela" data-atraso="2">
+          Do Carnaval à bandeirada de Interlagos, cada experiência tem a sua data. Escolha uma, ou viva o ano inteiro com o Francês.
+        </p>
+      </div>
+
+      <div class="regua revela" aria-hidden="true">
+        <ol class="regua__meses">{MESES.map((m) => <li>{m}</li>)}</ol>
+        <div class="regua__linha">
+          {
+            CALENDARIO.map((e, i) => (
+              <span class="regua__marco" style={`--cor:${e.cor};--x:${posicaoNoAno(e.inicio!)}%`}>
+                <b>{num(i)}</b>
+              </span>
+            ))
+          }
+        </div>
+      </div>
+
+      <ol class="agenda">
+        {
+          CALENDARIO.map((e, i) => (
+            <li class="agenda__item revela" data-atraso={String(i % 4)} style={`--cor:${e.cor}`}>
+              <a href={base + '/' + e.slug}>
+                <span class="agenda__num">{num(i)}</span>
+                <span class="agenda__quando">{e.quando}</span>
+                <h3>{e.nome}</h3>
+                <span class="agenda__local">{e.local}</span>
+                <span class="agenda__cta">
+                  Ver experiência <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="acoes revela" style="justify-content:center">
+        <a class="btn btn--linha" data-wa="hub-calendario" href="#contato"><WhatsIcon /> Montar o meu ano com o Francês</a>
+      </div>
     </div>
   </section>
 
@@ -78,22 +139,26 @@ const LIMITE_PORTFOLIO = 6;
           <h2 id="titulo-portfolio" class="revela" data-atraso="1">Cada evento, <em>um palco diferente.</em></h2>
         </div>
         <p class="lead revela" data-atraso="2">
-          Do Bumbódromo à Sapucaí e às ruas de Monte-Carlo, o mesmo jeito de receber: lugar privilegiado, serviço completo e atendimento direto com o Francês.
+          Da Sapucaí a Interlagos, passando por Monte-Carlo e pelo Bumbódromo, o mesmo jeito de receber: lugar privilegiado, serviço completo e atendimento direto com o Francês.
         </p>
       </div>
 
-      <ul class="portfolio__grade" data-portfolio>
+      <ol class="linha-tempo" data-portfolio>
         {
           PORTFOLIO.map((e, i) => {
             const ativa = e.status === 'ativa';
             const Tag = ativa ? 'a' : 'div';
             return (
-              <li class:list={['cartao revela', { 'cartao--em-breve': !ativa, 'is-extra': i >= LIMITE_PORTFOLIO }]} data-atraso={String(i % 3)} style={`--cor:${e.cor}`}>
-                <Tag class="cartao__corpo" href={ativa ? base + '/' + e.slug : undefined}>
-                  <div class="cartao__midia" aria-hidden="true">
-                    {e.capa ? <img src={base + e.capa} alt="" loading="lazy" decoding="async" /> : <span class="cartao__monograma">{e.nome.split(' ').map((p) => p[0]).filter((c) => /[A-Z]/.test(c)).join('')}</span>}
+              <li class:list={['marco revela', { 'marco--em-breve': !ativa, 'is-extra': i >= LIMITE_PORTFOLIO }]} data-atraso={String(i % 3)} style={`--cor:${e.cor}`}>
+                <div class="marco__data">
+                  <span>{mesDe(e.inicio)}</span>
+                  <b>{anoDe(e.inicio)}</b>
+                </div>
+                <Tag class="marco__cartao" href={ativa ? base + '/' + e.slug : undefined}>
+                  <div class="marco__midia" aria-hidden="true">
+                    <img src={midia(e.capa)} alt="" loading="lazy" decoding="async" />
                   </div>
-                  <div class="cartao__texto">
+                  <div class="marco__texto">
                     <span class="cartao__marca">{e.marca}</span>
                     <h3>{e.nome}</h3>
                     <span class="cartao__local">
@@ -109,16 +174,11 @@ const LIMITE_PORTFOLIO = 6;
                     )}
                   </div>
                 </Tag>
-                {!ativa && (
-                  <a class="cartao__wa" data-wa={e.whatsapp} href="#contato">
-                    <WhatsIcon /> Quero saber mais
-                  </a>
-                )}
               </li>
             );
           })
         }
-      </ul>
+      </ol>
       {
         PORTFOLIO.length > LIMITE_PORTFOLIO && (
           <div class="acoes" style="justify-content:center">
@@ -198,7 +258,7 @@ const LIMITE_PORTFOLIO = 6;
       <img src={base + '/media/global/parede-logo.jpg'} alt="" loading="lazy" />
     </div>
     <div class="wrap">
-      <p class="olho revela" style="justify-content:center">Parintins · Carnaval do Rio · Mônaco · e o que vem por aí</p>
+      <ul class="olho final__agenda revela">{CALENDARIO.map((e) => <li>{e.nome}</li>)}</ul>
       <h2 id="titulo-final" class="revela" data-atraso="1">Escolha o palco. <em>O resto é com o Francês.</em></h2>
       <p class="lead revela" data-atraso="2">Disponibilidade e condições de cada experiência direto com ele, pelo WhatsApp.</p>
       <div class="acoes revela" data-atraso="3">
@@ -211,16 +271,15 @@ const LIMITE_PORTFOLIO = 6;
     <div class="wrap rodape__grade">
       <div>
         <h4>Experiences do Francês</h4>
-        <p>
+        <ul class="rodape__marcas">
           {
-            PORTFOLIO.filter((e) => e.status === 'ativa').map((e, i) => (
-              <>
-                {i > 0 && ' · '}
+            PORTFOLIO.filter((e) => e.status === 'ativa').map((e) => (
+              <li>
                 <a href={base + '/' + e.slug}>{e.marca}</a>
-              </>
+              </li>
             ))
           }
-        </p>
+        </ul>
         <p><a href={base + '/creditos'}>Créditos das imagens</a></p>
       </div>
       <div id="fontes-hub">

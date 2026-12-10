@@ -1,0 +1,250 @@
+---
+import Base from '../../layouts/Base.astro';
+import WhatsIcon from '../../components/WhatsIcon.astro';
+import { wmSrcset, wmUrl } from '../../data/imagens';
+import { GP_SP_FOTOS as F } from '../../data/imagens-gp-sao-paulo';
+
+/**
+ * GP de São Paulo 2027 · hospitalidade em Interlagos com o Francês (5 a 7 de novembro de 2027).
+ * 5ª e última experiência do calendário 2027.
+ *
+ * ATENÇÃO (dez/2026): o Francês ainda não mandou o pacote. Os itens de `inclui` são o formato provável,
+ * montado a partir do vídeo de divulgação recebido e do que a hospitalidade oficial de Interlagos oferece.
+ * Confirmados: datas e formato sprint (calendário F1 2027), ingresso para os 3 dias.
+ * A confirmar com o Francês: área exata, open bar, gastronomia, arquibancada exclusiva, simulador, pit lane, transfer.
+ * Nunca citar o nome, o contato ou a marca do fornecedor dos ingressos. Sem preços: tudo vai para o WhatsApp.
+ */
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const m = (f: string) => `${base}/media/gp-sao-paulo/${f}`;
+
+const fontes = {
+  calendario: {
+    titulo: 'Formula 1 reveals calendar for 2027 season with 10 Sprint events (Formula 1)',
+    url: 'https://www.formula1.com/en/latest/article/formula1-reveals-calendar-for-2027-season-with-10-sprint-events.5J8ePLyjRuMyWEIDNUKgY4',
+  },
+  datas: {
+    titulo: 'GP de São Paulo abre pré-venda de ingressos para a edição de 2027; veja as datas (Times Brasil)',
+    url: 'https://timesbrasil.com.br/esportes/gp-de-sao-paulo-abre-pre-venda-de-ingressos-para-a-edicao-de-2027-veja-as-datas/',
+  },
+};
+
+const inclui = [
+  { t: 'Ingresso para os 3 dias', d: 'Sexta, sábado e domingo em Interlagos, do primeiro treino à bandeirada.' },
+  { t: 'Lounge com vista para a pista', d: 'Um espaço coberto e confortável, a poucos metros do asfalto, com telões para não perder nada.' },
+  { t: 'Open bar e drinques autorais', d: 'Bar aberto o dia inteiro, com coquetéis preparados na hora.' },
+  { t: 'Gastronomia o dia todo', d: 'Comida servida ao longo de cada dia, para você só se preocupar com a corrida.' },
+  { t: 'Arquibancada exclusiva', d: 'Lugar reservado para ver a largada e as disputas de perto, junto com o seu grupo.' },
+  { t: 'Simulador e ativações', d: 'Simulador de Fórmula 1 e experiências para os convidados entre uma sessão e outra.' },
+];
+
+const dias = [
+  { dia: 'Sexta', data: '5 de novembro', t: 'Os motores acordam', d: 'Treino livre e a classificação para a corrida sprint.' },
+  { dia: 'Sábado', data: '6 de novembro', t: 'Sprint e classificação', d: 'A corrida sprint e a disputa pelo grid de largada de domingo.' },
+  { dia: 'Domingo', data: '7 de novembro', t: 'O Grande Prêmio', d: 'A corrida principal, com Interlagos inteira de pé na reta final.' },
+];
+
+const galeria = [
+  { f: 'torcida.jpg', alt: 'Convidados de boné vibrando na arquibancada durante a corrida' },
+  { f: 'pista.jpg', alt: 'Carro de Fórmula 1 laranja passando em alta velocidade em frente à área de hospitalidade' },
+  { f: 'drinque.jpg', alt: 'Drinque autoral com folhas de manjericão servido no bar' },
+  { f: 'arquibancada.jpg', alt: 'Grupo de convidados na arquibancada coberta de frente para a pista' },
+  { f: 'simulador.jpg', alt: 'Convidado pilotando um simulador de Fórmula 1' },
+  { f: 'convidados.jpg', alt: 'Amigos de boné assistindo à corrida juntos' },
+  { f: 'lounge.jpg', alt: 'Lounge com mesas de madeira e janelas para o autódromo' },
+];
+---
+
+<Base
+  marca="gpsp"
+  titulo="GP de São Paulo 2027 · Hospitalidade em Interlagos · Experiences do Francês"
+  descricao="5, 6 e 7 de novembro de 2027: Fórmula 1 em Interlagos com hospitalidade completa, vista para a pista, open bar e gastronomia. Com o Francês."
+  imagem={wmUrl(F.aereaGp.arquivo, 1280)}
+>
+  <!-- ABERTURA -->
+  <section class="sp-abertura" data-abertura aria-labelledby="sp-titulo">
+    <div class="sp-abertura__midia" aria-hidden="true">
+      <img src={wmUrl(F.aereaGp.arquivo, 1920)} srcset={wmSrcset(F.aereaGp.arquivo)} sizes="100vw" alt="" fetchpriority="high" />
+    </div>
+    <span class="sp-rastro" aria-hidden="true"></span>
+    <div class="wrap sp-abertura__conteudo">
+      <p class="sp-olho revela">Fórmula 1 · Grande Prêmio de São Paulo</p>
+      <h1 id="sp-titulo" class="sp-titulo revela" data-atraso="1">Onde o Brasil <em>acelera junto.</em></h1>
+      <p class="sp-datas revela" data-atraso="1">
+        <span>5</span><span>6</span><span>7</span><b>de novembro de 2027</b>
+      </p>
+      <p class="sp-lead revela" data-atraso="2">
+        Três dias de Fórmula 1 em Interlagos, com hospitalidade completa: vista para a pista, open bar, gastronomia e o seu grupo
+        reunido no melhor clima do autódromo.
+      </p>
+      <div class="acoes revela" data-atraso="3">
+        <a class="btn sp-btn" data-wa="sp-abertura" href="#contato"><WhatsIcon /> Quero meu lugar em Interlagos</a>
+        <a class="btn sp-btn--linha" href="#experiencia">Ver a experiência</a>
+      </div>
+    </div>
+    <a class="sp-rolar" href="#circuito" aria-label="Rolar para o circuito"><span></span></a>
+  </section>
+
+  <!-- O CIRCUITO -->
+  <section class="sp-secao" id="circuito" aria-labelledby="sp-circuito">
+    <div class="wrap sp-circuito">
+      <div>
+        <p class="sp-faixa revela">Interlagos</p>
+        <h2 id="sp-circuito" class="sp-h2 revela" data-atraso="1">A pista que <em>o Brasil sabe de cor.</em></h2>
+        <p class="sp-lead revela" data-atraso="2">
+          No sentido anti-horário, entre o S do Senna, a Descida do Lago e a Subida dos Boxes, Interlagos tem uma das torcidas mais
+          barulhentas do calendário. Quando os carros passam, o autódromo inteiro levanta.
+        </p>
+        <p class="revela" data-atraso="2">
+          Em 2027 o fim de semana volta a ter corrida sprint<sup class="nota"><a href="#fontes-sp">1</a></sup>: são duas largadas
+          em três dias, de 5 a 7 de novembro<sup class="nota"><a href="#fontes-sp">2</a></sup>.
+        </p>
+      </div>
+      <figure class="sp-foto sp-foto--mapa revela" data-atraso="1">
+        <img src={wmUrl(F.aereaPista.arquivo, 1280)} srcset={wmSrcset(F.aereaPista.arquivo)} sizes="(max-width: 900px) 100vw, 50vw" alt={F.aereaPista.alt} loading="lazy" />
+      </figure>
+    </div>
+    <div class="wrap">
+      <ul class="sp-numeros">
+        <li class="revela"><b>4,309 km</b><span>de pista</span></li>
+        <li class="revela" data-atraso="1"><b>71</b><span>voltas no domingo</span></li>
+        <li class="revela" data-atraso="2"><b>2</b><span>largadas no fim de semana</span></li>
+        <li class="revela" data-atraso="3"><b>3</b><span>dias de Fórmula 1</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- A EXPERIÊNCIA -->
+  <section class="sp-secao sp-secao--clara" id="experiencia" aria-labelledby="sp-exp">
+    <div class="wrap sp-exp">
+      <div class="sp-reel revela">
+        <video
+          data-src={m('gp-reel.mp4')}
+          poster={m('gp-reel.jpg')}
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-label="Convidados no lounge de hospitalidade de Interlagos: drinques, arquibancada e carros passando na pista"
+        ></video>
+      </div>
+      <div class="sp-exp__texto">
+        <p class="sp-faixa revela">A hospitalidade</p>
+        <h2 id="sp-exp" class="sp-h2 revela" data-atraso="1">A corrida inteira <em>com tudo resolvido.</em></h2>
+        <p class="sp-lead revela" data-atraso="2">
+          Você chega, encontra o seu lugar e vive o fim de semana sem fila, sem calor e sem perder uma volta.
+        </p>
+        <ul class="sp-inclui">
+          {
+            inclui.map((i, k) => (
+              <li class="revela" data-atraso={String(k % 3)}>
+                <b>{String(k + 1).padStart(2, '0')}</b>
+                <div>
+                  <h3>{i.t}</h3>
+                  <p>{i.d}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="sp-nota">Os itens do pacote 2027 são confirmados com o Francês na hora da reserva.</p>
+        <div class="acoes revela">
+          <a class="btn sp-btn" data-wa="sp-experiencia" href="#contato"><WhatsIcon /> Saber o que está incluído</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section class="sp-secao sp-secao--galeria" aria-labelledby="sp-galeria">
+    <div class="wrap">
+      <p class="sp-faixa revela">O clima</p>
+      <h2 id="sp-galeria" class="sp-h2 revela" data-atraso="1">Adrenalina na pista, <em>festa no lounge.</em></h2>
+    </div>
+    <div class="sp-galeria" role="list">
+      {
+        galeria.map((g, i) => (
+          <figure class="sp-galeria__item revela" data-atraso={String(i % 3)} role="listitem">
+            <img src={m(g.f)} alt={g.alt} loading="lazy" width="478" height="850" />
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- OS TRÊS DIAS -->
+  <section class="sp-secao sp-secao--escura" id="dias" aria-labelledby="sp-dias">
+    <div class="wrap">
+      <p class="sp-faixa revela">5, 6 e 7 de novembro de 2027</p>
+      <h2 id="sp-dias" class="sp-h2 revela" data-atraso="1">Três dias <em>de ronco de motor.</em></h2>
+      <ol class="sp-dias">
+        {
+          dias.map((d, i) => (
+            <li class="revela" data-atraso={String(i)}>
+              <span class="sp-dias__dia">{d.dia}</span>
+              <span class="sp-dias__data">{d.data}</span>
+              <h3>{d.t}</h3>
+              <p>{d.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="sp-nota">Formato do fim de semana conforme o calendário 2027 da Fórmula 1<sup class="nota"><a href="#fontes-sp">1</a></sup>. Horários oficiais saem mais perto da prova.</p>
+      <div class="acoes">
+        <a class="btn sp-btn--linha" data-wa="sp-dias" href="#contato"><WhatsIcon /> Escolher meus dias</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRUPOS E EMPRESAS -->
+  <section class="sp-secao" aria-labelledby="sp-grupos">
+    <div class="wrap sp-grupos">
+      <div>
+        <p class="sp-faixa revela">Quem leva você</p>
+        <h2 id="sp-grupos" class="sp-h2 revela" data-atraso="1">Clientes, equipe <em>ou os amigos de sempre.</em></h2>
+      </div>
+      <div>
+        <p class="sp-lead revela" data-atraso="2">
+          O Francês monta o fim de semana do seu grupo: quantos lugares, quais dias e como receber cada convidado. Do primeiro oi no
+          WhatsApp à bandeirada de domingo, a conversa é sempre direto com ele.
+        </p>
+        <div class="acoes revela" data-atraso="3">
+          <a class="btn sp-btn" data-wa="sp-grupos" href="#contato"><WhatsIcon /> Levar um grupo a Interlagos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONVERSA -->
+  <section class="sp-final" id="contato" aria-labelledby="sp-final">
+    <div class="sp-final__fundo" aria-hidden="true">
+      <img src={wmUrl(F.aereaPista.arquivo, 1920)} srcset={wmSrcset(F.aereaPista.arquivo)} sizes="100vw" alt="" loading="lazy" />
+    </div>
+    <div class="wrap">
+      <p class="sp-olho revela">GP de São Paulo · 5, 6 e 7 de novembro de 2027</p>
+      <h2 id="sp-final" class="sp-titulo sp-titulo--final revela" data-atraso="1">A bandeirada final <em>do nosso ano.</em></h2>
+      <p class="sp-lead revela" data-atraso="2">Disponibilidade e condições direto com o Francês, pelo WhatsApp.</p>
+      <div class="acoes revela" data-atraso="3">
+        <a class="btn sp-btn" data-wa="sp-encerramento" href="#contato"><WhatsIcon /> Falar com o Francês</a>
+        <a class="btn sp-btn--linha" href={base + '/#calendario'}>Ver o calendário 2027</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="rodape sp-rodape" slot="rodape">
+    <div class="wrap rodape__grade">
+      <div>
+        <h4>GP de São Paulo 2027 · Experiences do Francês</h4>
+        <p>Autódromo José Carlos Pace · Interlagos, São Paulo</p>
+        <p><a href={base + '/'}>Todas as experiências do Francês</a> · <a href={base + '/creditos'}>Créditos das imagens</a></p>
+      </div>
+      <div id="fontes-sp">
+        <h4>Fontes dos dados</h4>
+        <ol>
+          <li><a href={fontes.calendario.url} target="_blank" rel="noopener">{fontes.calendario.titulo}</a></li>
+          <li><a href={fontes.datas.url} target="_blank" rel="noopener">{fontes.datas.titulo}</a></li>
+        </ol>
+        <p>Fotos aéreas do autódromo: Wikimedia Commons, com licenças livres. Vídeo e fotos dos convidados: material de divulgação da experiência.</p>
+      </div>
+    </div>
+  </footer>
+</Base>

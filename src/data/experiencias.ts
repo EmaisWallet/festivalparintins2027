@@ -3,9 +3,11 @@
  *
  * Para incluir um evento novo: adicione um item aqui. Com `destaque: true` ele entra na vitrine
  * da página inicial (painéis que abrem no hover); sem destaque, entra em "Portfólio completo".
- * Recomendado: no máximo 4 destaques. A página do evento fica em src/pages/<slug>/index.astro.
+ * Recomendado: no máximo 5 destaques. A vitrine, o calendário e o portfólio saem em ordem de data (`inicio`). A página do evento fica em src/pages/<slug>/index.astro.
  */
 import type { OrigemWhatsApp } from '../config/site';
+import { wmUrl } from './imagens';
+import { GP_SP_FOTOS } from './imagens-gp-sao-paulo';
 
 export interface Experiencia {
   slug: string;
@@ -15,6 +17,9 @@ export interface Experiencia {
   marca: string;
   local: string;
   quando: string;
+  /** Datas para ordenar o calendário (AAAA-MM-DD). `fim` é opcional. */
+  inicio?: string;
+  fim?: string;
   /** Frase curta que aparece embaixo do nome quando o painel abre. */
   punchline: string;
   /** Uma ou duas linhas para o cartão do portfólio. */
@@ -40,6 +45,8 @@ export const EXPERIENCIAS: Experiencia[] = [
     marca: 'Camarote do Francês',
     local: 'Bumbódromo · Parintins, AM',
     quando: '25 a 27 de junho de 2027',
+    inicio: '2027-06-25',
+    fim: '2027-06-27',
     punchline: 'Parintins não se assiste. Se sente na pele.',
     resumo: 'Dois camarotes no nível da arena do Bumbódromo, com hospedagem à beira do lago.',
     capa: '/media/festival/arena-2024.jpg',
@@ -56,6 +63,9 @@ export const EXPERIENCIAS: Experiencia[] = [
     marca: 'Global Hospitality',
     local: 'Marquês de Sapucaí · Setor 9',
     quando: 'Carnaval 2027',
+    // Desfiles do Grupo Especial: 7, 8 e 9 de fevereiro de 2027 (Liesa). Noites do camarote a confirmar.
+    inicio: '2027-02-07',
+    fim: '2027-02-09',
     punchline: 'Celebrar é global.',
     resumo: 'O camarote do setor 9 da Sapucaí, com open bar premium e gastronomia de chef.',
     capa: '/media/global/frisa.jpg',
@@ -72,6 +82,8 @@ export const EXPERIENCIAS: Experiencia[] = [
     marca: 'Fórmula 1 · Fim de semana VIP',
     local: 'Monte-Carlo · Mônaco',
     quando: '4 a 6 de junho de 2027',
+    inicio: '2027-06-04',
+    fim: '2027-06-06',
     punchline: 'Velocidade, glamour e a Riviera aos seus pés.',
     resumo: 'Um fim de semana VIP com vista para o circuito e a cidade, comidas e bebidas divinas e muita festa.',
     capa: '/media/monaco/porto-circuito.jpg',
@@ -88,6 +100,7 @@ export const EXPERIENCIAS: Experiencia[] = [
     marca: 'Feijoada do Francês',
     local: 'Hotel Nacional · São Conrado, Rio',
     quando: '23 de janeiro de 2027',
+    inicio: '2027-01-23',
     punchline: 'A feijoada do Carnaval Carioca.',
     resumo: 'Uma tarde de samba, feijoada e Carnaval no Hotel Nacional, em São Conrado.',
     capa: '/media/feijoada/samba.jpg',
@@ -104,6 +117,8 @@ export const EXPERIENCIAS: Experiencia[] = [
     marca: 'Global Hospitality · 80 anos Brasil–Índia',
     local: 'Marquês de Sapucaí · Setor 9',
     quando: 'Carnaval 2028',
+    inicio: '2028-02-27',
+    fim: '2028-03-04',
     punchline: '80 anos de amizade, celebrados na Sapucaí.',
     resumo: 'Os 80 anos de relações diplomáticas entre Brasil e Índia celebrados num espaço exclusivo do Global Hospitality.',
     capa: '/media/india/hero-party.jpg',
@@ -113,7 +128,34 @@ export const EXPERIENCIAS: Experiencia[] = [
     status: 'ativa',
     whatsapp: 'hub-india',
   },
+  {
+    // 5ª e última experiência do calendário 2027. Pacote ainda não confirmado pelo Francês (dez/2026):
+    // a página mostra o formato provável, com o aviso de que os itens são confirmados no WhatsApp.
+    slug: 'gp-sao-paulo',
+    nome: 'GP de São Paulo',
+    marca: 'Fórmula 1 · Hospitalidade em Interlagos',
+    local: 'Interlagos · São Paulo',
+    quando: '5 a 7 de novembro de 2027',
+    inicio: '2027-11-05',
+    fim: '2027-11-07',
+    punchline: 'Onde o Brasil acelera junto.',
+    resumo: 'Três dias de Fórmula 1 em Interlagos com hospitalidade completa: vista para a pista, open bar e gastronomia.',
+    capa: wmUrl(GP_SP_FOTOS.aereaGp.arquivo, 1920),
+    capaAlt: 'Vista aérea do Autódromo de Interlagos lotado no fim de semana do Grande Prêmio',
+    video: '/media/gp-sao-paulo/gp-vitrine.mp4',
+    cor: '#2bb673',
+    destaque: true,
+    status: 'ativa',
+    whatsapp: 'hub-gp-sp',
+  },
 ];
 
-export const DESTAQUES = EXPERIENCIAS.filter((e) => e.destaque);
-export const PORTFOLIO = EXPERIENCIAS;
+/** Ordem cronológica: quem não tem data vai para o fim. */
+const porData = (a: Experiencia, b: Experiencia) => (a.inicio ?? '9999').localeCompare(b.inicio ?? '9999');
+
+export const DESTAQUES = EXPERIENCIAS.filter((e) => e.destaque).sort(porData);
+export const PORTFOLIO = [...EXPERIENCIAS].sort(porData);
+
+/** Ano do calendário de entregas mostrado na página inicial. */
+export const ANO_CALENDARIO = '2027';
+export const CALENDARIO = PORTFOLIO.filter((e) => e.inicio?.startsWith(ANO_CALENDARIO));
