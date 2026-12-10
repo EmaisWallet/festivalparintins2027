@@ -26,6 +26,7 @@ export const WHATSAPP_EVENTOS = {
   gpsp: 'do GP de São Paulo 2027',
   india: 'do Camarote Índia-Brasil no Carnaval 2028',
   feijoada: 'da Feijoia 2027',
+  rioopen: 'do Rio Open 2027',
 } as const;
 export type EventoWhatsApp = keyof typeof WHATSAPP_EVENTOS;
 
@@ -40,6 +41,7 @@ export const WHATSAPP_ORIGENS = {
   'hub-global': ['hub', 'o Global Hospitality no Carnaval do Rio'],
   'hub-monaco': ['hub', 'o fim de semana VIP no GP de Mônaco'],
   'hub-feijoada': ['hub', 'a Feijoia 2027, a feijoada do Carnaval Carioca'],
+  'hub-rio-open': ['hub', 'o Rio Open 2027'],
   'hub-portfolio': ['hub', 'conhecer o portfólio completo'],
   'hub-frances': ['hub', 'conversar sobre uma experiência para a minha empresa'],
   'hub-encerramento': ['hub', 'conversar sobre as experiências'],
@@ -62,6 +64,13 @@ export const WHATSAPP_ORIGENS = {
   'fj-abertura': ['feijoada', 'participar da Feijoia 2027'],
   'fj-encerramento': ['feijoada', 'participar da Feijoia 2027'],
   'fj-flutuante': ['feijoada', 'saber mais sobre a Feijoia 2027'],
+  // Rio Open 2027 (tênis, ATP 500, Jockey Club)
+  'ro-abertura': ['rioopen', 'viver o Rio Open 2027 com o Francês'],
+  'ro-numeros': ['rioopen', 'saber mais sobre o Rio Open 2027'],
+  'ro-hospitalidade': ['rioopen', 'conhecer a hospitalidade no Rio Open'],
+  'ro-empresas': ['rioopen', 'levar convidados da minha empresa ao Rio Open'],
+  'ro-encerramento': ['rioopen', 'conversar sobre o Rio Open 2027'],
+  'ro-flutuante': ['rioopen', 'saber mais sobre o Rio Open 2027'],
   // GP de Mônaco
   'mc-abertura': ['monaco', 'garantir lugar no fim de semana VIP'],
   'mc-experiencia': ['monaco', 'saber o que está incluído na experiência'],

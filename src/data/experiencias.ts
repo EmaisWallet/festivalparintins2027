@@ -137,8 +137,27 @@ export const EXPERIENCIAS: Experiencia[] = [
  * Experiências fora do ar, guardadas para voltar. Não aparecem no site.
  * Feijoia 2027: não acontece em 2027 por força maior (Leonardo, 10/12/2026). Pode voltar em 2028
  * ou numa edição especial. Página guardada em src/pages/_feijoada (ver LEIA-ME.md lá).
+ * Rio Open 2027: página pronta (sem os entregáveis de hospitalidade), mas o Francês pediu para deixar
+ * fora do site (Leonardo, 10/12/2026). Guardada em src/pages/_rio-open (ver LEIA-ME.md lá).
  */
 export const EXPERIENCIAS_ARQUIVADAS: Experiencia[] = [
+  {
+    slug: 'rio-open',
+    nome: 'Rio Open 2027',
+    marca: 'Tênis · ATP 500',
+    local: 'Jockey Club Brasileiro · Gávea, Rio',
+    quando: '13 a 21 de fevereiro de 2027',
+    inicio: '2027-02-13',
+    fim: '2027-02-21',
+    punchline: 'O Rio entra em quadra.',
+    resumo: 'O único ATP 500 da América do Sul, no saibro do Jockey Club, entre a Lagoa e o Cristo.',
+    capa: '/media/rio-open/jockey-lagoa.jpg',
+    capaAlt: 'O Jockey Club Brasileiro visto do alto, entre a Lagoa Rodrigo de Freitas e os morros da Gávea',
+    cor: '#e0703a',
+    destaque: false,
+    status: 'ativa',
+    whatsapp: 'hub-rio-open',
+  },
   {
     slug: 'feijoada',
     nome: 'Feijoia 2027',

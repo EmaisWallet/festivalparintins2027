@@ -15,3 +15,7 @@ O site exatamente como estava com a Feijoia no ar é o commit 4cc8339 do main.
 2. Em `src/data/experiencias.ts`, mova o item de `EXPERIENCIAS_ARQUIVADAS` de volta para `EXPERIENCIAS`.
 3. Tire o redirecionamento `/feijoada` de `astro.config.mjs`.
 4. Devolva `/feijoada/` à lista de páginas em `scripts/i18n-verificar.mjs`.
+
+O que continua no projeto e não precisa ser refeito: estilos (`src/styles/feijoada.css`), fotos
+(`public/media/feijoada/`), cabeçalho no `Base.astro` (marca `feijoada`), CTAs do WhatsApp
+(`src/config/site.ts`) e traduções (`src/i18n/textos.json`).

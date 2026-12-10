@@ -1,0 +1,314 @@
+---
+import Base from '../../layouts/Base.astro';
+import WhatsIcon from '../../components/WhatsIcon.astro';
+import { FOTOS_RIO_OPEN as F } from '../../data/imagens-rio-open';
+
+/**
+ * Rio Open 2027 · tênis ATP 500 no Jockey Club Brasileiro (13 a 21 de fevereiro de 2027).
+ * Entrou no portfólio no lugar da Feijoia 2027 (pedido do Leonardo, 10/12/2026).
+ *
+ * PENDENTE: os entregáveis da hospitalidade (o que o Francês oferece no Rio Open) ainda não chegaram.
+ * Quando chegarem, preencha HOSPITALIDADE abaixo (tira os selos "a confirmar") e revise o texto da seção #hospitalidade.
+ *
+ * Números: imprensa e organização do torneio, com fontes no rodapé. Sem preços: tudo vai para o WhatsApp.
+ * Fotos: Wikimedia Commons (créditos em /creditos). O tênis em si aparece no vídeo oficial do Rio Open (YouTube).
+ */
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const src = (s: string) => base + s;
+
+const fontes = [
+  {
+    titulo: 'Rio Open 2027 confirma João Fonseca e anuncia nova estrutura no Jockey Club (Diário do Rio, 29/09/2026)',
+    url: 'https://diariodorio.com/esporte/2026/09/29/rio-open-2027-confirma-joao-fonseca-e-anuncia-nova-estrutura-no-jockey-club.html',
+  },
+  {
+    titulo: 'Rio Open lança campanha para 2027 e anuncia venda de ingressos em outubro (Diário do Rio, 01/09/2026)',
+    url: 'https://www.diariodorio.com/esporte/2026/09/01/rio-open-lanca-campanha-para-2027-e-anuncia-venda-de-ingressos-em-outubro.html',
+  },
+  {
+    titulo: 'Rio Open 2026 lota o Jockey, tem 70 mil pessoas e título brasileiro nas duplas (Diário do Rio)',
+    url: 'https://diariodorio.com/rio-open-2026-lota-o-jockey-tem-70-mil-pessoas-e-titulo-brasileiro-nas-duplas/',
+  },
+  {
+    titulo: 'Rio de Janeiro 2026: history, draw, schedule (ATP Tour / Rio Open)',
+    url: 'https://www.rioopen.com/en/noticias/news/rio-de-janeiro-2026-history-draw-schedule',
+  },
+  {
+    titulo: 'Rio Open (Wikipedia)',
+    url: 'https://en.wikipedia.org/wiki/Rio_Open',
+  },
+  {
+    titulo: 'Lorenzo Musetti confirma retorno ao Rio Open 2027 (ABCdoABC, 12/10/2026)',
+    url: 'https://abcdoabc.com.br/lorenzo-musetti-retorno-rio-open-2027',
+  },
+];
+
+/** Números grandes. `n` aponta para a fonte (1 = primeira da lista acima). */
+const numeros = [
+  { v: '70 mil', d: 'pessoas no Jockey em 2026, em nove dias de torneio', n: 3 },
+  { v: '9,5 mil', d: 'lugares na nova Quadra Central Guga Kuerten, 54% maior', n: 2 },
+  { v: '67 mil m²', d: 'de complexo em 2027, contra 40 mil m² em 2026', n: 2 },
+  { v: '140+', d: 'países recebem a transmissão do torneio', n: 2 },
+  { v: '13ª', d: 'edição de um torneio criado em 2014', n: 2 },
+  { v: 'Único', d: 'ATP 500 da América do Sul', n: 5 },
+];
+
+/** A história em momentos: a parte de "encantar". */
+const momentos = [
+  { ano: '2014', t: 'Nadal abre a história', d: 'Rafael Nadal, então número 1 do mundo, é o campeão da primeira edição.', n: 4 },
+  { ano: '2022', t: 'Nasce uma estrela', d: 'Carlos Alcaraz vence o Rio Open aos 18 anos e vira o campeão mais jovem do torneio.', n: 4 },
+  { ano: '2026', t: 'Festa brasileira', d: 'João Fonseca e Marcelo Melo são campeões de duplas em casa, com o troféu entregue por Andre Agassi.', n: 3 },
+  { ano: '2027', t: 'Um novo ciclo', d: 'Complexo ampliado, área coberta três vezes maior e mais espaço para receber quem vem viver o torneio.', n: 2 },
+];
+
+const confirmados = ['João Fonseca', 'Lorenzo Musetti', 'Casper Ruud', 'Flavio Cobolli'];
+
+/**
+ * ENTREGÁVEIS DA HOSPITALIDADE: a preencher quando o Leonardo mandar.
+ * Enquanto `confirmado` for false, o cartão aparece com o selo "A confirmar".
+ * Os títulos abaixo são só a estrutura provável; troque pelo que for oferecido de fato.
+ */
+const HOSPITALIDADE: { t: string; d: string; confirmado: boolean }[] = [
+  { t: 'Acesso ao torneio', d: 'Quais dias, quais quadras e que tipo de lugar.', confirmado: false },
+  { t: 'Espaço de hospitalidade', d: 'Onde os convidados ficam entre um jogo e outro.', confirmado: false },
+  { t: 'Gastronomia e bar', d: 'O que é servido e em que formato.', confirmado: false },
+  { t: 'Recepção do Francês', d: 'Como o Francês recebe e acompanha cada convidado.', confirmado: false },
+];
+const hospitalidadeFechada = HOSPITALIDADE.every((h) => h.confirmado);
+
+const VIDEO_ID = 'N48pCymtU8s';
+---
+
+<Base
+  marca="rio-open"
+  titulo="Rio Open 2027 · Tênis no Jockey Club · Experiences do Francês"
+  descricao="13 a 21 de fevereiro de 2027: o único ATP 500 da América do Sul, no saibro do Jockey Club, entre a Lagoa e o Cristo. Viva o Rio Open com o Francês."
+  imagem="/media/rio-open/jockey-lagoa.jpg"
+>
+  <!-- ABERTURA -->
+  <section class="ro-abertura" data-abertura aria-labelledby="ro-titulo">
+    <div class="ro-abertura__midia" aria-hidden="true">
+      <img src={src(F.jockeyLagoa.src)} alt="" fetchpriority="high" width="2400" height="1600" />
+    </div>
+    <div class="wrap ro-abertura__conteudo">
+      <p class="ro-olho revela">Tênis · ATP 500 · Rio de Janeiro</p>
+      <h1 id="ro-titulo" class="ro-titulo revela" data-atraso="1">O Rio entra <em>em quadra.</em></h1>
+      <p class="ro-datas revela" data-atraso="1"><b>13 a 21</b> de fevereiro de 2027 · Jockey Club Brasileiro, Gávea</p>
+      <p class="ro-lead revela" data-atraso="2">
+        Nove dias de tênis de nível mundial no saibro do Jockey Club, com a Lagoa ao lado e o Cristo de braços abertos lá
+        em cima. Viva o Rio Open 2027 com a Experiences do Francês.
+      </p>
+      <div class="acoes revela" data-atraso="3">
+        <a class="btn ro-btn" data-wa="ro-abertura" href="#contato"><WhatsIcon /> Quero viver o Rio Open</a>
+        <a class="btn ro-btn--linha" href="#numeros">Ver os números</a>
+      </div>
+    </div>
+    <span class="ro-bola" aria-hidden="true"></span>
+  </section>
+
+  <!-- OS NÚMEROS -->
+  <section class="ro-secao" id="numeros" aria-labelledby="ro-numeros">
+    <div class="wrap">
+      <p class="ro-faixa revela">Os números</p>
+      <h2 id="ro-numeros" class="ro-h2 revela" data-atraso="1">Um torneio que <em>cresce a cada fevereiro.</em></h2>
+      <ul class="ro-numeros">
+        {
+          numeros.map((x, i) => (
+            <li class="revela" data-atraso={String(i % 3)}>
+              <b>{x.v}</b>
+              <span>
+                {x.d}
+                <sup class="nota">
+                  <a href="#fontes-ro">{x.n}</a>
+                </sup>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="acoes revela">
+        <a class="btn ro-btn--linha" data-wa="ro-numeros" href="#contato"><WhatsIcon /> Saber mais sobre o Rio Open</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- O ENCANTO -->
+  <section class="ro-secao ro-secao--clara" id="encanto" aria-labelledby="ro-encanto">
+    <div class="wrap ro-encanto">
+      <div class="ro-encanto__texto">
+        <p class="ro-faixa revela">Por que encanta</p>
+        <h2 id="ro-encanto" class="ro-h2 revela" data-atraso="1">Saibro laranja, <em>Cristo ao fundo.</em></h2>
+        <p class="ro-lead revela" data-atraso="2">
+          Nenhum outro torneio do circuito tem esta vista. Os melhores tenistas do mundo jogam no coração da Zona Sul, entre a
+          Lagoa e a Pedra da Gávea, no Jockey Club, que em fevereiro vira o endereço mais disputado do Rio.
+        </p>
+        <p class="revela" data-atraso="2">
+          É verão, a cidade ainda vive o clima do Carnaval e a torcida brasileira faz a festa nas arquibancadas. Entre um jogo e
+          outro, o programa continua: gastronomia, encontros e o pôr do sol na Gávea.
+        </p>
+      </div>
+      <figure class="ro-foto ro-foto--alta revela" data-atraso="1">
+        <img src={src(F.pistaCristo.src)} alt={F.pistaCristo.alt} loading="lazy" width="2400" height="1600" />
+      </figure>
+    </div>
+
+    <div class="wrap">
+      <ol class="ro-momentos">
+        {
+          momentos.map((x, i) => (
+            <li class="revela" data-atraso={String(i % 3)}>
+              <span class="ro-momentos__ano">{x.ano}</span>
+              <h3>{x.t}</h3>
+              <p>
+                {x.d}
+                <sup class="nota">
+                  <a href="#fontes-ro">{x.n}</a>
+                </sup>
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- VÍDEO OFICIAL -->
+  <section class="ro-secao ro-secao--video" id="video" aria-labelledby="ro-video">
+    <div class="wrap">
+      <p class="ro-faixa revela">Um novo ciclo começa agora</p>
+      <h2 id="ro-video" class="ro-h2 revela" data-atraso="1">Sinta o clima <em>antes do primeiro saque.</em></h2>
+      <div class="ro-video revela" data-atraso="2" data-video={VIDEO_ID}>
+        <img src={src(F.pistaCristo.src)} alt="" loading="lazy" width="2400" height="1600" />
+        <button class="ro-video__play" type="button" aria-label="Assistir ao vídeo oficial do Rio Open 2027">
+          <span aria-hidden="true"></span>
+          Assistir ao vídeo
+        </button>
+      </div>
+      <p class="ro-legenda">
+        Campanha oficial do Rio Open 2027, narrada por Glenda Koslowski. Vídeo: Rio Open, via YouTube.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2027: O NOVO CICLO -->
+  <section class="ro-secao" id="ciclo" aria-labelledby="ro-ciclo">
+    <div class="wrap ro-ciclo">
+      <div>
+        <p class="ro-faixa revela">2027</p>
+        <h2 id="ro-ciclo" class="ro-h2 revela" data-atraso="1">Maior, mais confortável <em>e com casa cheia.</em></h2>
+        <p class="ro-lead revela" data-atraso="2">
+          Em 2027 o complexo avança sobre o Pião do Prado, a Quadra Central passa a receber 9,5 mil pessoas, a Quadra 1 chega a 2,5
+          mil lugares e a área coberta fica três vezes maior, com mais espaço para gastronomia e convivência.<sup class="nota"><a href="#fontes-ro">2</a></sup>
+        </p>
+      </div>
+      <div class="ro-confirmados revela" data-atraso="2">
+        <p class="ro-rotulo">Já confirmados</p>
+        <ul>
+          {confirmados.map((c) => <li data-i18n-nao>{c}</li>)}
+        </ul>
+        <p class="ro-legenda">
+          Primeiros nomes anunciados pela organização até outubro de 2026.<sup class="nota"><a href="#fontes-ro">1</a></sup><sup class="nota"><a href="#fontes-ro">6</a></sup>
+          Outros chegam até o torneio.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAIXA: A LAGOA -->
+  <section class="ro-faixa-foto" aria-label="A Lagoa e o Jockey Club vistos do Cristo">
+    <img src={src(F.lagoaCristo.src)} alt={F.lagoaCristo.alt} loading="lazy" width="2400" height="1800" />
+    <div class="wrap">
+      <p class="ro-citacao revela">Fevereiro no Rio <em>tem outro ritmo.</em></p>
+    </div>
+  </section>
+
+  <!-- HOSPITALIDADE (entregáveis a confirmar) -->
+  <section class="ro-secao ro-secao--clara" id="hospitalidade" aria-labelledby="ro-hosp">
+    <div class="wrap">
+      <p class="ro-faixa revela">Hospitalidade</p>
+      <h2 id="ro-hosp" class="ro-h2 revela" data-atraso="1">O Rio Open <em>do jeito do Francês.</em></h2>
+      <p class="ro-lead revela" data-atraso="2">
+        {
+          hospitalidadeFechada
+            ? 'Tudo pensado para você e seus convidados aproveitarem o torneio sem se preocupar com nada.'
+            : 'O Francês está fechando os detalhes da experiência de hospitalidade no Rio Open 2027. Fale com ele para reservar e saber de tudo em primeira mão.'
+        }
+      </p>
+      <ul class="ro-hosp">
+        {
+          HOSPITALIDADE.map((h, i) => (
+            <li class:list={['revela', { 'is-pendente': !h.confirmado }]} data-atraso={String(i % 3)}>
+              <b>{String(i + 1).padStart(2, '0')}</b>
+              <h3>{h.t}</h3>
+              <p>{h.d}</p>
+              {!h.confirmado && <span class="ro-selo">A confirmar</span>}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="acoes revela">
+        <a class="btn ro-btn" data-wa="ro-hospitalidade" href="#contato"><WhatsIcon /> Quero os detalhes</a>
+        <a class="btn ro-btn--linha-escura" data-wa="ro-empresas" href="#contato"><WhatsIcon /> Levar convidados da minha empresa</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONVERSA -->
+  <section class="ro-final" id="contato" aria-labelledby="ro-final">
+    <div class="ro-final__fundo" aria-hidden="true">
+      <img src={src(F.jockeyLagoa.src)} alt="" loading="lazy" width="2400" height="1600" />
+    </div>
+    <div class="wrap">
+      <p class="ro-olho revela">Rio Open · 13 a 21 de fevereiro de 2027</p>
+      <h2 id="ro-final" class="ro-titulo ro-titulo--final revela" data-atraso="1">Nos vemos <em>no Jockey.</em></h2>
+      <p class="ro-lead revela" data-atraso="2">Disponibilidade e condições direto com o Francês, pelo WhatsApp.</p>
+      <div class="acoes revela" data-atraso="3">
+        <a class="btn ro-btn" data-wa="ro-encerramento" href="#contato"><WhatsIcon /> Falar com o Francês</a>
+        <a class="btn ro-btn--linha" href={base + '/'}>Ver outras experiências</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="rodape ro-rodape" slot="rodape">
+    <div class="wrap rodape__grade">
+      <div>
+        <h4>Rio Open 2027 · Experiences do Francês</h4>
+        <p>Jockey Club Brasileiro · Gávea · Rio de Janeiro</p>
+        <p><a href={base + '/'}>Todas as experiências do Francês</a> · <a href={base + '/creditos'}>Créditos das imagens</a></p>
+        <p>
+          O Rio Open é um torneio da ATP promovido pela IMM. A Experiences do Francês oferece hospitalidade e não é a organizadora
+          do torneio.
+        </p>
+      </div>
+      <div id="fontes-ro">
+        <h4>Fontes dos dados</h4>
+        <ol>
+          {
+            fontes.map((f) => (
+              <li data-i18n-nao>
+                <a href={f.url} target="_blank" rel="noopener">{f.titulo}</a>
+              </li>
+            ))
+          }
+        </ol>
+        <p>Fotos do Rio: Wikimedia Commons, com licenças livres. Vídeo: canal oficial do Rio Open no YouTube.</p>
+      </div>
+    </div>
+  </footer>
+</Base>
+
+<script>
+  // Vídeo oficial: só carrega o YouTube (modo sem cookies) quando a pessoa clica.
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((caixa) => {
+    caixa.querySelector('button')?.addEventListener('click', () => {
+      const id = caixa.dataset.video;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+      iframe.title = 'Rio Open 2027: Um novo ciclo começa agora (vídeo oficial)';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      caixa.replaceChildren(iframe);
+      caixa.classList.add('is-tocando');
+    });
+  });
+</script>

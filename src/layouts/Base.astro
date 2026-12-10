@@ -14,6 +14,7 @@ import '../styles/monaco.css';
 import '../styles/feijoada.css';
 import '../styles/india.css';
 import '../styles/gp-sao-paulo.css';
+import '../styles/rio-open.css';
 import { ASSINATURA } from '../config/site';
 import WhatsIcon from '../components/WhatsIcon.astro';
 import SeletorIdioma from '../components/SeletorIdioma.astro';
@@ -23,7 +24,7 @@ interface Props {
   descricao: string;
   imagem?: string;
   /** Experiência da página: define cabeçalho, tema e botão flutuante. */
-  marca?: 'hub' | 'parintins' | 'global' | 'monaco' | 'feijoada' | 'india' | 'gpsp';
+  marca?: 'hub' | 'parintins' | 'global' | 'monaco' | 'feijoada' | 'india' | 'rio-open' | 'gpsp';
 }
 const { titulo, descricao, imagem = '/media/festival/arena-2024.jpg', marca = 'parintins' } = Astro.props;
 const flutuante =
@@ -37,11 +38,13 @@ const flutuante =
           ? 'fj-flutuante'
           : marca === 'india'
             ? 'in-flutuante'
-            : marca === 'gpsp'
-              ? 'sp-flutuante'
-              : 'flutuante';
+            : marca === 'rio-open'
+              ? 'ro-flutuante'
+              : marca === 'gpsp'
+                ? 'sp-flutuante'
+                : 'flutuante';
 const temaCor =
-  marca === 'global' ? '#3d0103' : marca === 'gpsp' ? '#0a0f0c' : marca === 'monaco' || marca === 'india' ? '#07122b' : marca === 'feijoada' ? '#0a1322' : '#0b0e17';
+  marca === 'global' ? '#3d0103' : marca === 'gpsp' ? '#0a0f0c' : marca === 'monaco' || marca === 'india' ? '#07122b' : marca === 'feijoada' ? '#0a1322' : marca === 'rio-open' ? '#0f241c' : '#0b0e17';
 /** Só a página Índia-Brasil tem hindi, além de português, inglês e francês. */
 const idiomas = marca === 'india' ? 'pt,en,fr,hi' : 'pt,en,fr';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -171,6 +174,25 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <a class="so-desktop" href="#dias">Os 3 dias</a>
               <SeletorIdioma />
               <a class="btn btn--wa btn--compacto" data-wa="mc-flutuante" href="#contato">Falar com o Francês</a>
+            </nav>
+          </>
+        )
+      }
+      {
+        marca === 'rio-open' && (
+          <>
+            <a class="topo__voltar" href={base + '/'} aria-label="Todas as experiências da Experiences do Francês">
+              <span aria-hidden="true">←</span>
+            </a>
+            <a class="topo__marca" href={base + '/rio-open'} aria-label="Experiences do Francês — Rio Open 2027">
+              <img src={base + '/media/marca/logo-frances-negativo.png'} alt="Experiences do Francês" width="1133" height="745" />
+            </a>
+            <nav class="topo__nav" aria-label="Seções">
+              <a class="so-desktop" href="#numeros">Os números</a>
+              <a class="so-desktop" href="#encanto">O encanto</a>
+              <a class="so-desktop" href="#hospitalidade">Hospitalidade</a>
+              <SeletorIdioma />
+              <a class="btn btn--wa btn--compacto" data-wa="ro-flutuante" href="#contato">Falar com o Francês</a>
             </nav>
           </>
         )
