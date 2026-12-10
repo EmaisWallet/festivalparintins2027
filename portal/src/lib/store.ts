@@ -10,7 +10,11 @@ import type { Store, Workspace, Usuario } from "./types";
 // Camada de dados. Hoje: um arquivo JSON local (data/local/store.json), criado a partir
 // do seed na primeira execução. Para ir ao ar, só esta camada muda (banco + login);
 // as telas continuam iguais.
-const FILE = path.join(process.cwd(), "data", "local", "store.json");
+// Na Vercel o disco do projeto é só leitura: os dados vão para /tmp, que é temporário
+// (some quando o servidor reinicia). Para guardar de vez, o próximo passo é um banco.
+const FILE = process.env.VERCEL
+  ? path.join("/tmp", "bastidor", "store.json")
+  : path.join(process.cwd(), "data", "local", "store.json");
 
 async function read(): Promise<Store> {
   try {

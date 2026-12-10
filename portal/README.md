@@ -1,4 +1,4 @@
-# Portal Social (nome provisório)
+# Bastidor
 
 Central de social media da Experiences do Francês: biblioteca com o histórico de todas as peças,
 calendário editorial, fluxo de criação e aprovação, painel de seguidores, mapeamento de mercado e
@@ -35,9 +35,32 @@ Abra http://localhost:3100. As decisões, pautas e medições feitas no portal f
 - Nenhum número é inventado. Campo sem medição aparece vazio ("a medir", "—").
 - Qualquer dado só para ilustrar o layout leva o selo **Ilustrativo**.
 
-## Para ir ao ar (próxima fase)
+## Login e segurança
 
-1. Banco e login: Supabase (Postgres + login por e-mail). Cada tabela leva `workspace_id`, como no JSON.
-2. Trocar `src/lib/store.ts` para ler e gravar no banco; as telas não mudam.
-3. Deploy na Vercel como projeto separado do site, com *Root Directory* = `portal`.
-4. Integrações: Metricool (agendar, publicar, métricas, concorrentes), Meta e LinkedIn Ads.
+Tudo (páginas, ações, imagens, vídeos e PDFs) exige login. Só a tela `/login` fica aberta.
+
+- Usuário e senha vêm de variáveis de ambiente (`ADMIN_USER`, `ADMIN_PASSWORD`); veja `.env.example`.
+  A senha nunca fica no código nem no Git.
+- Sessão de 12 horas num cookie `httpOnly`, `Secure` e `SameSite=Strict`, assinado com HMAC-SHA256.
+- 5 senhas erradas em 15 minutos bloqueiam aquele IP por 15 minutos, e cada erro tem espera de 0,8 s.
+- Em produção, sem senha configurada, nada abre (falha fechada).
+- Cabeçalhos: CSP restrita, `X-Frame-Options: DENY`, HSTS, `noindex` (não aparece no Google).
+- No computador, sem variáveis, o portal abre direto, como antes.
+
+## No ar (Vercel)
+
+Projeto separado do site, no mesmo repositório:
+
+1. Vercel → Add New → Project → importar este repositório.
+2. *Root Directory* = `portal` (o Framework fica Next.js sozinho).
+3. Environment Variables: `ADMIN_USER` e `ADMIN_PASSWORD` (marcar como *Sensitive*).
+4. Deploy.
+
+Na Vercel, o que se grava no portal (aprovações, pautas, medições) fica em `/tmp` e se perde quando o
+servidor reinicia. Para guardar de vez, o próximo passo é um banco (Supabase ou Neon pela Vercel),
+trocando só `src/lib/store.ts`.
+
+## Próximos passos
+
+1. Banco para gravar de vez (cada tabela com `workspace_id`, como no JSON) e logins por pessoa.
+2. Integrações: Metricool (agendar, publicar, métricas, concorrentes), Meta e LinkedIn Ads.
