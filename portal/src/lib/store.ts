@@ -2,47 +2,104 @@ import "server-only";
 import { promises as fs } from "fs";
 import path from "path";
 import { cookies } from "next/headers";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import postgres from "postgres";
 import { SEED } from "@/data/seed";
-import { PAUTAS_SUBSTITUIDAS } from "@/data/pecas-v3";
+import { PAUTAS_SUBSTITUIDAS, PECAS_REMOVIDAS } from "@/data/pecas-v3";
+import { COOKIE, lerToken, loginLigado } from "./sessao";
 import type { Store, Workspace, Usuario } from "./types";
 
-// Camada de dados. Hoje: um arquivo JSON local (data/local/store.json), criado a partir
-// do seed na primeira execução. Para ir ao ar, só esta camada muda (banco + login);
-// as telas continuam iguais.
-// Na Vercel o disco do projeto é só leitura: os dados vão para /tmp, que é temporário
-// (some quando o servidor reinicia). Para guardar de vez, o próximo passo é um banco.
+// Camada de dados.
+// - Com DATABASE_URL (ou POSTGRES_URL, que a Vercel cria ao ligar um banco Neon/Supabase),
+//   tudo fica num Postgres: aprovações, pautas e acessos passam a ser guardados de vez.
+// - Sem banco, cai no arquivo JSON local (data/local/store.json). Na Vercel sem banco,
+//   o arquivo vai para /tmp e some quando o servidor reinicia.
+// O formato é o mesmo nos dois casos; as telas não sabem de onde vem o dado.
+const URL_BANCO = process.env.DATABASE_URL || process.env.POSTGRES_URL || "";
 const FILE = process.env.VERCEL
   ? path.join("/tmp", "bastidor", "store.json")
   : path.join(process.cwd(), "data", "local", "store.json");
 
-async function read(): Promise<Store> {
-  try {
-    const store = JSON.parse(await fs.readFile(FILE, "utf8")) as Store;
-    // Traz para os dados locais o que entrou no seed depois (novas levas e peças), sem apagar nada.
-    for (const s of SEED.workspaces) {
-      const w = store.workspaces.find((x) => x.slug === s.slug);
-      if (!w) { store.workspaces.push(structuredClone(s)); continue; }
-      w.levas ??= [];
-      for (const l of s.levas) if (!w.levas.some((x) => x.id === l.id)) w.levas.push(l);
-      for (const p of s.pecas) {
-        const atual = w.pecas.find((x) => x.id === p.id);
-        if (!atual) w.pecas.push(structuredClone(p));
-        else { atual.leva ??= p.leva; atual.collab ??= p.collab; }
-      }
-      // Pautas novas do seed entram; as que o seed substituiu saem.
-      w.pautas = w.pautas.filter((x) => !PAUTAS_SUBSTITUIDAS.includes(x.id));
-      for (const pa of s.pautas) if (!w.pautas.some((x) => x.id === pa.id)) w.pautas.push(structuredClone(pa));
+export const armazenamento = () => (URL_BANCO ? "banco" : process.env.VERCEL ? "temporario" : "arquivo");
+
+// Uma conexão por processo (serverless: poucas conexões, sem prepared statements por causa do pooler).
+const g = globalThis as unknown as { __bastidorSql?: postgres.Sql };
+function sql() {
+  if (!g.__bastidorSql) {
+    const local = /@(localhost|127\.0\.0\.1)[:/]/.test(URL_BANCO) || URL_BANCO.includes("host=/");
+    g.__bastidorSql = postgres(URL_BANCO, { max: 3, prepare: false, idle_timeout: 20, ssl: local ? false : "require", onnotice: () => {} });
+  }
+  return g.__bastidorSql;
+}
+
+let tabelaPronta: Promise<unknown> | null = null;
+const garantirTabela = () =>
+  (tabelaPronta ??= sql()`create table if not exists bastidor_store (
+    id int primary key,
+    dados jsonb not null,
+    atualizado_em timestamptz not null default now()
+  )`.catch((e) => { tabelaPronta = null; throw e; }));
+
+// Traz para os dados guardados o que entrou no seed depois (novas levas e peças), sem apagar decisões.
+function mesclarSeed(store: Store): Store {
+  for (const s of SEED.workspaces) {
+    const w = store.workspaces.find((x) => x.slug === s.slug);
+    if (!w) { store.workspaces.push(structuredClone(s)); continue; }
+    w.levas ??= [];
+    for (const l of s.levas) if (!w.levas.some((x) => x.id === l.id)) w.levas.push(l);
+    for (const p of s.pecas) {
+      const atual = w.pecas.find((x) => x.id === p.id);
+      if (!atual) w.pecas.push(structuredClone(p));
+      else { atual.leva ??= p.leva; atual.collab ??= p.collab; atual.producao ??= p.producao; atual.fotosBase ??= p.fotosBase; }
     }
-    return store;
+    w.pecas = w.pecas.filter((x) => !PECAS_REMOVIDAS.includes(x.id));
+    w.pautas = w.pautas.filter((x) => !PAUTAS_SUBSTITUIDAS.includes(x.id));
+    for (const pa of s.pautas) if (!w.pautas.some((x) => x.id === pa.id)) w.pautas.push(structuredClone(pa));
+    for (const u of s.usuarios) if (!w.usuarios.some((x) => x.id === u.id)) w.usuarios.push(structuredClone(u));
+  }
+  return store;
+}
+
+async function lerArquivo(): Promise<Store> {
+  try {
+    return mesclarSeed(JSON.parse(await fs.readFile(FILE, "utf8")) as Store);
   } catch {
     return structuredClone(SEED);
   }
 }
 
-async function write(store: Store) {
+async function gravarArquivo(store: Store) {
   await fs.mkdir(path.dirname(FILE), { recursive: true });
-  await fs.writeFile(FILE, JSON.stringify(store, null, 2));
+  const tmp = `${FILE}.${process.pid}.tmp`;
+  await fs.writeFile(tmp, JSON.stringify(store, null, 2));
+  await fs.rename(tmp, FILE);
+}
+
+async function read(): Promise<Store> {
+  if (!URL_BANCO) return lerArquivo();
+  await garantirTabela();
+  const [linha] = await sql()<{ dados: Store }[]>`select dados from bastidor_store where id = 1`;
+  return linha ? mesclarSeed(linha.dados) : structuredClone(SEED);
+}
+
+// Toda escrita passa por aqui. No banco, a linha fica travada durante a mudança,
+// então duas aprovações ao mesmo tempo não se atropelam.
+async function mudar(fn: (store: Store) => void) {
+  if (!URL_BANCO) {
+    const store = await lerArquivo();
+    fn(store);
+    await gravarArquivo(store);
+    return;
+  }
+  await garantirTabela();
+  await sql().begin(async (tx) => {
+    const [linha] = await tx<{ dados: Store }[]>`select dados from bastidor_store where id = 1 for update`;
+    const store = linha ? mesclarSeed(linha.dados) : structuredClone(SEED);
+    fn(store);
+    const json = tx.json(store as unknown as postgres.JSONValue);
+    await tx`insert into bastidor_store (id, dados, atualizado_em) values (1, ${json}, now())
+             on conflict (id) do update set dados = excluded.dados, atualizado_em = now()`;
+  });
 }
 
 export async function listWorkspaces() {
@@ -56,19 +113,58 @@ export async function getWorkspace(slug: string): Promise<Workspace> {
 }
 
 export async function updateWorkspace(slug: string, fn: (ws: Workspace) => void) {
-  const store = await read();
-  const ws = store.workspaces.find((w) => w.slug === slug);
-  if (!ws) throw new Error("workspace não encontrado");
-  fn(ws);
-  await write(store);
+  await mudar((store) => {
+    const ws = store.workspaces.find((w) => w.slug === slug);
+    if (!ws) throw new Error("workspace não encontrado");
+    fn(ws);
+  });
 }
 
-// Sessão local: escolhe "quem está usando" por cookie. Sem senha, só para rodar local.
-// Ao ir ao ar, troca por login de verdade (e-mail + link mágico ou Google).
+// Procura um acesso próprio (login + hash) em todos os clientes. Usado só no login.
+export async function acharAcesso(login: string) {
+  const alvo = login.trim().toLowerCase();
+  for (const w of (await read()).workspaces)
+    for (const u of w.usuarios)
+      if (u.login && u.senhaHash && u.login.toLowerCase() === alvo) return { ws: w.slug, usuario: u };
+  return null;
+}
+
+// Quem está usando:
+// - login do administrador (variáveis ADMIN_*): age como o admin do cliente;
+// - acesso próprio ("conta:<login>"): a pessoa cadastrada naquele cliente, com o papel dela;
+// - local sem login: escolhe por cookie em Configurações, só para testar permissões.
+export const ADMIN_SESSAO = "admin";
+export async function sessaoAtual() {
+  if (!loginLigado()) return null;
+  return lerToken((await cookies()).get(COOKIE)?.value);
+}
+
 export async function currentUser(ws: Workspace): Promise<Usuario> {
+  const s = await sessaoAtual();
+  if (s) {
+    if (s.u.startsWith("conta:")) {
+      const login = s.u.slice(6).toLowerCase();
+      const u = ws.usuarios.find((x) => x.login?.toLowerCase() === login && x.senhaHash);
+      // Acesso removido, senha refeita depois deste login, ou cliente que não é dela.
+      if (!u || (u.acessoCriadoEm && Date.parse(u.acessoCriadoEm) / 1000 > s.iat + 1)) redirect("/login?sem-acesso=1");
+      return u;
+    }
+    return ws.usuarios.find((u) => u.papel === "admin") ?? { id: "admin", nome: "Administrador", papel: "admin", funcao: "Administração" };
+  }
   const id = (await cookies()).get("portal_user")?.value;
   return ws.usuarios.find((u) => u.id === id) ?? ws.usuarios[0];
 }
 
+// Clientes que a sessão atual pode abrir (o admin vê todos; uma pessoa, só os dela).
+export async function workspacesVisiveis() {
+  const store = await read();
+  const s = await sessaoAtual();
+  const login = s?.u.startsWith("conta:") ? s.u.slice(6).toLowerCase() : null;
+  return store.workspaces
+    .filter((w) => !login || w.usuarios.some((u) => u.login?.toLowerCase() === login && u.senhaHash))
+    .map((w) => ({ slug: w.slug, nome: w.nome, cliente: w.cliente }));
+}
+
 export const podeAprovar = (u: Usuario) => u.papel === "admin" || u.papel === "aprovador";
 export const podeEditar = (u: Usuario) => u.papel !== "leitor";
+export const ehAdmin = (u: Usuario) => u.papel === "admin";

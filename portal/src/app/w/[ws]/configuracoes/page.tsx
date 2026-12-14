@@ -1,7 +1,10 @@
 import Head from "@/components/Head";
 import { APP_NAME } from "@/config/app";
-import { getWorkspace, currentUser, listWorkspaces } from "@/lib/store";
-import { trocarUsuario } from "@/app/actions";
+import { getWorkspace, currentUser, workspacesVisiveis, ehAdmin, armazenamento } from "@/lib/store";
+import { trocarUsuario, adicionarPessoa, mudarPapel, removerAcesso } from "@/app/actions";
+import { loginLigado } from "@/lib/sessao";
+import { dataHora } from "@/lib/format";
+import Acesso from "./Acesso";
 import { REDE } from "@/lib/format";
 
 export const metadata = { title: "Configurações" };
@@ -17,7 +20,10 @@ export default async function Config({ params }: { params: Promise<{ ws: string 
   const { ws: slug } = await params;
   const ws = await getWorkspace(slug);
   const u = await currentUser(ws);
-  const todos = await listWorkspaces();
+  const todos = await workspacesVisiveis();
+  const admin = ehAdmin(u);
+  const local = !loginLigado();
+  const arm = armazenamento();
 
   return (
     <>
@@ -25,20 +31,54 @@ export default async function Config({ params }: { params: Promise<{ ws: string 
 
       <div className="grid g2">
         <div className="card">
-          <h2>Pessoas e papéis</h2>
-          <p className="sub">Rodando local, não há senha: escolha quem está usando para testar as permissões. Ao ir ao ar, cada pessoa entra com o próprio e-mail.</p>
+          <h2>Pessoas e acessos</h2>
+          <p className="sub">{local
+            ? "Rodando local, sem login: escolha quem está usando para testar as permissões."
+            : "Cada pessoa entra com o próprio usuário e senha, e só vê este cliente. O papel define o que ela pode fazer."}</p>
           <ul className="list">
             {ws.usuarios.map((x) => (
-              <li key={x.id} style={{ alignItems: "center" }}>
+              <li key={x.id} style={{ alignItems: "flex-start", flexWrap: "wrap" }}>
                 <div className="avatar">{x.nome.slice(0, 1)}</div>
-                <div style={{ flex: 1 }}><b style={{ fontWeight: 600 }}>{x.nome}</b><div className="note">{x.funcao} · {PAPEL[x.papel]}</div></div>
-                {x.id === u.id ? <span className="pill ok">Usando agora</span> : (
+                <div style={{ flex: "1 1 220px" }}>
+                  <b style={{ fontWeight: 600 }}>{x.nome}</b>{x.id === u.id ? <span className="note"> · você</span> : null}
+                  <div className="note">{x.funcao} · {PAPEL[x.papel]}</div>
+                  <div className="note">{x.login && x.senhaHash ? <>Acesso: <code>{x.login}</code>{x.acessoCriadoEm ? `, senha criada em ${dataHora(x.acessoCriadoEm)}` : ""}</> : "Sem acesso próprio"}</div>
+                </div>
+                {local ? (x.id === u.id ? <span className="pill ok">Usando agora</span> : (
                   <form action={trocarUsuario}><input type="hidden" name="id" value={x.id} /><button className="btn sm">Usar como</button></form>
-                )}
+                )) : admin && x.id !== u.id ? (
+                  <div style={{ display: "grid", gap: 8, flex: "1 1 100%", paddingLeft: 46 }}>
+                    <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                      <form action={mudarPapel} style={{ display: "flex", gap: 6 }}>
+                        <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={x.id} />
+                        <select name="papel" defaultValue={x.papel} style={{ width: "auto", padding: "4px 8px" }} aria-label={`Papel de ${x.nome}`}>
+                          {Object.keys(PAPEL).map((k) => <option key={k} value={k}>{k}</option>)}
+                        </select>
+                        <button className="btn sm">Salvar papel</button>
+                      </form>
+                      {x.login && x.senhaHash ? (
+                        <form action={removerAcesso}><input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={x.id} /><button className="btn sm">Remover acesso</button></form>
+                      ) : null}
+                    </div>
+                    <Acesso ws={slug} id={x.id} login={x.senhaHash ? x.login : undefined} />
+                  </div>
+                ) : null}
               </li>
             ))}
           </ul>
-          <button className="btn sm" disabled style={{ marginTop: 12 }} title="Disponível na versão online">Convidar pessoa</button>
+          {admin && !local ? (
+            <details style={{ marginTop: 12 }}>
+              <summary className="btn sm">Adicionar pessoa</summary>
+              <form action={adicionarPessoa} style={{ display: "grid", gap: 8, marginTop: 10 }}>
+                <input type="hidden" name="ws" value={slug} />
+                <input type="text" name="nome" required placeholder="Nome" />
+                <input type="text" name="funcao" placeholder="Função (ex.: Marketing do cliente)" />
+                <select name="papel" defaultValue="leitor">{Object.entries(PAPEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+                <button className="btn pri sm" style={{ justifySelf: "start" }}>Adicionar</button>
+              </form>
+            </details>
+          ) : null}
+          <p className="note" style={{ marginTop: 12 }}>Dados: {arm === "banco" ? "guardados no banco de dados." : arm === "temporario" ? "SEM banco ligado: aprovações e acessos se perdem quando o servidor reinicia." : "arquivo local (data/local/store.json)."}</p>
         </div>
 
         <div className="card">
@@ -72,9 +112,9 @@ export default async function Config({ params }: { params: Promise<{ ws: string 
           <ul className="list">
             {todos.map((w) => <li key={w.slug}><b style={{ fontWeight: 600, flex: 1 }}>{w.nome}</b><span className="note">{w.cliente}</span></li>)}
           </ul>
-          <button className="btn sm" disabled style={{ marginTop: 12 }} title="Disponível na versão online">Adicionar cliente</button>
+          <button className="btn sm" disabled style={{ marginTop: 12 }} title="Entra quando houver um cliente novo">Adicionar cliente</button>
           <h3 style={{ marginTop: 22 }}>Nome do portal</h3>
-          <p className="note">Hoje: <b>{APP_NAME}</b> (provisório). Muda num lugar só: <code>src/config/app.ts</code>.</p>
+          <p className="note">Hoje: <b>{APP_NAME}</b>. Muda num lugar só: <code>src/config/app.ts</code>.</p>
           <h3 style={{ marginTop: 18 }}>Documentos da vertical</h3>
           <ul className="list">{ws.links.map((l) => <li key={l.url}><a href={l.url} target="_blank" rel="noreferrer" style={{ color: "var(--palha)", fontWeight: 600 }}>{l.rotulo} →</a></li>)}</ul>
         </div>

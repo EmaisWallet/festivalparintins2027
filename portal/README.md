@@ -46,6 +46,10 @@ Tudo (páginas, ações, imagens, vídeos e PDFs) exige login. Só a tela `/logi
 - Em produção, sem senha configurada, nada abre (falha fechada).
 - Cabeçalhos: CSP restrita, `X-Frame-Options: DENY`, HSTS, `noindex` (não aparece no Google).
 - No computador, sem variáveis, o portal abre direto, como antes.
+- Logins por pessoa: em Configurações, o admin cria o acesso de cada pessoa (usuário + senha provisória
+  mostrada uma vez). Só o hash scrypt fica guardado. Cada pessoa só abre o cliente em que está cadastrada,
+  com o papel dela (admin, aprovador, colaborador, leitor). Gerar senha nova ou remover o acesso derruba
+  a sessão aberta da pessoa.
 
 ## No ar (Vercel)
 
@@ -56,11 +60,16 @@ Projeto separado do site, no mesmo repositório:
 3. Environment Variables: `ADMIN_USER` e `ADMIN_PASSWORD` (marcar como *Sensitive*).
 4. Deploy.
 
-Na Vercel, o que se grava no portal (aprovações, pautas, medições) fica em `/tmp` e se perde quando o
-servidor reinicia. Para guardar de vez, o próximo passo é um banco (Supabase ou Neon pela Vercel),
-trocando só `src/lib/store.ts`.
+### Banco de dados
+
+Com `DATABASE_URL` (ou `POSTGRES_URL`) configurada, tudo o que se grava (aprovações, pautas, medições,
+acessos) vai para um Postgres, numa tabela `bastidor_store` criada sozinha no primeiro uso. Sem banco,
+na Vercel os dados vão para `/tmp` e se perdem quando o servidor reinicia (Configurações avisa).
+
+Para ligar: Vercel → projeto `bastidor` → *Storage* → *Create Database* → Neon (plano grátis) →
+conectar ao projeto. A Vercel cria a `DATABASE_URL` sozinha; depois, *Redeploy*. Supabase também serve:
+basta colar a connection string (pooler) em `DATABASE_URL`.
 
 ## Próximos passos
 
-1. Banco para gravar de vez (cada tabela com `workspace_id`, como no JSON) e logins por pessoa.
 2. Integrações: Metricool (agendar, publicar, métricas, concorrentes), Meta e LinkedIn Ads.

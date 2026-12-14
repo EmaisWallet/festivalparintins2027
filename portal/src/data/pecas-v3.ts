@@ -12,6 +12,9 @@ type Def = {
   arquivos: string[]; legenda: string; nota: string; fontes?: string;
 };
 
+// Fotos de origem de cada peça, tiradas do gerador (calendario.js).
+const FOTOS: Record<string, string[]> = {"c3-sapucai":["r-bateria-amarela.jpg","r-avenida.jpg","global/lounge-dourado.jpg","global/frisa.jpg"],"c3-parintins":["festival/arena-2024.jpg","p-tribo.jpg","kwati/kwati-12.jpg","p-rio-amazonas.jpg"],"m3-monaco-grampo":["monaco/curva-dupla.jpg"],"m3-sapucai-champagne":["global/champagne-balde.jpg"],"c3-monaco":["monaco/arquibancada-porto.jpg","monaco/terraco-cassino.jpg","monaco/convidados-cassino.jpg","monaco/port-hercule.jpg"],"m3-kwati":["kwati/kwati-05.jpg"],"c3-calendario-2027":["r-bateria.jpg","monaco/porto-circuito.jpg","p-boi-garantido.jpg","global/celebrar.jpg"],"m3-sapucai-tres-noites":["r-bateria-laranja.jpg"],"m3-global-mesa":["global/caviar.jpg"]};
+
 const DEFS: Def[] = [
   {
     id: "c3-sapucai", titulo: "Sapucaí: a passarela que vira escola", evento: "Sapucaí", pilar: "Evento + hospitalidade",
@@ -96,6 +99,7 @@ export const PECAS_V3: Peca[] = DEFS.map((d) => ({
   arquivos: d.arquivos.map((a, i) => ({ tipo: "imagem" as const, src: `/midia/pecas/v3/${a}.jpg`, rotulo: d.arquivos.length > 1 ? `Lâmina ${i + 1}` : "Post" })),
   historico: [{ em: "2026-12-10T18:00:00Z", por: "Agente de conteúdo", acao: "Criada", nota: "Leva do calendário dez–jan, no formato dos modelos novos." }],
   metricas: null,
+  fotosBase: FOTOS[d.id],
 }));
 
 const origem = "Calendário dez–jan (10/12/2026)";
@@ -105,4 +109,7 @@ export const PAUTAS_V3: Pauta[] = [
 ];
 
 // Pautas antigas do Instagram nesse período, substituídas por esta leva.
-export const PAUTAS_SUBSTITUIDAS = ["pa1", "pa2", "pa4", "pa6", "pa8", "pa9", "pa11"];
+export const PAUTAS_SUBSTITUIDAS = ["pa1", "pa2", "pa4", "pa6", "pa8", "pa9", "pa11", "pa12", "pa14"];
+
+// Posts e Reels da primeira leva no formato antigo, apagados a pedido do Leonardo (10/12/2026).
+export const PECAS_REMOVIDAS = ["rio-carrossel-ig", "rio-reel-ig", "parintins-carrossel-ig", "parintins-reel-ig"];
