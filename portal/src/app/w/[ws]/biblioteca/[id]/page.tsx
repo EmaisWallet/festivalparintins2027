@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Carousel from "@/components/Carousel";
 import { getWorkspace, currentUser, podeAprovar, ehAdmin } from "@/lib/store";
-import { decidirPeca, registrarProducao, agendarPeca, desagendarPeca } from "@/app/actions";
+import { decidirPeca, registrarProducao, agendarPeca, desagendarPeca, marcarPublicada } from "@/app/actions";
+import CopiarLegenda from "./CopiarLegenda";
 import { podePublicarPelaApi } from "@/lib/instagram";
 import { contaPublicadora, COLLAB_PADRAO } from "@/lib/publicador";
 import PublicarAgora from "./PublicarAgora";
@@ -90,14 +91,14 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
             <div className="card">
               <h3>Publicação</h3>
               {pub?.estado === "publicada" ? (
-                <p>Publicada em {pub.conta} · {pub.em ? dataHora(pub.em) : ""}{pub.link ? <> · <a href={pub.link} target="_blank" rel="noreferrer" style={{ color: "var(--palha)" }}>ver no Instagram →</a></> : null}</p>
+                <p>Publicada {pub.conta === "à mão" ? "à mão" : `em ${pub.conta}`} · {pub.em ? dataHora(pub.em) : ""}{pub.link ? <> · <a href={pub.link} target="_blank" rel="noreferrer" style={{ color: "var(--palha)" }}>ver no Instagram →</a></> : null}</p>
               ) : pub?.estado === "publicando" ? (
                 <p>Publicando agora em {conta ? `@${conta.username}` : "Instagram"}…</p>
               ) : (
                 <>
                   {p.status === "agendada" && p.agendadaPara ? <p>Agendada para <b>{dataHora(p.agendadaPara)}</b> (Brasília){conta ? ` em @${conta.username}` : ""}.</p> : null}
                   {pub?.estado === "erro" ? <p className="login-erro" role="alert">Não publicou: {pub.erro}{(pub.tentativas ?? 0) < 3 && p.status === "agendada" ? " O Bastidor tenta de novo em alguns minutos." : ""}</p> : null}
-                  {bloqueio ? <p className="note">{bloqueio}</p> : !conta ? <p className="note">Conecte o Instagram em <Link href={`${base}/configuracoes`} style={{ color: "var(--palha)" }}>Configurações</Link> para agendar.</p> : null}
+                  {bloqueio ? <p className="note">{bloqueio}</p> : !conta ? <p className="note">Para agendar e publicar sozinho, conecte o Instagram em <Link href={`${base}/configuracoes`} style={{ color: "var(--palha)" }}>Configurações</Link>.</p> : null}
                   {!bloqueio && conta && podeAprovar(u) && (p.status === "aprovada" || p.status === "agendada") ? (
                     <div style={{ display: "grid", gap: 10, marginTop: 8 }}>
                       <form action={agendarPeca} style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
@@ -111,7 +112,23 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
                       </div>
                     </div>
                   ) : !bloqueio && conta && p.status !== "publicada" ? <p className="note">Agendar fica liberado depois da aprovação.</p> : null}
-                  <p className="note" style={{ marginTop: 8 }}>Sai pela API oficial em {conta ? `@${conta.username}` : "a conta da marca"}, com convite de collab para {(p.collab?.length ? p.collab : COLLAB_PADRAO.map((h) => `@${h}`)).join(", ")}. O convite chega no app do Alexis; ele aceita por lá.</p>
+                  {podeAprovar(u) && (p.status === "aprovada" || p.status === "agendada") && (!conta || bloqueio) ? (
+                    <div style={{ display: "grid", gap: 10, marginTop: 4 }}>
+                      <p className="note"><b>Postar à mão:</b> baixe as lâminas na ordem, copie a legenda, poste em @experiencesdofrances pelo app e convide @alexisdevaulx como colaborador. Depois registre aqui.</p>
+                      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                        {p.arquivos.filter((a) => a.tipo !== "pdf").map((a, k) => (
+                          <a key={k} className="btn sm" href={a.src} download>{a.tipo === "video" ? "Baixar vídeo" : `Baixar lâmina ${k + 1}`}</a>
+                        ))}
+                        <CopiarLegenda texto={p.legenda} />
+                      </div>
+                      <form action={marcarPublicada} style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                        <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} />
+                        <input type="url" name="link" placeholder="Link do post (opcional)" className="campo" style={{ flex: "1 1 220px" }} />
+                        <button className="btn pri sm">Marcar como publicada</button>
+                      </form>
+                    </div>
+                  ) : null}
+                  {conta ? <p className="note" style={{ marginTop: 8 }}>Sai pela API oficial em {`@${conta.username}`}, com convite de collab para {(p.collab?.length ? p.collab : COLLAB_PADRAO.map((h) => `@${h}`)).join(", ")}. O convite chega no app do Alexis; ele aceita por lá.</p> : null}
                 </>
               )}
             </div>
