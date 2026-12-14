@@ -25,7 +25,7 @@ export const WHATSAPP_EVENTOS = {
   monaco: 'do GP de Mônaco 2027',
   gpsp: 'do GP de São Paulo 2027',
   india: 'do Camarote Índia-Brasil no Carnaval 2028',
-  feijoada: 'da Feijoia 2027',
+  feijoada: 'da Feijoia 2028',
   rioopen: 'do Rio Open 2027',
 } as const;
 export type EventoWhatsApp = keyof typeof WHATSAPP_EVENTOS;
@@ -40,7 +40,7 @@ export const WHATSAPP_ORIGENS = {
   'hub-parintins': ['hub', 'o camarote no Festival de Parintins'],
   'hub-global': ['hub', 'o Global Hospitality no Carnaval do Rio'],
   'hub-monaco': ['hub', 'o fim de semana VIP no GP de Mônaco'],
-  'hub-feijoada': ['hub', 'a Feijoia 2027, a feijoada do Carnaval Carioca'],
+  'hub-feijoada': ['hub', 'a Feijoia 2028, a feijoada do Carnaval Carioca'],
   'hub-rio-open': ['hub', 'o Rio Open 2027'],
   'hub-portfolio': ['hub', 'conhecer o portfólio completo'],
   'hub-frances': ['hub', 'conversar sobre uma experiência para a minha empresa'],
@@ -60,10 +60,10 @@ export const WHATSAPP_ORIGENS = {
   'in-camarote': ['india', 'saber mais sobre o camarote'],
   'in-encerramento': ['india', 'conversar sobre o Camarote Índia-Brasil'],
   'in-flutuante': ['india', 'saber mais sobre o Camarote Índia-Brasil'],
-  // Feijoia 2027 (Feijoada do Francês)
-  'fj-abertura': ['feijoada', 'participar da Feijoia 2027'],
-  'fj-encerramento': ['feijoada', 'participar da Feijoia 2027'],
-  'fj-flutuante': ['feijoada', 'saber mais sobre a Feijoia 2027'],
+  // Feijoia 2028 (Feijoada do Francês, 18/02/2028)
+  'fj-abertura': ['feijoada', 'participar da Feijoia 2028'],
+  'fj-encerramento': ['feijoada', 'participar da Feijoia 2028'],
+  'fj-flutuante': ['feijoada', 'saber mais sobre a Feijoia 2028'],
   // Rio Open 2027 (tênis, ATP 500, Jockey Club)
   'ro-abertura': ['rioopen', 'viver o Rio Open 2027 com o Francês'],
   'ro-numeros': ['rioopen', 'saber mais sobre o Rio Open 2027'],

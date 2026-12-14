@@ -8,6 +8,7 @@ Páginas:
 - `/parintins`: Camarote do Francês no Festival de Parintins 2027 (festival, camarotes azul e vermelho, anfitrião, jornada, Kwati, empresas, memória, contato)
 - `/parintins/bois`: Caprichoso e Garantido, com o quiz "Qual boi é você?" (`/bois` redireciona para cá)
 - `/global-hospitality`: camarote Global Hospitality no Carnaval do Rio 2027, setor 9 da Sapucaí
+- `/feijoada`: Feijoia 2028, a Feijoada do Francês (18 de fevereiro de 2028, só no portfólio completo)
 - `/creditos`: créditos e licenças das fotos do Wikimedia Commons
 
 ## Incluir um evento novo
@@ -54,13 +55,18 @@ Cada clique em WhatsApp envia o evento `whatsapp_click` (com `origem`) para `win
 - O site não mostra preços, nem do camarote, nem da hospedagem.
 - A página está com `noindex`, porque é compartilhada só por link.
 
-## Idiomas (PT · EN · FR)
+## Idiomas (PT · EN · FR · 中文)
 
-O site é escrito em português. O seletor com bandeiras no cabeçalho troca o texto para inglês ou
-francês na própria página, sem recarregar (`src/scripts/idioma.ts`). As traduções ficam em
-`src/i18n/textos.json`, uma entrada por texto: `{ "pt": "...", "en": "...", "fr": "..." }`.
+O site é escrito em português. O seletor do cabeçalho mostra só a bandeira do idioma ativo; ao
+clicar, abre a lista com os outros (inglês, francês e chinês simplificado; hindi só na página
+Índia-Brasil). A troca é feita na própria página, sem recarregar (`src/scripts/idioma.ts`; a lista
+abre e fecha em `src/scripts/seletor-idioma.ts`). As traduções ficam em `src/i18n/textos.json`, uma
+entrada por texto: `{ "pt": "...", "en": "...", "fr": "...", "zh": "..." }`.
 Quando o texto tem marcação no meio (ex.: `<em>`), a tradução é uma lista com um trecho por pedaço.
 
-- Link já no idioma: `?lang=en` ou `?lang=fr` (a escolha também fica salva no navegador).
+- Link já no idioma: `?lang=en`, `?lang=fr` ou `?lang=zh` (a escolha também fica salva no navegador).
+- Chinês (`zh-CN`, simplificado): títulos em Noto Serif SC, texto na fonte do sistema (PingFang SC /
+  Microsoft YaHei), sem itálico e com os títulos um pouco menores (regras no fim de `global.css`).
+  Em chinês e hindi, a mensagem do WhatsApp sai em inglês, para o Francês ler.
 - Mudou ou criou texto? Rode `npm run build && npm run i18n:verificar` para listar o que ficou sem tradução.
 - Para não traduzir um elemento (nome próprio, por exemplo), use o atributo `data-i18n-nao`.

@@ -1,5 +1,5 @@
 /**
- * Idiomas do site: português (padrão), inglês e francês. A página do Camarote Índia-Brasil também
+ * Idiomas do site: português (padrão), inglês, francês e chinês simplificado. A página do Camarote Índia-Brasil também
  * tem hindi: cada página diz os seus idiomas em <html data-idiomas="pt,en,fr,hi"> (ver Base.astro).
  * Quem escolheu hindi e abre uma página sem hindi vê o site em inglês.
  *
@@ -16,12 +16,14 @@
  * Para um elemento não ser traduzido (ex.: nome próprio), use o atributo data-i18n-nao.
  */
 
-export type Idioma = 'pt' | 'en' | 'fr' | 'hi';
-export const IDIOMAS: Idioma[] = ['pt', 'en', 'fr', 'hi'];
+export type Idioma = 'pt' | 'en' | 'fr' | 'zh' | 'hi';
+export const IDIOMAS: Idioma[] = ['pt', 'en', 'fr', 'zh', 'hi'];
+/** Atributo lang do <html> para cada idioma (chinês simplificado, da China continental). */
+const LANG_HTML: Record<Idioma, string> = { pt: 'pt-BR', en: 'en', fr: 'fr', zh: 'zh-CN', hi: 'hi' };
 
 /** Idiomas que a página atual oferece. */
 function idiomasDaPagina(): Idioma[] {
-  const lista = (document.documentElement.dataset.idiomas || 'pt,en,fr').split(',') as Idioma[];
+  const lista = (document.documentElement.dataset.idiomas || 'pt,en,fr,zh').split(',') as Idioma[];
   return lista.filter((l) => IDIOMAS.includes(l));
 }
 export const CHAVE_IDIOMA = 'ef-idioma';
@@ -33,6 +35,8 @@ interface Entrada {
   trechos?: number;
   en: Traducao;
   fr: Traducao;
+  /** Chinês simplificado (zh-CN). */
+  zh?: Traducao;
   /** Hindi: só nos textos da página do Camarote Índia-Brasil. */
   hi?: Traducao;
 }
@@ -45,6 +49,11 @@ const IGNORAR = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE', 'svg', 'VIDE
 const ATRIBUTOS = ['alt', 'aria-label', 'title', 'placeholder'] as const;
 
 export const normalizar = (s: string) => s.replace(/\s+/g, ' ').trim();
+
+/** Ideogramas e pontuação chinesa: em chinês não há espaço entre eles e o texto vizinho. */
+const CJK = /[\u3000-\u303f\u3400-\u9fff\uf900-\ufaff\uff00-\uffef]/;
+/** Junta os trechos de uma tradução quando ela vira um texto só (em chinês, sem espaços). */
+const juntar = (v: Traducao, idioma: Idioma) => (Array.isArray(v) ? v.join(idioma === 'zh' ? '' : ' ') : v);
 
 let atual: Idioma = 'pt';
 let dicionario: Map<string, Entrada> | null = null;
@@ -69,7 +78,7 @@ export function t(pt: string, idioma: Idioma = atual): string {
   const e = dicionario.get(normalizar(pt));
   const v = e?.[idioma];
   if (!v) return pt;
-  return Array.isArray(v) ? v.join(' ') : v;
+  return juntar(v, idioma);
 }
 
 export const idiomaAtual = () => atual;
@@ -112,8 +121,13 @@ function original(n: Text): string {
 
 function trocarTexto(n: Text, novo: string, orig: string) {
   // Mantém os espaços nas pontas do original (espaçamento ao redor de <em>, <a>...).
-  const ini = orig.match(/^\s*/)![0];
-  const fim = orig.match(/\s*$/)![0];
+  // Em chinês, a ponta que termina em ideograma ou pontuação chinesa fica sem espaço.
+  let ini = orig.match(/^\s*/)![0];
+  let fim = orig.match(/\s*$/)![0];
+  if (atual === 'zh') {
+    if (CJK.test(novo.charAt(0))) ini = '';
+    if (CJK.test(novo.charAt(novo.length - 1))) fim = '';
+  }
   const v = normalizar(orig) ? ini + novo + fim : orig;
   if (n.data !== v) n.data = v;
 }
@@ -134,7 +148,7 @@ function aplicarBloco(el: Element, idioma: Idioma) {
     visiveis.forEach((i, k) => trocarTexto(nos[i], partes[k], origs[i]));
   } else {
     // Quantidade de trechos diferente: põe tudo no primeiro e esvazia os outros.
-    visiveis.forEach((i, k) => trocarTexto(nos[i], k === 0 ? partes.join(' ') : '', origs[i]));
+    visiveis.forEach((i, k) => trocarTexto(nos[i], k === 0 ? juntar(partes, idioma) : '', origs[i]));
   }
 }
 
@@ -154,7 +168,7 @@ function traduzirFrase(pt: string, idioma: Idioma): string {
   if (idioma === 'pt') return pt;
   const v = dicionario?.get(normalizar(pt))?.[idioma];
   if (!v) return pt;
-  return Array.isArray(v) ? v.join(' ') : v;
+  return juntar(v, idioma);
 }
 
 function percorrer(el: Element, idioma: Idioma) {
@@ -184,7 +198,7 @@ function aplicarMeta(idioma: Idioma) {
   metaOriginal ??= { titulo: document.title, descricao: meta?.content ?? '' };
   document.title = traduzirFrase(metaOriginal.titulo, idioma);
   if (meta) meta.content = traduzirFrase(metaOriginal.descricao, idioma);
-  document.documentElement.lang = idioma === 'pt' ? 'pt-BR' : idioma;
+  document.documentElement.lang = LANG_HTML[idioma];
 }
 
 let observador: MutationObserver | null = null;

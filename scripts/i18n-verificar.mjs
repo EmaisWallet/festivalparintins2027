@@ -1,5 +1,5 @@
 /**
- * Lista os textos do site que ainda não têm tradução em inglês ou francês.
+ * Lista os textos do site que ainda não têm tradução em inglês, francês ou chinês (e hindi na Índia-Brasil).
  * Uso: npm run build && npm run i18n:verificar   (opção --json grava o que falta em i18n-faltando.json)
  * Precisa do Playwright (npx playwright) para abrir as páginas geradas em dist/.
  */
@@ -15,7 +15,7 @@ const { chromium } = await import('playwright').catch(() =>
 );
 
 const DIST = resolve('dist');
-const PAGINAS = ['/', '/parintins/', '/parintins/bois/', '/global-hospitality/', '/monaco/', '/gp-sao-paulo/', '/india-brasil/', '/creditos/'];
+const PAGINAS = ['/', '/parintins/', '/parintins/bois/', '/global-hospitality/', '/monaco/', '/gp-sao-paulo/', '/india-brasil/', '/feijoada/', '/creditos/'];
 /** Páginas que também têm hindi. */
 const COM_HINDI = new Set(['/india-brasil/']);
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' };
@@ -45,7 +45,7 @@ for (const p of PAGINAS) {
   await page.goto(base + p, { waitUntil: 'load' });
   await page.waitForFunction(() => window.__i18n);
   const blocos = await page.evaluate(() => window.__i18n.coletar());
-  const linguas = COM_HINDI.has(p) ? ['en', 'fr', 'hi'] : ['en', 'fr'];
+  const linguas = COM_HINDI.has(p) ? ['en', 'fr', 'zh', 'hi'] : ['en', 'fr', 'zh'];
   for (const b of blocos) {
     const e = dic.get(b.pt + '§' + b.partes.length) ?? dic.get(b.pt);
     if (!e || linguas.some((l) => !e[l])) {
@@ -61,6 +61,7 @@ for (const p of PAGINAS) {
 await browser.close();
 
 // Mensagens do WhatsApp (src/config/site.ts) e frases dos scripts, que não estão no HTML.
+// Só inglês e francês: em chinês e hindi a mensagem sai em inglês, para o Francês ler.
 const config = await readFile('src/config/site.ts', 'utf8');
 const frasesConfig = [
   config.match(/WHATSAPP_TEMPLATE = '([^']+)'/)[1],
@@ -70,7 +71,7 @@ const frasesConfig = [
 ];
 for (const pt of frasesConfig) {
   const e = dic.get(norm(pt));
-  if ((!e || !e.en || !e.fr) && !faltando.has(pt)) faltando.set(pt, { pt, pagina: 'src/config/site.ts' });
+  if ((!e || !e.en || !e.fr) && !faltando.has(pt)) faltando.set(pt, { pt, pagina: 'src/config/site.ts', so: ['en', 'fr'] });
 }
 server.close();
 

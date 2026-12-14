@@ -188,19 +188,30 @@
   top: calc(-1 * (100svh - 100%));
   display: none;
 }
-.painel__local {
+.painel__data {
+  display: inline-flex;
+  gap: 0.5em;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.86);
-  margin-bottom: 12px;
-  padding-left: 12px;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 10px;
+  padding-left: 10px;
   border-left: 2px solid var(--cor);
 }
+.painel__local {
+  overflow: hidden;
+  padding-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
 .painel__nome {
-  font-size: clamp(24px, 2.3vw, 38px);
-  line-height: 1.05;
+  font-size: clamp(22px, 1.85vw, 31px);
+  line-height: 1.08;
   /* Com o painel fechado o nome quebra em linhas e aparece inteiro; aberto, fica numa linha só. */
   white-space: normal;
   text-wrap: balance;
@@ -251,19 +262,12 @@
 .painel.is-ativo .painel__cta {
   padding-top: 18px;
 }
-/* sem foco nenhum, tudo legível */
-.paineis:not(.tem-ativo) .painel__mais {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-.paineis:not(.tem-ativo) .painel__cta {
-  padding-top: 18px;
-}
+/* Sem foco nenhum, cada painel mostra só a data e o nome: o mote e o convite aparecem ao abrir. */
 .paineis.tem-ativo .painel:not(.is-ativo) .painel__nome {
   font-size: clamp(18px, 1.6vw, 26px);
   white-space: normal;
 }
-.paineis.tem-ativo .painel:not(.is-ativo) .painel__local {
+.paineis.tem-ativo .painel:not(.is-ativo) .painel__data {
   display: none;
 }
 .painel__nome {
@@ -321,12 +325,17 @@
     height: min(78svh, 640px);
     min-height: 420px;
   }
+  /* No toque não há hover: data, nome e o convite para entrar, sem o mote. */
   .painel__mais {
     grid-template-rows: 1fr;
     opacity: 1;
   }
+  .painel__local,
+  .painel__punch {
+    display: none;
+  }
   .painel__cta {
-    padding-top: 18px;
+    padding-top: 14px;
   }
   .painel__nome {
     white-space: normal;
@@ -867,4 +876,15 @@
 .rodape__marcas li + li::before {
   content: '·';
   margin: 0 8px;
+}
+
+/* Em chinês a data da vitrine fica "2027年6月": ano antes do mês, sem espaço. */
+html[lang='zh-CN'] .painel__data {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 0;
+  letter-spacing: 0.08em;
+}
+html[lang='zh-CN'] .painel__data span:last-child::after {
+  content: '年';
 }

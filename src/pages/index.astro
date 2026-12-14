@@ -58,11 +58,14 @@ const LIMITE_PORTFOLIO = 6;
             </div>
             <div class="painel__info">
               <span class="painel__num">{num(i)}</span>
-              <span class="painel__local">
-                {e.local} · {e.quando}
+              {/* Fechado: só o mês, o ano e o nome. Aberto (hover/foco): local, mote e convite. */}
+              <span class="painel__data">
+                <span>{mesDe(e.inicio)}</span>
+                <span>{anoDe(e.inicio)}</span>
               </span>
               <h2 class="painel__nome">{e.nome}</h2>
               <div class="painel__mais">
+                <span class="painel__local">{e.local}</span>
                 <p class="painel__punch">{e.punchline}</p>
                 <span class="painel__cta">
                   Conhecer a experiência <span aria-hidden="true">→</span>
