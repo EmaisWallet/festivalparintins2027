@@ -36,7 +36,7 @@ const CR: Record<string, Credito> = {
   "mon-cassino-noite": C("mon-cassino-noite", "Renek78", "CC BY-SA 4.0", "Casino Square, Monaco in July 2020 02.jpg"),
   "mon-porto-aereo": C("mon-porto-aereo", "Dennis G. Jarvis", "CC BY-SA 2.0", "Monaco-002595 - La Condamine (16032207321).jpg"),
   "int-aereo": C("int-aereo", "Governo do Estado de São Paulo", "CC BY 2.0", "Grande Prêmio São Paulo de Fórmula 1 (52497080967).jpg"),
-  "int-torcida": C("int-torcida", "FML (Wikimedia Commons)", "CC BY-SA 2.5", "Vbjkhsdfwkueyew0126.JPG"),
+  "int-reta": C("int-reta", "Boaventuravinicius", "CC BY-SA 4.0", "Autódromo de Interlagos em Dezembro de 2023.jpg"),
 };
 
 type Def = {
@@ -46,7 +46,7 @@ type Def = {
 
 // Peças cujas fotos ainda não puderam ser baixadas (o Wikimedia bloqueou o servidor por excesso de pedidos).
 // Ficam no calendário como pauta e entram na biblioteca assim que a arte for gerada.
-const AGUARDANDO_FOTO = ["c4-sapucai-niemeyer", "c4-calendario-2027", "m4-interlagos", "c4-sapucai-noite"];
+const AGUARDANDO_FOTO: string[] = [];
 
 const DEFS: Def[] = [
   {
@@ -99,7 +99,7 @@ const DEFS: Def[] = [
     id: "c4-calendario-2027", titulo: "O ano de 2027 do Francês", evento: "Calendário 2027", pilar: "Portfólio",
     data: "2027-01-02", horario: "11:00",
     arquivos: ["c4-calendario-2027-01", "c4-calendario-2027-02", "c4-calendario-2027-03", "c4-calendario-2027-04"],
-    fotos: ["sap-ala-dourada", "mon-porto-aereo", "par-arena", "int-aereo"],
+    fotos: ["sap-ala-dourada", "mon-porto-aereo", "par-arena", "int-reta"],
     legenda: `O ano de 2027 do Francês:\n\nFevereiro: Carnaval na Sapucaí, com a Global Hospitality (7, 8 e 9).\nJunho: Grande Prêmio de Mônaco (4 a 6).\nJunho: Festival de Parintins, no camarote do Francês (25 a 27).\nNovembro: GP de São Paulo, em Interlagos (5 a 7).\n\nPara garantir lugar em qualquer um deles, ${cta}`,
     nota: "Primeiro post do ano. Agora com foto de Interlagos em alta na última lâmina.",
   },
@@ -111,9 +111,9 @@ const DEFS: Def[] = [
   },
   {
     id: "m4-interlagos", titulo: "Interlagos: a corrida ao contrário", evento: "GP São Paulo", pilar: "Curiosidade do evento",
-    data: "2027-01-07", horario: "19:00", arquivos: ["m4-interlagos"], fotos: ["int-torcida"],
-    legenda: `Interlagos é um dos poucos circuitos da Fórmula 1 em que os carros correm no sentido anti-horário. E a arquibancada de São Paulo é das mais barulhentas do calendário.\n\nGP de São Paulo 2027: 5 a 7 de novembro. ${CTA}`,
-    nota: "Primeiro post do GP de São Paulo. Foto de torcida na arquibancada, sem logos em destaque.",
+    data: "2027-01-07", horario: "19:00", arquivos: ["m4-interlagos"], fotos: ["int-aereo"],
+    legenda: `Interlagos é um dos poucos circuitos da Fórmula 1 em que os carros correm no sentido anti-horário.\n\nGP de São Paulo 2027: 5 a 7 de novembro. ${CTA}`,
+    nota: "Primeiro post do GP de São Paulo. Foto aérea do circuito em dia de corrida.",
     fontes: "Prefeitura de São Paulo, página do Autódromo de Interlagos (sentido anti-horário).",
   },
   {
