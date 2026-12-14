@@ -278,3 +278,23 @@ export async function sincronizarInstagram(fd: FormData) {
   await rodarFila();
   revalidatePath(`/w/${slug}`, "layout");
 }
+
+// Postagem feita à mão no app do Instagram: registra no Bastidor (com o link do post, se houver).
+export async function marcarPublicada(fd: FormData) {
+  await exigirSessao();
+  const slug = s(fd.get("ws")), id = s(fd.get("id"));
+  const bruto = s(fd.get("link"));
+  const link = /^https:\/\/(www\.)?instagram\.com\/[\w\-/]+\/?(\?[^\s]*)?$/.test(bruto) ? bruto.split("?")[0] : undefined;
+  const ws = await getWorkspace(slug);
+  const u = await currentUser(ws);
+  if (!podeAprovar(u)) return;
+  await updateWorkspace(slug, (w) => {
+    const p = w.pecas.find((x) => x.id === id);
+    if (!p || p.status === "publicada" || p.publicacao?.estado === "publicando") return;
+    p.status = "publicada";
+    delete p.agendadaPara;
+    p.publicacao = { estado: "publicada", conta: "à mão", link, em: new Date().toISOString() };
+    p.historico.push({ em: new Date().toISOString(), por: u.nome, acao: "Publicada à mão no Instagram", nota: link });
+  });
+  revalidatePath(`/w/${slug}`, "layout");
+}
