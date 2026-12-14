@@ -1210,84 +1210,161 @@ h1 .quebra {
   }
 }
 
-/* ---------- Seletor de idioma (PT · EN · FR) ---------- */
+/* ---------- Seletor de idioma: bandeira ativa + lista dos outros idiomas ---------- */
 
 .idioma {
+  position: relative;
+  display: inline-flex;
+}
+.idioma__atual {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 3px;
+  gap: 7px;
+  padding: 4px 10px 4px 4px;
   border: 1px solid var(--linha-clara);
   border-radius: 999px;
   background: rgba(11, 14, 23, 0.35);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-}
-.idioma__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 9px 4px 4px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--texto-claro-2);
+  color: var(--algodao);
   font: 600 12px/1 var(--sans);
   letter-spacing: 0.06em;
   cursor: pointer;
-  opacity: 0.62;
-  transition: opacity 0.2s, background 0.25s var(--ease), color 0.2s;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease);
 }
-.idioma__btn:hover {
-  opacity: 1;
+.idioma__atual:hover,
+.idioma.is-aberto .idioma__atual {
+  background: rgba(244, 239, 230, 0.12);
+  border-color: rgba(244, 239, 230, 0.4);
 }
-.idioma__btn.is-on {
-  opacity: 1;
-  background: rgba(244, 239, 230, 0.14);
-  color: var(--algodao);
-}
+.idioma__atual:focus-visible,
 .idioma__btn:focus-visible {
   outline: 2px solid var(--algodao);
-  outline-offset: 1px;
+  outline-offset: 2px;
+}
+/* O botão tem as bandeiras de todos os idiomas; só a do idioma ativo aparece. */
+.idioma__ativo {
+  display: none;
+  align-items: center;
+  gap: 7px;
+}
+html:not([data-idioma]) .idioma__ativo[data-cod='pt'],
+html[data-idioma='pt'] .idioma__ativo[data-cod='pt'],
+html[data-idioma='en'] .idioma__ativo[data-cod='en'],
+html[data-idioma='fr'] .idioma__ativo[data-cod='fr'],
+html[data-idioma='zh'] .idioma__ativo[data-cod='zh'],
+html[data-idioma='hi'] .idioma__ativo[data-cod='hi'] {
+  display: inline-flex;
+}
+.idioma__seta {
+  width: 12px;
+  height: 12px;
+  opacity: 0.7;
+  transition: transform 0.3s var(--ease);
+}
+.idioma.is-aberto .idioma__seta {
+  transform: rotate(180deg);
 }
 .idioma__bandeira {
   display: block;
+  flex: none;
   width: 22px;
   height: 22px;
   border-radius: 50%;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
   overflow: hidden;
-  transition: transform 0.25s var(--ease);
-}
-.idioma__btn.is-on .idioma__bandeira {
-  box-shadow: 0 0 0 2px var(--algodao);
-}
-.idioma__btn:hover .idioma__bandeira {
-  transform: scale(1.08);
 }
 .idioma__bandeira svg {
   display: block;
   width: 100%;
   height: 100%;
 }
+
+.idioma__lista {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 60;
+  min-width: 196px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid rgba(244, 239, 230, 0.16);
+  border-radius: 14px;
+  background: rgba(14, 16, 24, 0.94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top right;
+  transition: opacity 0.2s var(--ease), transform 0.25s var(--ease);
+}
+.idioma.is-aberto .idioma__lista {
+  opacity: 1;
+  transform: none;
+}
+.idioma__lista[hidden] {
+  display: none;
+}
+/* O idioma ativo já está no botão: a lista mostra só os outros. */
+.idioma__lista li:has(.is-on) {
+  display: none;
+}
+.idioma__btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 12px 9px 9px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--algodao);
+  font: 500 14px/1.2 var(--sans);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s var(--ease);
+}
+.idioma__btn:hover,
+.idioma__btn:focus-visible {
+  background: rgba(244, 239, 230, 0.1);
+}
+.idioma__btn.is-on {
+  display: none;
+}
+.idioma__nome {
+  flex: 1;
+}
+.idioma__cod {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--texto-claro-2);
+}
 @media (max-width: 860px) {
   .topo__nav {
     gap: 14px;
   }
-  .idioma__sigla {
+  .idioma__atual .idioma__sigla {
     display: none;
   }
-  .idioma__btn {
-    padding: 4px;
+  .idioma__atual {
+    gap: 5px;
+    padding: 4px 8px 4px 4px;
   }
 }
 @media (max-width: 420px) {
-  .idioma__bandeira {
+  .idioma__atual .idioma__bandeira {
     width: 20px;
     height: 20px;
   }
+  .idioma__lista {
+    right: -8px;
+    min-width: 184px;
+  }
   .idioma__btn {
-    padding: 3px;
+    padding: 11px 12px 11px 9px; /* alvo de toque maior */
   }
 }
 
@@ -1318,4 +1395,51 @@ main,
   .topo--hub .topo__nav .btn--compacto {
     padding: 0 14px;
   }
+}
+
+/* ---------- Chinês simplificado (zh-CN) ----------
+   DM Serif Display e Instrument Sans não têm ideogramas. Em chinês, os títulos usam Noto Serif SC
+   (carregada por partes, só quando há texto chinês na tela) e o texto corrido usa a fonte do sistema
+   (PingFang SC no Apple, Microsoft YaHei no Windows). Sem itálico (o chinês não tem itálico: o
+   navegador só inclinaria os ideogramas), com entrelinha mais aberta e sem espaçamento extra. */
+html[lang='zh-CN'] {
+  --serif: 'DM Serif Display', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --sans: 'Instrument Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', system-ui, sans-serif;
+}
+html[lang='zh-CN'] body {
+  line-height: 1.75;
+}
+html[lang='zh-CN'] :is(em, i, cite, blockquote, q) {
+  font-style: normal;
+}
+html[lang='zh-CN'] :is(h1, h2, h3) {
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  /* As larguras em "ch" dos títulos foram pensadas para letras latinas (meio em); um ideograma ocupa
+     um em inteiro e o título quebraria a cada 6 ou 7 caracteres. */
+  max-width: none;
+  /* Título quebra só depois da pontuação (，。：), como nos sites chineses; se um trecho não couber,
+     overflow-wrap ainda permite quebrar no meio. */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* Um ideograma ocupa o quadrado inteiro do em: no mesmo tamanho da DM Serif, o título em chinês
+   pesa bem mais. Os títulos grandes ficam 20% menores (zoom reduz o bloco inteiro, sem quebrar o layout). */
+html[lang='zh-CN'] :is(h1, h2) {
+  zoom: 0.8;
+}
+html[lang='zh-CN'] :is(p, li, dd, figcaption) {
+  text-align: start;
+  hyphens: none;
+}
+html[lang='zh-CN'] * {
+  font-style: normal !important;
+}
+/* Título em chinês em 600 (Noto Serif SC); a DM Serif dos nomes latinos não ganha negrito falso. */
+html[lang='zh-CN'] body {
+  font-synthesis: none;
+}
+html[lang='zh-CN'] .tema-global {
+  --gh-sans: 'Montserrat', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
 }

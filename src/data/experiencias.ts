@@ -113,6 +113,24 @@ export const EXPERIENCIAS: Experiencia[] = [
     whatsapp: 'hub-india',
   },
   {
+    // Voltou ao site em 14/12/2026 (pedido do Francês): 18/02/2028, sexta-feira. Local e horário a confirmar.
+    // Só no "Portfólio completo" (sem destaque); não entra no calendário 2027.
+    slug: 'feijoada',
+    nome: 'Feijoia 2028',
+    marca: 'Feijoada do Francês',
+    local: 'Rio de Janeiro',
+    quando: '18 de fevereiro de 2028',
+    inicio: '2028-02-18',
+    punchline: 'A feijoada do Carnaval Carioca.',
+    resumo: 'Samba, feijoada e Carnaval no Rio, a poucos dias dos desfiles.',
+    capa: '/media/feijoada/samba.jpg',
+    capaAlt: 'Passistas e mestre-sala sambando na Feijoada do Francês',
+    cor: '#f2a33a',
+    destaque: false,
+    status: 'ativa',
+    whatsapp: 'hub-feijoada',
+  },
+  {
     // 5ª e última experiência do calendário 2027. Pacote confirmado em 10/12/2026 (ver a página).
     slug: 'gp-sao-paulo',
     nome: 'GP de São Paulo',
@@ -135,8 +153,6 @@ export const EXPERIENCIAS: Experiencia[] = [
 
 /**
  * Experiências fora do ar, guardadas para voltar. Não aparecem no site.
- * Feijoia 2027: não acontece em 2027 por força maior (Leonardo, 10/12/2026). Pode voltar em 2028
- * ou numa edição especial. Página guardada em src/pages/_feijoada (ver LEIA-ME.md lá).
  * Rio Open 2027: página pronta (sem os entregáveis de hospitalidade), mas o Francês pediu para deixar
  * fora do site (Leonardo, 10/12/2026). Guardada em src/pages/_rio-open (ver LEIA-ME.md lá).
  */
@@ -157,22 +173,6 @@ export const EXPERIENCIAS_ARQUIVADAS: Experiencia[] = [
     destaque: false,
     status: 'ativa',
     whatsapp: 'hub-rio-open',
-  },
-  {
-    slug: 'feijoada',
-    nome: 'Feijoia 2027',
-    marca: 'Feijoada do Francês',
-    local: 'Hotel Nacional · São Conrado, Rio',
-    quando: '23 de janeiro de 2027',
-    inicio: '2027-01-23',
-    punchline: 'A feijoada do Carnaval Carioca.',
-    resumo: 'Uma tarde de samba, feijoada e Carnaval no Hotel Nacional, em São Conrado.',
-    capa: '/media/feijoada/samba.jpg',
-    capaAlt: 'Passistas e mestre-sala sambando na Feijoada do Francês',
-    cor: '#f2a33a',
-    destaque: false,
-    status: 'ativa',
-    whatsapp: 'hub-feijoada',
   },
 ];
 
