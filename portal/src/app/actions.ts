@@ -298,3 +298,25 @@ export async function marcarPublicada(fd: FormData) {
   });
   revalidatePath(`/w/${slug}`, "layout");
 }
+
+// O admin define uma senha escolhida para a pessoa (ela é digitada só no formulário e vira hash).
+export async function definirSenha(_: EstadoAcesso, fd: FormData): Promise<EstadoAcesso> {
+  await exigirSessao();
+  const slug = s(fd.get("ws")), id = s(fd.get("id"));
+  const senha = String(fd.get("senha") ?? ""), conf = String(fd.get("confirmacao") ?? "");
+  const ws = await getWorkspace(slug);
+  if (!ehAdmin(await currentUser(ws))) return { erro: "Só o admin define senhas." };
+  const pessoa = ws.usuarios.find((x) => x.id === id);
+  if (!pessoa?.login) return { erro: "Crie o acesso (usuário) primeiro." };
+  if (senha.length < 8) return { erro: "A senha precisa de pelo menos 8 caracteres." };
+  if (senha !== conf) return { erro: "As duas senhas não batem." };
+  if (senha.toLowerCase() === pessoa.login.toLowerCase()) return { erro: "A senha não pode ser igual ao usuário." };
+  const senhaHash = await gerarHash(senha);
+  await updateWorkspace(slug, (w) => {
+    const x = w.usuarios.find((y) => y.id === id);
+    if (!x) return;
+    x.senhaHash = senhaHash; x.acessoCriadoEm = new Date().toISOString();
+  });
+  revalidatePath(`/w/${slug}/configuracoes`);
+  return { login: pessoa.login, para: pessoa.nome };
+}
