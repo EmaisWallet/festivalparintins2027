@@ -2,9 +2,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Carousel from "@/components/Carousel";
 import { getWorkspace, currentUser, podeAprovar, ehAdmin } from "@/lib/store";
-import { decidirPeca, registrarProducao } from "@/app/actions";
+import { decidirPeca, registrarProducao, agendarPeca, desagendarPeca } from "@/app/actions";
+import { podePublicarPelaApi } from "@/lib/instagram";
+import { contaPublicadora, COLLAB_PADRAO } from "@/lib/publicador";
+import PublicarAgora from "./PublicarAgora";
 import { loginLigado } from "@/lib/sessao";
 import { STATUS_PECA, REDE, data, dataHora, diaSemana, collabDe, num } from "@/lib/format";
+
+export const maxDuration = 60; // "Publicar agora" espera o Instagram processar a mídia
+
+// Valor para o campo datetime-local, no horário de Brasília.
+const paraCampo = (iso?: string) => iso
+  ? new Date(Date.parse(iso) - 3 * 3600000).toISOString().slice(0, 16)
+  : undefined;
 
 export default async function PecaPage({ params }: { params: Promise<{ ws: string; id: string }> }) {
   const { ws: slug, id } = await params;
@@ -18,6 +28,12 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
   const pdf = p.arquivos.find((a) => a.tipo === "pdf");
   const idx = ws.pecas.findIndex((x) => x.id === id);
   const prox = ws.pecas[(idx + 1) % ws.pecas.length];
+  const conta = contaPublicadora(ws);
+  const bloqueio = podePublicarPelaApi(p);
+  const pub = p.publicacao;
+  const sugestao = p.agendadaPara ? paraCampo(p.agendadaPara) : p.dataSugerida ? `${p.dataSugerida}T${p.horario && /^\d{2}:\d{2}$/.test(p.horario) ? p.horario : "12:00"}` : undefined;
+  const m = p.metricas;
+  const valor = (v?: number) => (typeof v === "number" ? num(v) : "—");
 
   return (
     <>
@@ -51,7 +67,7 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
 
           <div className="card">
             <h3>Decisão</h3>
-            {podeAprovar(u) ? (
+            {p.status === "publicada" ? <p className="note">Já publicada: não há mais decisão a tomar.</p> : podeAprovar(u) ? (
               <div className="decide">
                 <form action={decidirPeca}>
                   <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="acao" value="aprovada" />
@@ -69,6 +85,37 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
             ) : <p className="note">Seu papel ({u.papel}) pode ver e comentar, mas não aprovar.</p>}
             <p className="note" style={{ marginTop: 10 }}>Decidindo como <b>{u.nome}</b>.{loginLigado() ? "" : " Troque o usuário em Configurações."}</p>
           </div>
+
+          {p.rede === "instagram" ? (
+            <div className="card">
+              <h3>Publicação</h3>
+              {pub?.estado === "publicada" ? (
+                <p>Publicada em {pub.conta} · {pub.em ? dataHora(pub.em) : ""}{pub.link ? <> · <a href={pub.link} target="_blank" rel="noreferrer" style={{ color: "var(--palha)" }}>ver no Instagram →</a></> : null}</p>
+              ) : pub?.estado === "publicando" ? (
+                <p>Publicando agora em {conta ? `@${conta.username}` : "Instagram"}…</p>
+              ) : (
+                <>
+                  {p.status === "agendada" && p.agendadaPara ? <p>Agendada para <b>{dataHora(p.agendadaPara)}</b> (Brasília){conta ? ` em @${conta.username}` : ""}.</p> : null}
+                  {pub?.estado === "erro" ? <p className="login-erro" role="alert">Não publicou: {pub.erro}{(pub.tentativas ?? 0) < 3 && p.status === "agendada" ? " O Bastidor tenta de novo em alguns minutos." : ""}</p> : null}
+                  {bloqueio ? <p className="note">{bloqueio}</p> : !conta ? <p className="note">Conecte o Instagram em <Link href={`${base}/configuracoes`} style={{ color: "var(--palha)" }}>Configurações</Link> para agendar.</p> : null}
+                  {!bloqueio && conta && podeAprovar(u) && (p.status === "aprovada" || p.status === "agendada") ? (
+                    <div style={{ display: "grid", gap: 10, marginTop: 8 }}>
+                      <form action={agendarPeca} style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                        <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} />
+                        <input type="datetime-local" name="quando" required defaultValue={sugestao} className="campo" style={{ width: "auto" }} aria-label="Data e hora (Brasília)" />
+                        <button className="btn pri sm">{p.status === "agendada" ? "Mudar horário" : "Agendar"}</button>
+                      </form>
+                      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                        {p.status === "agendada" ? <form action={desagendarPeca}><input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} /><button className="btn sm">Cancelar agendamento</button></form> : null}
+                        {ehAdmin(u) ? <PublicarAgora ws={slug} id={p.id} conta={conta.username} /> : null}
+                      </div>
+                    </div>
+                  ) : !bloqueio && conta && p.status !== "publicada" ? <p className="note">Agendar fica liberado depois da aprovação.</p> : null}
+                  <p className="note" style={{ marginTop: 8 }}>Sai pela API oficial em {conta ? `@${conta.username}` : "a conta da marca"}, com convite de collab para {(p.collab?.length ? p.collab : COLLAB_PADRAO.map((h) => `@${h}`)).join(", ")}. O convite chega no app do Alexis; ele aceita por lá.</p>
+                </>
+              )}
+            </div>
+          ) : null}
 
           <div className="card">
             <h3>Arquivos</h3>
@@ -111,8 +158,20 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
 
           <div className="card">
             <h3>Desempenho</h3>
-            {p.metricas ? <p>{JSON.stringify(p.metricas)}</p> : (
-              <div className="empty" style={{ padding: 18 }}><b>Ainda não publicada</b>Alcance, salvamentos e envios aparecem aqui quando a conta estiver conectada à ferramenta de métricas.</div>
+            {m ? (
+              <>
+                <dl className="custo" style={{ borderTop: 0, paddingTop: 0 }}>
+                  <div><dt>Alcance</dt><dd>{valor(m.alcance)}</dd></div>
+                  <div><dt>Visualizações</dt><dd>{valor(m.visualizacoes)}</dd></div>
+                  <div><dt>Curtidas</dt><dd>{valor(m.curtidas)}</dd></div>
+                  <div><dt>Comentários</dt><dd>{valor(m.comentarios)}</dd></div>
+                  <div><dt>Salvos</dt><dd>{valor(m.salvamentos)}</dd></div>
+                  <div><dt>Envios</dt><dd>{valor(m.envios)}</dd></div>
+                </dl>
+                <p className="note" style={{ marginTop: 8 }}>Fonte: {m.fonte}{m.em ? `, lido em ${dataHora(m.em)}` : ""}. O Instagram pode levar até 48 h para fechar os números.</p>
+              </>
+            ) : (
+              <div className="empty" style={{ padding: 18 }}><b>{pub?.estado === "publicada" ? "A medir" : "Ainda não publicada"}</b>{pub?.estado === "publicada" ? "Os números chegam da API do Instagram nas próximas horas." : "Alcance, salvos e envios aparecem aqui depois que a peça sair pelo Bastidor."}</div>
             )}
           </div>
 

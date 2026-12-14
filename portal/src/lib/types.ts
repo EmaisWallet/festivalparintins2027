@@ -66,11 +66,36 @@ export interface Peca {
   nota?: string;
   arquivos: Arquivo[];
   historico: EventoHistorico[];
-  metricas?: { alcance?: number; salvamentos?: number; envios?: number; fonte: string } | null;
+  metricas?: { alcance?: number; salvamentos?: number; envios?: number; curtidas?: number; comentarios?: number; visualizacoes?: number; fonte: string; em?: string } | null;
   // Custo de produção da arte. Só entra o que foi medido; o que falta aparece como "—".
   producao?: Producao;
   // Fotos de origem usadas na arte (nome do arquivo), para o Mural avisar quando uma foto se repete.
   fotosBase?: string[];
+  // Publicação pela API oficial do Instagram.
+  agendadaPara?: string; // ISO com fuso; o Bastidor publica quando a hora chega
+  publicacao?: Publicacao;
+}
+
+export interface Publicacao {
+  estado: "publicando" | "publicada" | "erro";
+  conta?: string; // @ da conta que publicou
+  mediaId?: string;
+  link?: string;
+  em?: string; // ISO
+  erro?: string;
+  tentativas?: number;
+  metricasEm?: string; // última leitura das métricas
+}
+
+export interface ContaInstagram {
+  igUserId: string;
+  username: string;
+  tipo?: string; // BUSINESS | MEDIA_CREATOR
+  tokenCifrado: string; // token longo, cifrado com a chave do Bastidor
+  expiraEm: string; // ISO
+  conectadaEm: string;
+  conectadaPor: string;
+  publicadora?: boolean; // conta que publica as peças do cliente
 }
 
 export interface Producao {
@@ -149,6 +174,7 @@ export interface Workspace {
   campanhas: Campanha[];
   pendencias: { texto: string; dono: string; feito: boolean }[];
   links: { rotulo: string; url: string }[];
+  integracoes?: { instagram?: ContaInstagram[] };
 }
 
 export interface Store {

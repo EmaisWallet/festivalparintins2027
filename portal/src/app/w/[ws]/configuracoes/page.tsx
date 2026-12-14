@@ -1,7 +1,8 @@
 import Head from "@/components/Head";
 import { APP_NAME } from "@/config/app";
 import { getWorkspace, currentUser, workspacesVisiveis, ehAdmin, armazenamento } from "@/lib/store";
-import { trocarUsuario, adicionarPessoa, mudarPapel, removerAcesso } from "@/app/actions";
+import { trocarUsuario, adicionarPessoa, mudarPapel, removerAcesso, desconectarInstagram, definirPublicadora, sincronizarInstagram } from "@/app/actions";
+import { integracaoConfigurada, urlRetorno } from "@/lib/instagram";
 import { loginLigado } from "@/lib/sessao";
 import { dataHora } from "@/lib/format";
 import Acesso from "./Acesso";
@@ -11,13 +12,22 @@ export const metadata = { title: "Configurações" };
 const PAPEL = { admin: "Admin: tudo, inclusive usuários e verba", aprovador: "Aprovador: aprova ou pede ajuste nas peças", colaborador: "Colaborador: cria pautas e registra dados", leitor: "Leitor: só vê" } as const;
 const INTEG = [
   { n: "Metricool", d: "Agendar, publicar, medir e comparar concorrentes", st: "Não conectado" },
-  { n: "Meta (Instagram + Facebook)", d: "Conta profissional e Gerenciador de Anúncios", st: "Não conectado" },
+  { n: "Meta Ads (turbinados e anúncios)", d: "Gerenciador de Anúncios", st: "Não conectado" },
   { n: "LinkedIn", d: "Página da empresa e Campaign Manager", st: "Não conectado" },
   { n: "Agente de conteúdo (Claude)", d: "Radar, pautas, legendas, peças e relatórios", st: "Roda no projeto, fora do portal" },
 ];
 
-export default async function Config({ params }: { params: Promise<{ ws: string }> }) {
+const AVISO_IG: Record<string, string> = {
+  ok: "Conta do Instagram conectada.",
+  cancelado: "Conexão cancelada no Instagram.",
+  erro: "O Instagram não confirmou a conexão. Tente de novo.",
+  "sem-app": "Falta configurar o app da Meta na Vercel (INSTAGRAM_APP_ID e INSTAGRAM_APP_SECRET).",
+};
+
+export default async function Config({ params, searchParams }: { params: Promise<{ ws: string }>; searchParams: Promise<{ ig?: string }> }) {
   const { ws: slug } = await params;
+  const aviso = AVISO_IG[(await searchParams).ig ?? ""];
+  const contas = ws_contas(await getWorkspace(slug));
   const ws = await getWorkspace(slug);
   const u = await currentUser(ws);
   const todos = await workspacesVisiveis();
@@ -95,7 +105,40 @@ export default async function Config({ params }: { params: Promise<{ ws: string 
         </div>
 
         <div className="card">
-          <h2>Integrações</h2>
+          <h2>Instagram (API oficial da Meta)</h2>
+          <p className="sub">Conecte as contas pelo login do próprio Instagram. O Bastidor nunca recebe a senha: guarda só uma autorização (cifrada) que vale 60 dias e é renovada sozinha.</p>
+          {aviso ? <p className="note" style={{ color: "var(--palha)" }}>{aviso}</p> : null}
+          {contas.length ? (
+            <ul className="list" style={{ marginTop: 8 }}>
+              {contas.map((c) => (
+                <li key={c.igUserId} style={{ alignItems: "center", flexWrap: "wrap" }}>
+                  <div style={{ flex: "1 1 200px" }}>
+                    <b style={{ fontWeight: 600 }}>@{c.username}</b>{c.publicadora ? <span className="pill ok" style={{ marginLeft: 8 }}>Publica as peças</span> : <span className="note"> · entra como collab</span>}
+                    <div className="note">Conectada por {c.conectadaPor} em {dataHora(c.conectadaEm)} · autorização até {dataHora(c.expiraEm)}{c.tipo ? ` · ${c.tipo === "MEDIA_CREATOR" ? "criador" : "empresa"}` : ""}</div>
+                  </div>
+                  {admin ? (
+                    <div style={{ display: "flex", gap: 6 }}>
+                      {!c.publicadora ? <form action={definirPublicadora}><input type="hidden" name="ws" value={slug} /><input type="hidden" name="ig" value={c.igUserId} /><button className="btn sm">Publicar por esta</button></form> : null}
+                      <form action={desconectarInstagram}><input type="hidden" name="ws" value={slug} /><input type="hidden" name="ig" value={c.igUserId} /><button className="btn sm">Desconectar</button></form>
+                    </div>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          ) : <p className="note">Nenhuma conta conectada ainda.</p>}
+          {admin && !local ? (
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
+              {integracaoConfigurada()
+                ? <a className="btn pri sm" href={`/api/instagram/conectar?ws=${slug}`}>Conectar conta do Instagram</a>
+                : <span className="note">Para ligar: criar o app na Meta e pôr INSTAGRAM_APP_ID e INSTAGRAM_APP_SECRET na Vercel. Endereço de retorno: <code>{urlRetorno()}</code></span>}
+              {contas.length ? <form action={sincronizarInstagram}><input type="hidden" name="ws" value={slug} /><button className="btn sm">Atualizar métricas agora</button></form> : null}
+            </div>
+          ) : null}
+          <p className="note" style={{ marginTop: 10 }}>Conecte as duas contas: @experiencesdofrances publica as peças; @alexisdevaulx entra para os seguidores dele aparecerem aqui. O convite de collab chega no app do Alexis e ele aceita por lá. Reels ainda saem à mão.</p>
+        </div>
+
+        <div className="card">
+          <h2>Outras integrações</h2>
           <ul className="list" style={{ marginTop: 8 }}>
             {INTEG.map((i) => (
               <li key={i.n} style={{ alignItems: "center" }}>
@@ -121,4 +164,9 @@ export default async function Config({ params }: { params: Promise<{ ws: string 
       </div>
     </>
   );
+}
+
+// Só o que a tela precisa (o token cifrado não sai daqui).
+function ws_contas(ws: Awaited<ReturnType<typeof getWorkspace>>) {
+  return (ws.integracoes?.instagram ?? []).map(({ tokenCifrado: _t, ...c }) => c);
 }
