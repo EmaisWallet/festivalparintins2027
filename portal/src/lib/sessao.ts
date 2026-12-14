@@ -24,12 +24,12 @@ async function chave(s: string) {
 export async function criarToken(usuario: string) {
   const s = segredo();
   if (!s) throw new Error("Senha do administrador não configurada");
-  const corpo = b64url(enc.encode(JSON.stringify({ u: usuario, exp: Math.floor(Date.now() / 1000) + DURACAO_S })));
+  const corpo = b64url(enc.encode(JSON.stringify({ u: usuario, iat: Math.floor(Date.now() / 1000), exp: Math.floor(Date.now() / 1000) + DURACAO_S })));
   const sig = await crypto.subtle.sign("HMAC", await chave(s), enc.encode(corpo));
   return `${corpo}.${b64url(sig)}`;
 }
 
-export async function lerToken(token: string | undefined): Promise<{ u: string } | null> {
+export async function lerToken(token: string | undefined): Promise<{ u: string; iat: number } | null> {
   const s = segredo();
   if (!s || !token) return null;
   const [corpo, sig] = token.split(".");
@@ -39,7 +39,7 @@ export async function lerToken(token: string | undefined): Promise<{ u: string }
     if (!ok) return null;
     const dados = JSON.parse(new TextDecoder().decode(deB64url(corpo)));
     if (typeof dados.exp !== "number" || dados.exp < Date.now() / 1000) return null;
-    return { u: String(dados.u) };
+    return { u: String(dados.u), iat: Number(dados.iat) || 0 };
   } catch {
     return null;
   }

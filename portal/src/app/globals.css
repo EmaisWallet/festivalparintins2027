@@ -234,3 +234,27 @@ details.adj summary::-webkit-details-marker { display: none; }
 .login-erro { color: #b3261e; font-size: 13.5px; margin: 0; }
 .side-sair { background: none; border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.75); border-radius: 7px; font: 600 12px var(--sans, inherit); padding: 5px 9px; cursor: pointer; }
 .side-sair:hover { color: #fff; border-color: rgba(255,255,255,.4); }
+
+/* Mural */
+.mural { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.mural-arte .thumb { display: block; }
+.mural-arte .sem-capa { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-weight: 600; opacity: .7; }
+.custo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 0; padding: 8px 0 0; border-top: 1px solid var(--linha); }
+.custo div { min-width: 0; }
+.custo dt { font-size: 11px; color: var(--mudo); text-transform: uppercase; letter-spacing: .04em; }
+.custo dd { margin: 2px 0 0; font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aviso-rep { margin: 0; font-size: 12.5px; color: var(--aj); }
+.aviso-rep a { color: inherit; }
+.campo { border: 1px solid var(--linha); background: #fff; border-radius: 8px; padding: 6px 10px; }
+.senha-nova { border: 1px solid var(--ok); border-radius: 9px; padding: 10px 12px; display: grid; gap: 6px; font-size: 13.5px; background: rgba(46,125,80,.05); }
+.senha-nova .senha { font-size: 16px; font-weight: 600; letter-spacing: .04em; user-select: all; }
+.senha-nova small { color: var(--mudo); }
+.caixa-item { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: start; }
+.caixa-item img { width: 120px; aspect-ratio: 4/5; object-fit: cover; border-radius: 8px; background: var(--noite); }
+@media (max-width: 640px) { .caixa-item { grid-template-columns: 1fr; } }
+.status-sem h2 { margin-bottom: 6px; }
+.ws-troca summary { list-style: none; cursor: pointer; }
+.ws-troca summary::-webkit-details-marker { display: none; }
+.ws-troca nav { display: grid; gap: 2px; margin-top: 8px; }
+.ws-troca nav a { font-size: 13.5px; text-decoration: none; padding: 4px 0; opacity: .8; }
+.ws-troca nav a[aria-current="page"] { font-weight: 600; opacity: 1; }

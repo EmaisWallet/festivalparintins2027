@@ -7,18 +7,22 @@ import { sair } from "@/app/login/actions";
 type Item = { href: string; label: string; icon: string; badge?: number; soon?: boolean };
 
 export default function Sidebar({
-  base, app, tagline, wsNome, pendentes, user,
+  base, app, tagline, wsNome, pendentes, user, clientes = [],
 }: {
   base: string; app: string; tagline: string; wsNome: string; pendentes: number;
+  clientes?: { slug: string; nome: string }[];
   user: { nome: string; funcao: string; papel: string };
 }) {
   const path = usePathname();
   const grupos: { titulo: string; itens: Item[] }[] = [
     { titulo: "Conteúdo", itens: [
       { href: base, label: "Visão geral", icon: "home" },
-      { href: `${base}/biblioteca`, label: "Biblioteca", icon: "lib", badge: pendentes || undefined },
+      { href: `${base}/aprovacao`, label: "Aprovação", icon: "inbox", badge: pendentes || undefined },
+      { href: `${base}/biblioteca`, label: "Biblioteca", icon: "lib" },
+      { href: `${base}/mural`, label: "Mural", icon: "mural" },
       { href: `${base}/calendario`, label: "Calendário", icon: "cal" },
       { href: `${base}/criacao`, label: "Criação", icon: "create" },
+      { href: `${base}/status`, label: "Status semanal", icon: "week" },
     ]},
     { titulo: "Inteligência", itens: [
       { href: `${base}/seguidores`, label: "Seguidores", icon: "chart" },
@@ -38,7 +42,14 @@ export default function Sidebar({
         <div className="brand-mark">{app.slice(0, 1)}</div>
         <div><b>{app}</b><small>{tagline}</small></div>
       </div>
-      <div className="ws-pick"><small>Cliente</small><b>{wsNome}</b></div>
+      {clientes.length > 1 ? (
+        <details className="ws-pick ws-troca">
+          <summary><small>Cliente</small><b>{wsNome}</b></summary>
+          <nav aria-label="Trocar de cliente">
+            {clientes.map((c) => <Link key={c.slug} href={`/w/${c.slug}`} aria-current={base === `/w/${c.slug}` ? "page" : undefined}>{c.nome}</Link>)}
+          </nav>
+        </details>
+      ) : <div className="ws-pick"><small>Cliente</small><b>{wsNome}</b></div>}
       <nav className="nav" aria-label="Seções">
         {grupos.map((g) => (
           <div key={g.titulo}>

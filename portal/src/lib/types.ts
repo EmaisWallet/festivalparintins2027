@@ -10,6 +10,10 @@ export interface Usuario {
   nome: string;
   papel: Papel;
   funcao: string;
+  // Acesso próprio ao Bastidor (opcional). A senha nunca fica guardada: só o hash (scrypt).
+  login?: string;
+  senhaHash?: string;
+  acessoCriadoEm?: string;
 }
 
 export interface Medicao {
@@ -63,6 +67,18 @@ export interface Peca {
   arquivos: Arquivo[];
   historico: EventoHistorico[];
   metricas?: { alcance?: number; salvamentos?: number; envios?: number; fonte: string } | null;
+  // Custo de produção da arte. Só entra o que foi medido; o que falta aparece como "—".
+  producao?: Producao;
+  // Fotos de origem usadas na arte (nome do arquivo), para o Mural avisar quando uma foto se repete.
+  fotosBase?: string[];
+}
+
+export interface Producao {
+  tokens?: number;
+  minutos?: number;
+  ferramenta?: string;
+  registradoEm?: string; // ISO
+  fonte?: string; // como foi medido
 }
 
 export interface Pauta {

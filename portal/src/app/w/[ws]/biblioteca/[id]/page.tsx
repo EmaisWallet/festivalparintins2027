@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Carousel from "@/components/Carousel";
-import { getWorkspace, currentUser, podeAprovar } from "@/lib/store";
-import { decidirPeca } from "@/app/actions";
-import { STATUS_PECA, REDE, data, dataHora, diaSemana, collabDe } from "@/lib/format";
+import { getWorkspace, currentUser, podeAprovar, ehAdmin } from "@/lib/store";
+import { decidirPeca, registrarProducao } from "@/app/actions";
+import { loginLigado } from "@/lib/sessao";
+import { STATUS_PECA, REDE, data, dataHora, diaSemana, collabDe, num } from "@/lib/format";
 
 export default async function PecaPage({ params }: { params: Promise<{ ws: string; id: string }> }) {
   const { ws: slug, id } = await params;
@@ -66,7 +67,7 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
                 </details>
               </div>
             ) : <p className="note">Seu papel ({u.papel}) pode ver e comentar, mas não aprovar.</p>}
-            <p className="note" style={{ marginTop: 10 }}>Decidindo como <b>{u.nome}</b>. Troque o usuário em Configurações.</p>
+            <p className="note" style={{ marginTop: 10 }}>Decidindo como <b>{u.nome}</b>.{loginLigado() ? "" : " Troque o usuário em Configurações."}</p>
           </div>
 
           <div className="card">
@@ -81,6 +82,31 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
               ))}
             </div>
             {pdf ? <p className="note" style={{ marginTop: 10 }}>No LinkedIn, o PDF sobe como documento e vira carrossel.</p> : null}
+          </div>
+
+          <div className="card">
+            <h3>Produção</h3>
+            <dl className="custo" style={{ borderTop: 0, paddingTop: 0 }}>
+              <div><dt>Tokens</dt><dd>{p.producao?.tokens !== undefined ? num(p.producao.tokens) : "—"}</dd></div>
+              <div><dt>Tempo</dt><dd>{p.producao?.minutos !== undefined ? `${num(p.producao.minutos)} min` : "—"}</dd></div>
+              <div><dt>Ferramenta</dt><dd>{p.producao?.ferramenta ?? "—"}</dd></div>
+            </dl>
+            {p.producao?.fonte ? <p className="note" style={{ marginTop: 8 }}>Medido por: {p.producao.fonte}</p> : null}
+            {!p.producao ? <p className="note" style={{ marginTop: 8 }}>Sem medição: esta arte foi feita antes de o Bastidor registrar tempo e tokens.</p> : null}
+            {ehAdmin(u) ? (
+              <details style={{ marginTop: 10 }}>
+                <summary className="btn sm">Registrar medição</summary>
+                <form action={registrarProducao} style={{ display: "grid", gap: 8, marginTop: 10, gridTemplateColumns: "1fr 1fr" }}>
+                  <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} />
+                  <label className="note">Tokens<input type="number" name="tokens" min="0" step="1" /></label>
+                  <label className="note">Tempo (min)<input type="number" name="minutos" min="0" step="0.5" /></label>
+                  <label className="note">Ferramenta<input type="text" name="ferramenta" placeholder="ex.: gerador próprio" /></label>
+                  <label className="note">Como foi medido<input type="text" name="fonte" placeholder="ex.: relógio do gerador" /></label>
+                  <button className="btn pri sm" style={{ justifySelf: "start" }}>Salvar</button>
+                </form>
+                <p className="note" style={{ marginTop: 8 }}>Só números medidos. Campo em branco continua “—”.</p>
+              </details>
+            ) : null}
           </div>
 
           <div className="card">

@@ -2,7 +2,10 @@
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { exigirSessao } from "@/lib/auth-server";
-import { getWorkspace, updateWorkspace, currentUser, podeAprovar, podeEditar } from "@/lib/store";
+import { getWorkspace, updateWorkspace, currentUser, podeAprovar, podeEditar, ehAdmin, acharAcesso } from "@/lib/store";
+import { loginLigado } from "@/lib/sessao";
+import { gerarHash, senhaProvisoria } from "@/lib/senha";
+import type { Papel } from "@/lib/types";
 
 const s = (v: FormDataEntryValue | null) => String(v ?? "").trim();
 
@@ -73,7 +76,110 @@ export async function alternarPendencia(fd: FormData) {
 }
 
 export async function trocarUsuario(fd: FormData) {
-  await exigirSessao();
+  // Só existe rodando local sem login: no ar, cada pessoa entra com o próprio acesso.
+  if (loginLigado()) return;
   (await cookies()).set("portal_user", s(fd.get("id")), { path: "/", sameSite: "lax" });
   revalidatePath("/", "layout");
+}
+
+// Custo de produção de uma arte: só o que foi medido. Campo vazio continua "—".
+export async function registrarProducao(fd: FormData) {
+  await exigirSessao();
+  const slug = s(fd.get("ws")), id = s(fd.get("id"));
+  const ws = await getWorkspace(slug);
+  const u = await currentUser(ws);
+  if (!ehAdmin(u)) return;
+  const n = (k: string) => {
+    const v = s(fd.get(k)).replace(/\./g, "").replace(",", ".");
+    const x = Number(v);
+    return v && Number.isFinite(x) && x >= 0 ? x : undefined;
+  };
+  const tokens = n("tokens"), minutos = n("minutos");
+  const ferramenta = s(fd.get("ferramenta")).slice(0, 80) || undefined;
+  const fonte = s(fd.get("fonte")).slice(0, 160) || undefined;
+  if (tokens === undefined && minutos === undefined && !ferramenta) return;
+  await updateWorkspace(slug, (w) => {
+    const p = w.pecas.find((x) => x.id === id);
+    if (!p) return;
+    p.producao = {
+      tokens: tokens !== undefined ? Math.round(tokens) : p.producao?.tokens,
+      minutos: minutos ?? p.producao?.minutos,
+      ferramenta: ferramenta ?? p.producao?.ferramenta,
+      fonte: fonte ?? p.producao?.fonte,
+      registradoEm: new Date().toISOString(),
+    };
+    p.historico.push({ em: new Date().toISOString(), por: u.nome, acao: "Produção registrada",
+      nota: [tokens !== undefined && `${Math.round(tokens)} tokens`, minutos !== undefined && `${minutos} min`, ferramenta].filter(Boolean).join(" · ") });
+  });
+  revalidatePath(`/w/${slug}`, "layout");
+}
+
+// ---- Pessoas e acessos (só admin) ----
+const PAPEIS: Papel[] = ["admin", "aprovador", "colaborador", "leitor"];
+
+export async function adicionarPessoa(fd: FormData) {
+  await exigirSessao();
+  const slug = s(fd.get("ws"));
+  const ws = await getWorkspace(slug);
+  if (!ehAdmin(await currentUser(ws))) return;
+  const nome = s(fd.get("nome")).slice(0, 80), funcao = s(fd.get("funcao")).slice(0, 80);
+  const papel = s(fd.get("papel")) as Papel;
+  if (!nome || !PAPEIS.includes(papel)) return;
+  await updateWorkspace(slug, (w) => {
+    w.usuarios.push({ id: `u_${Date.now().toString(36)}`, nome, funcao: funcao || "—", papel });
+  });
+  revalidatePath(`/w/${slug}`, "layout");
+}
+
+export async function mudarPapel(fd: FormData) {
+  await exigirSessao();
+  const slug = s(fd.get("ws")), id = s(fd.get("id"));
+  const papel = s(fd.get("papel")) as Papel;
+  const ws = await getWorkspace(slug);
+  const u = await currentUser(ws);
+  if (!ehAdmin(u) || !PAPEIS.includes(papel) || id === u.id) return;
+  await updateWorkspace(slug, (w) => {
+    const x = w.usuarios.find((y) => y.id === id);
+    if (x) x.papel = papel;
+  });
+  revalidatePath(`/w/${slug}`, "layout");
+}
+
+export type EstadoAcesso = { erro?: string; senha?: string; login?: string; para?: string };
+
+// Cria (ou refaz) o acesso de uma pessoa e devolve uma senha provisória, mostrada uma vez só ao admin.
+export async function criarAcesso(_: EstadoAcesso, fd: FormData): Promise<EstadoAcesso> {
+  await exigirSessao();
+  const slug = s(fd.get("ws")), id = s(fd.get("id"));
+  const ws = await getWorkspace(slug);
+  if (!ehAdmin(await currentUser(ws))) return { erro: "Só o admin cria acessos." };
+  const pessoa = ws.usuarios.find((x) => x.id === id);
+  if (!pessoa) return { erro: "Pessoa não encontrada." };
+  const login = (pessoa.login ?? s(fd.get("login"))).toLowerCase();
+  if (!/^[a-z0-9._-]{3,40}$/.test(login)) return { erro: "Usuário: 3 a 40 letras minúsculas, números, ponto, hífen ou sublinhado." };
+  if (login === (process.env.ADMIN_USER ?? "").toLowerCase()) return { erro: "Esse usuário é o do administrador." };
+  const dono = await acharAcesso(login);
+  if (dono && dono.usuario.id !== id) return { erro: "Esse usuário já está em uso." };
+  const senha = senhaProvisoria();
+  const senhaHash = await gerarHash(senha);
+  await updateWorkspace(slug, (w) => {
+    const x = w.usuarios.find((y) => y.id === id);
+    if (!x) return;
+    x.login = login; x.senhaHash = senhaHash; x.acessoCriadoEm = new Date().toISOString();
+  });
+  revalidatePath(`/w/${slug}/configuracoes`);
+  return { senha, login, para: pessoa.nome };
+}
+
+export async function removerAcesso(fd: FormData) {
+  await exigirSessao();
+  const slug = s(fd.get("ws")), id = s(fd.get("id"));
+  const ws = await getWorkspace(slug);
+  const u = await currentUser(ws);
+  if (!ehAdmin(u) || id === u.id) return;
+  await updateWorkspace(slug, (w) => {
+    const x = w.usuarios.find((y) => y.id === id);
+    if (x) { delete x.login; delete x.senhaHash; delete x.acessoCriadoEm; }
+  });
+  revalidatePath(`/w/${slug}`, "layout");
 }
