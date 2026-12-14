@@ -64,6 +64,14 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
             <p className="caption">{p.legenda}</p>
             {collabDe(p).length ? <p className="collab">Collab com {collabDe(p).join(", ")}</p> : null}
             {p.nota ? <p className="note" style={{ marginTop: 14 }}><b>Nota de publicação:</b> {p.nota}</p> : null}
+            {p.creditos?.length ? (
+              <div className="note" style={{ marginTop: 14 }}>
+                <b>Créditos das fotos</b> (colocar no fim da legenda ou no 1º comentário):
+                <ul style={{ margin: "6px 0 0 18px" }}>
+                  {p.creditos.map((c) => <li key={c.foto}>{c.autor} · {c.licenca} · <a href={c.link} target="_blank" rel="noreferrer">Wikimedia Commons</a></li>)}
+                </ul>
+              </div>
+            ) : null}
           </div>
 
           <div className="card">

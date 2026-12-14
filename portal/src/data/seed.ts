@@ -1,6 +1,7 @@
 import type { Store, Workspace, Peca } from "@/lib/types";
 import { PECAS_V2 } from "./pecas-v2";
 import { PECAS_V3, PAUTAS_V3, PAUTAS_SUBSTITUIDAS, PECAS_REMOVIDAS } from "./pecas-v3";
+import { PECAS_V4, PAUTAS_V4, PAUTAS_SUBSTITUIDAS_V4, LEVAS_ARQUIVADAS, ARQUIVAMENTO } from "./pecas-v4";
 
 // Dados iniciais do workspace Experiences do Francês.
 // Tudo aqui vem do projeto (peças produzidas, doc de estratégia, leitura do perfil).
@@ -75,7 +76,10 @@ const pecasV1: Peca[] = [
   },
 ];
 
-const pecas: Peca[] = [...PECAS_V3, ...PECAS_V2, ...pecasV1.filter((p) => !PECAS_REMOVIDAS.includes(p.id)).map((p) => ({ ...p, leva: "v1" }))];
+const arquivar = (p: Peca): Peca => (p.leva && LEVAS_ARQUIVADAS.includes(p.leva)
+  ? { ...p, status: "arquivada", historico: [...p.historico, { em: ARQUIVAMENTO.em, por: "Agente de conteúdo", acao: "Arquivada", nota: ARQUIVAMENTO.nota }] }
+  : p);
+const pecas: Peca[] = [...PECAS_V4, ...[...PECAS_V3, ...PECAS_V2, ...pecasV1.filter((p) => !PECAS_REMOVIDAS.includes(p.id)).map((p) => ({ ...p, leva: "v1" }))].map(arquivar)];
 
 const pauta = (id: string, data: string, rede: "instagram" | "linkedin", titulo: string, pecaId?: string, pilar?: string) =>
   ({ id, data, rede, titulo, pecaId, pilar, origem: "Calendário proposto (rodada 2)" });
@@ -122,12 +126,14 @@ const frances: Workspace = {
     },
   ],
   levas: [
+    { id: "v4", nome: "Biblioteca renovada", data: "2026-12-14", descricao: "12 posts de 15/12 a 14/01 com fotos novas em alta definição, nenhuma repetida entre as peças, créditos de cada foto. As levas anteriores foram para o arquivo." },
     { id: "v3", nome: "Calendário dez–jan", data: "2026-12-10", descricao: "Posts de 15/12 a 09/01 no formato dos modelos novos: curiosidade do evento, frase do Francês ou hospitalidade, contato. Todos em collab com @alexisdevaulx." },
     { id: "v2", nome: "Modelos novos", data: "2026-12-08", descricao: "Visual sem cara de IA: foto e legenda, bilhete do Alexis, detalhe, moldura, carrosséis mistos e Reel legendado." },
     { id: "v1", nome: "Primeira leva", data: "2026-12-05", descricao: "Documentos do LinkedIn. Os carrosséis e Reels desta leva, no formato antigo, saíram em 10/12." },
   ],
   pecas,
   pautas: [
+    ...PAUTAS_V4,
     ...PAUTAS_V3,
     pauta("pa1", "2026-12-14", "instagram", "9 posts de abertura do perfil (grid)"),
     pauta("pa2", "2026-12-15", "instagram", "Carrossel: 5 curiosidades da Sapucaí", "rio-carrossel-ig"),
@@ -192,6 +198,6 @@ const frances: Workspace = {
   ],
 };
 
-frances.pautas = frances.pautas.filter((p) => !PAUTAS_SUBSTITUIDAS.includes(p.id));
+frances.pautas = frances.pautas.filter((p) => !PAUTAS_SUBSTITUIDAS.includes(p.id) && !PAUTAS_SUBSTITUIDAS_V4.includes(p.id));
 
 export const SEED: Store = { versao: 1, workspaces: [frances] };
