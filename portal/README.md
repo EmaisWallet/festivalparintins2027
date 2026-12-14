@@ -70,6 +70,28 @@ Para ligar: Vercel → projeto `bastidor` → *Storage* → *Create Database* �
 conectar ao projeto. A Vercel cria a `DATABASE_URL` sozinha; depois, *Redeploy*. Supabase também serve:
 basta colar a connection string (pooler) em `DATABASE_URL`.
 
+## Instagram: publicar e medir
+
+Pela API oficial da Meta (Instagram API com login do Instagram). Nenhuma senha passa pelo Bastidor.
+
+1. Criar um app em developers.facebook.com (tipo Empresa), adicionar o produto Instagram e cadastrar
+   o retorno `https://bastidor-gamma.vercel.app/api/instagram/retorno`. As duas contas precisam ser
+   profissionais (Empresa ou Criador) e estar como testadoras do app enquanto ele estiver em desenvolvimento.
+2. Na Vercel: `INSTAGRAM_APP_ID` e `INSTAGRAM_APP_SECRET` (Sensitive). Redeploy.
+3. Configurações → Instagram → "Conectar conta do Instagram" (uma vez para cada conta).
+   A conta com perfil "marca" publica; a pessoal entra como collab.
+4. Agendador: o Supabase chama a fila a cada 5 minutos (SQL Editor, extensões pg_cron e pg_net):
+
+   ```sql
+   select cron.schedule('bastidor-fila', '*/5 * * * *',
+     $$ select net.http_get(url := 'https://bastidor-gamma.vercel.app/api/publicar/tick', timeout_milliseconds := 60000) $$);
+   ```
+
+O que a fila faz: publica peças agendadas que venceram (foto ou carrossel em JPEG, com collab),
+renova a autorização antes dos 60 dias, lê métricas dos posts dos últimos 30 dias (a cada 6 h) e
+registra os seguidores uma vez por dia. Reels ainda saem à mão. A autorização é guardada cifrada com o
+segredo do Bastidor: trocar `ADMIN_PASSWORD` (sem `AUTH_SECRET`) exige conectar as contas de novo.
+
 ## Próximos passos
 
 2. Integrações: Metricool (agendar, publicar, métricas, concorrentes), Meta e LinkedIn Ads.

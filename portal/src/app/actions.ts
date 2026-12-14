@@ -18,7 +18,9 @@ export async function decidirPeca(fd: FormData) {
   if (acao === "ajustes" && !nota) return;
   await updateWorkspace(slug, (w) => {
     const p = w.pecas.find((x) => x.id === id);
-    if (!p) return;
+    if (!p || p.status === "publicada" || p.publicacao?.estado === "publicando") return;
+    if (acao === "aprovada" && p.status === "agendada") return; // já aprovada e na fila
+    if (acao !== "aprovada") delete p.agendadaPara; // ajuste tira da fila de publicação
     p.status = acao === "aprovada" ? "aprovada" : "ajustes";
     p.historico.push({ em: new Date().toISOString(), por: u.nome, acao: acao === "aprovada" ? "Aprovada" : "Ajuste pedido", nota: nota || undefined });
   });
@@ -181,5 +183,98 @@ export async function removerAcesso(fd: FormData) {
     const x = w.usuarios.find((y) => y.id === id);
     if (x) { delete x.login; delete x.senhaHash; delete x.acessoCriadoEm; }
   });
+  revalidatePath(`/w/${slug}`, "layout");
+}
+
+// ---- Instagram: agenda e publicação pela API oficial ----
+// Data e hora vêm no horário de Brasília (o formulário usa datetime-local).
+export async function agendarPeca(fd: FormData) {
+  await exigirSessao();
+  const slug = s(fd.get("ws")), id = s(fd.get("id")), quando = s(fd.get("quando"));
+  const ws = await getWorkspace(slug);
+  const u = await currentUser(ws);
+  if (!podeAprovar(u)) return;
+  const d = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(quando) ? new Date(`${quando}:00-03:00`) : null;
+  if (!d || Number.isNaN(d.getTime())) return;
+  await updateWorkspace(slug, (w) => {
+    const p = w.pecas.find((x) => x.id === id);
+    if (!p || (p.status !== "aprovada" && p.status !== "agendada") || p.publicacao?.estado === "publicando" || p.publicacao?.estado === "publicada") return;
+    p.status = "agendada";
+    p.agendadaPara = d.toISOString();
+    p.dataSugerida = quando.slice(0, 10);
+    p.horario = quando.slice(11);
+    if (p.publicacao?.estado === "erro") delete p.publicacao;
+    p.historico.push({ em: new Date().toISOString(), por: u.nome, acao: "Agendada", nota: `${quando.slice(8, 10)}/${quando.slice(5, 7)} às ${quando.slice(11)} (Brasília)` });
+  });
+  revalidatePath(`/w/${slug}`, "layout");
+}
+
+export async function desagendarPeca(fd: FormData) {
+  await exigirSessao();
+  const slug = s(fd.get("ws")), id = s(fd.get("id"));
+  const ws = await getWorkspace(slug);
+  const u = await currentUser(ws);
+  if (!podeAprovar(u)) return;
+  await updateWorkspace(slug, (w) => {
+    const p = w.pecas.find((x) => x.id === id);
+    if (!p || p.status !== "agendada" || p.publicacao?.estado === "publicando") return;
+    p.status = "aprovada";
+    delete p.agendadaPara;
+    if (p.publicacao?.estado === "erro") delete p.publicacao;
+    p.historico.push({ em: new Date().toISOString(), por: u.nome, acao: "Agendamento cancelado" });
+  });
+  revalidatePath(`/w/${slug}`, "layout");
+}
+
+export type EstadoPublicar = { erro?: string; link?: string; ok?: boolean };
+export async function publicarAgora(_: EstadoPublicar, fd: FormData): Promise<EstadoPublicar> {
+  await exigirSessao();
+  const slug = s(fd.get("ws")), id = s(fd.get("id"));
+  const ws = await getWorkspace(slug);
+  const u = await currentUser(ws);
+  if (!ehAdmin(u)) return { erro: "Só o admin publica na hora." };
+  const p = ws.pecas.find((x) => x.id === id);
+  if (!p || (p.status !== "aprovada" && p.status !== "agendada")) return { erro: "A peça precisa estar aprovada." };
+  const { publicarPeca } = await import("@/lib/publicador");
+  const r = await publicarPeca(slug, id, true);
+  revalidatePath(`/w/${slug}`, "layout");
+  return r.ok ? { ok: true, link: r.link } : { erro: r.erro };
+}
+
+export async function desconectarInstagram(fd: FormData) {
+  await exigirSessao();
+  const slug = s(fd.get("ws")), ig = s(fd.get("ig"));
+  const ws = await getWorkspace(slug);
+  if (!ehAdmin(await currentUser(ws))) return;
+  await updateWorkspace(slug, (w) => {
+    const l = w.integracoes?.instagram;
+    if (!l) return;
+    w.integracoes!.instagram = l.filter((c) => c.igUserId !== ig);
+    if (!w.integracoes!.instagram.some((c) => c.publicadora) && w.integracoes!.instagram[0]) w.integracoes!.instagram[0].publicadora = true;
+  });
+  revalidatePath(`/w/${slug}`, "layout");
+}
+
+export async function definirPublicadora(fd: FormData) {
+  await exigirSessao();
+  const slug = s(fd.get("ws")), ig = s(fd.get("ig"));
+  const ws = await getWorkspace(slug);
+  if (!ehAdmin(await currentUser(ws))) return;
+  await updateWorkspace(slug, (w) => {
+    const l = w.integracoes?.instagram ?? [];
+    if (!l.some((c) => c.igUserId === ig)) return;
+    l.forEach((c) => (c.publicadora = c.igUserId === ig));
+  });
+  revalidatePath(`/w/${slug}`, "layout");
+}
+
+// Lê métricas e seguidores agora (mesma rotina da fila; não publica nada fora da hora).
+export async function sincronizarInstagram(fd: FormData) {
+  await exigirSessao();
+  const slug = s(fd.get("ws"));
+  const ws = await getWorkspace(slug);
+  if (!ehAdmin(await currentUser(ws))) return;
+  const { rodarFila } = await import("@/lib/publicador");
+  await rodarFila();
   revalidatePath(`/w/${slug}`, "layout");
 }
