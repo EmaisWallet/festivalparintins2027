@@ -6,6 +6,7 @@ import { getWorkspace, updateWorkspace, currentUser, podeAprovar, podeEditar, eh
 import { loginLigado } from "@/lib/sessao";
 import { gerarHash, senhaProvisoria } from "@/lib/senha";
 import type { Papel } from "@/lib/types";
+import { proximaDataLivre, HORARIO_PADRAO } from "@/lib/agenda";
 
 const s = (v: FormDataEntryValue | null) => String(v ?? "").trim();
 
@@ -22,7 +23,13 @@ export async function decidirPeca(fd: FormData) {
     if (acao === "aprovada" && p.status === "agendada") return; // já aprovada e na fila
     if (acao !== "aprovada") delete p.agendadaPara; // ajuste tira da fila de publicação
     p.status = acao === "aprovada" ? "aprovada" : "ajustes";
-    p.historico.push({ em: new Date().toISOString(), por: u.nome, acao: acao === "aprovada" ? "Aprovada" : "Ajuste pedido", nota: nota || undefined });
+    let quando: string | undefined;
+    if (acao === "aprovada") {
+      // Aprovou: entra na próxima data livre (ter/qui/sáb, 19h).
+      const d = proximaDataLivre(w, p);
+      if (d) { p.dataSugerida = d; p.horario = HORARIO_PADRAO; quando = `Entra em ${d.slice(8, 10)}/${d.slice(5, 7)}, às 19h.`; }
+    } else delete p.dataSugerida;
+    p.historico.push({ em: new Date().toISOString(), por: u.nome, acao: acao === "aprovada" ? "Aprovada" : "Ajuste pedido", nota: [nota, quando].filter(Boolean).join("\n") || undefined });
   });
   revalidatePath(`/w/${slug}`, "layout");
 }
@@ -333,7 +340,7 @@ export async function editarLegenda(fd: FormData) {
     const p = w.pecas.find((x) => x.id === id);
     if (!p || p.status === "publicada" || p.publicacao?.estado === "publicando" || p.legenda === legenda) return;
     p.legenda = legenda;
-    if (p.status !== "rascunho") { p.status = "em-aprovacao"; delete p.agendadaPara; }
+    if (p.status !== "rascunho") { p.status = "em-aprovacao"; delete p.agendadaPara; delete p.dataSugerida; }
     p.historico.push({ em: new Date().toISOString(), por: u.nome, acao: "Legenda editada", nota: p.status === "em-aprovacao" ? "Voltou para aprovação." : undefined });
   });
   revalidatePath(`/w/${slug}`, "layout");

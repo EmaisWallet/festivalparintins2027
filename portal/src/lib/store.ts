@@ -9,6 +9,7 @@ import { PAUTAS_SUBSTITUIDAS, PECAS_REMOVIDAS, REFEITAS_V3 } from "@/data/pecas-
 import { LEVAS_ARQUIVADAS, ARQUIVAMENTO, PAUTAS_SUBSTITUIDAS_V4 } from "@/data/pecas-v4";
 import { COOKIE, lerToken, loginLigado } from "./sessao";
 import type { Store, Workspace, Usuario } from "./types";
+import { semData } from "./agenda";
 
 // Camada de dados.
 // - Com DATABASE_URL (ou POSTGRES_URL, que a Vercel cria ao ligar um banco Neon/Supabase),
@@ -58,6 +59,8 @@ function mesclarSeed(store: Store): Store {
       }
     }
     w.pecas = w.pecas.filter((x) => !PECAS_REMOVIDAS.includes(x.id));
+    // Agenda por fila (15/12/2026): peça sem decisão não fica presa a uma data.
+    for (const p of w.pecas) if (semData(p)) delete p.dataSugerida;
     // Levas superadas vão para o arquivo (não são apagadas). Uma vez só por peça; publicada ou agendada fica como está.
     for (const p of w.pecas) {
       if (!p.leva || !LEVAS_ARQUIVADAS.includes(p.leva) || p.status === "arquivada" || p.status === "publicada" || p.status === "agendada") continue;
