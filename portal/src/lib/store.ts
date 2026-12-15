@@ -6,6 +6,7 @@ import { notFound, redirect } from "next/navigation";
 import postgres from "postgres";
 import { SEED } from "@/data/seed";
 import { PAUTAS_SUBSTITUIDAS, PECAS_REMOVIDAS } from "@/data/pecas-v3";
+import { LEVAS_ARQUIVADAS, ARQUIVAMENTO, PAUTAS_SUBSTITUIDAS_V4 } from "@/data/pecas-v4";
 import { COOKIE, lerToken, loginLigado } from "./sessao";
 import type { Store, Workspace, Usuario } from "./types";
 
@@ -53,8 +54,20 @@ function mesclarSeed(store: Store): Store {
       else { atual.leva ??= p.leva; atual.collab ??= p.collab; atual.producao ??= p.producao; atual.fotosBase ??= p.fotosBase; }
     }
     w.pecas = w.pecas.filter((x) => !PECAS_REMOVIDAS.includes(x.id));
-    w.pautas = w.pautas.filter((x) => !PAUTAS_SUBSTITUIDAS.includes(x.id));
-    for (const pa of s.pautas) if (!w.pautas.some((x) => x.id === pa.id)) w.pautas.push(structuredClone(pa));
+    // Levas superadas vão para o arquivo (não são apagadas). Uma vez só por peça; publicada ou agendada fica como está.
+    for (const p of w.pecas) {
+      if (!p.leva || !LEVAS_ARQUIVADAS.includes(p.leva) || p.status === "arquivada" || p.status === "publicada" || p.status === "agendada") continue;
+      if (p.historico.some((h) => h.acao === "Arquivada")) continue;
+      p.status = "arquivada";
+      p.historico.push({ em: ARQUIVAMENTO.em, por: "Agente de conteúdo", acao: "Arquivada", nota: ARQUIVAMENTO.nota });
+    }
+    w.pautas = w.pautas.filter((x) => !PAUTAS_SUBSTITUIDAS.includes(x.id) && !PAUTAS_SUBSTITUIDAS_V4.includes(x.id));
+    for (const pa of s.pautas) {
+      const atual = w.pautas.find((x) => x.id === pa.id);
+      if (!atual) w.pautas.push(structuredClone(pa));
+      // Pautas da leva 4 que esperavam foto ganham a peça quando ela fica pronta.
+      else if (pa.id.startsWith("pv4-") && pa.pecaId && !atual.pecaId) { atual.pecaId = pa.pecaId; atual.titulo = pa.titulo; }
+    }
     for (const u of s.usuarios) if (!w.usuarios.some((x) => x.id === u.id)) w.usuarios.push(structuredClone(u));
   }
   return store;

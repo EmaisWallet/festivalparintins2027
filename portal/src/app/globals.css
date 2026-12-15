@@ -82,7 +82,7 @@ h3 { font-size: 15px; font-weight: 600; margin: 0 0 6px; }
 .pill.aprovada, .pill.publicada, .pill.ok, .pill.concluida, .pill.ativo { color: var(--ok); }
 .pill.ajustes, .pill.erro { color: var(--aj); }
 .pill.agendada, .pill.planejada, .pill.proposto { color: var(--azul); }
-.pill.parcial, .pill.a-criar { color: var(--mudo); }
+.pill.parcial, .pill.a-criar, .pill.arquivada { color: var(--mudo); }
 .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--mudo); background: rgba(21,23,29,.06); padding: 2px 8px; border-radius: 6px; }
 .tag.instagram { color: #8b2f6b; background: rgba(139,47,107,.09); }
 .tag.linkedin { color: #1f5a9a; background: rgba(31,90,154,.1); }
