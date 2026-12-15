@@ -54,7 +54,7 @@ export default async function Aprovacao({ params }: { params: Promise<{ ws: stri
                       <summary className="btn sm">Pedir ajuste</summary>
                       <form action={decidirPeca} style={{ marginTop: 10, display: "grid", gap: 8 }}>
                         <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="acao" value="ajustes" />
-                        <textarea name="nota" required placeholder="O que mudar?" />
+                        <textarea name="nota" required rows={4} placeholder="O que mudar? Se preferir, cole a legenda inteira já reescrita." />
                         <button className="btn pri sm" style={{ justifySelf: "start" }}>Enviar ajuste</button>
                       </form>
                     </details>
@@ -72,7 +72,14 @@ export default async function Aprovacao({ params }: { params: Promise<{ ws: stri
           {ajustes.length ? (
             <ul className="list">{ajustes.map((p) => {
               const ult = [...p.historico].reverse().find((h) => h.acao === "Ajuste pedido");
-              return <li key={p.id} style={{ display: "block" }}><Link href={`${base}/biblioteca/${p.id}`} style={{ fontWeight: 600 }}>{p.titulo}</Link>{ult?.nota ? <div className="note">“{ult.nota}” · {ult.por}</div> : null}</li>;
+              return (
+                <li key={p.id} style={{ display: "block" }}>
+                  <Link href={`${base}/biblioteca/${p.id}#ajuste`} style={{ fontWeight: 600 }}>{p.titulo}</Link>
+                  {ult ? <div className="note">Pedido por {ult.por} · {dataHora(ult.em)}</div> : null}
+                  {ult?.nota ? <div className="ajuste-resumo">{ult.nota}</div> : null}
+                  <Link href={`${base}/biblioteca/${p.id}#ajuste`} className="btn sm" style={{ marginTop: 8 }}>Ver pedido completo e ajustar</Link>
+                </li>
+              );
             })}</ul>
           ) : <p className="note">Nenhum ajuste em aberto.</p>}
         </div>
@@ -80,7 +87,7 @@ export default async function Aprovacao({ params }: { params: Promise<{ ws: stri
           <h2>Últimas decisões</h2>
           {decisoes.length ? (
             <ul className="timeline" style={{ marginTop: 10 }}>{decisoes.map((d, k) => (
-              <li key={k}><b>{d.acao}</b> · {d.por} · <Link href={`${base}/biblioteca/${d.peca.id}`}>{d.peca.titulo}</Link><div><time>{dataHora(d.em)}</time></div>{d.nota ? <div className="note">{d.nota}</div> : null}</li>
+              <li key={k}><b>{d.acao}</b> · {d.por} · <Link href={`${base}/biblioteca/${d.peca.id}`}>{d.peca.titulo}</Link><div><time>{dataHora(d.em)}</time></div>{d.nota ? <div className="ajuste-resumo">{d.nota}</div> : null}</li>
             ))}</ul>
           ) : <p className="note">Nenhuma decisão registrada ainda.</p>}
           <p className="note" style={{ marginTop: 10 }}>Status possíveis: {Object.values(STATUS_PECA).join(", ")}.</p>

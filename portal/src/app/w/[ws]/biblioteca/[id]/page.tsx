@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Carousel from "@/components/Carousel";
-import { getWorkspace, currentUser, podeAprovar, ehAdmin } from "@/lib/store";
-import { decidirPeca, registrarProducao, agendarPeca, desagendarPeca, marcarPublicada } from "@/app/actions";
+import { getWorkspace, currentUser, podeAprovar, podeEditar, ehAdmin } from "@/lib/store";
+import { decidirPeca, registrarProducao, agendarPeca, desagendarPeca, marcarPublicada, editarLegenda } from "@/app/actions";
 import CopiarLegenda from "./CopiarLegenda";
 import { podePublicarPelaApi } from "@/lib/instagram";
 import { contaPublicadora, COLLAB_PADRAO } from "@/lib/publicador";
@@ -34,6 +34,12 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
   const pub = p.publicacao;
   const sugestao = p.agendadaPara ? paraCampo(p.agendadaPara) : p.dataSugerida ? `${p.dataSugerida}T${p.horario && /^\d{2}:\d{2}$/.test(p.horario) ? p.horario : "12:00"}` : undefined;
   const m = p.metricas;
+  // Último pedido de ajuste ainda em aberto (a peça está em "ajustes").
+  const ajuste = p.status === "ajustes" ? [...p.historico].reverse().find((h) => h.acao === "Ajuste pedido") : undefined;
+  // Quando quem pede o ajuste cola a legenda inteira reescrita, o texto vira ponto de partida da edição.
+  const legendaDoAjuste = ajuste?.nota && ajuste.nota.length > 160
+    ? (ajuste.nota.match(/\bLegenda\s+([\s\S]+)$/)?.[1] ?? ajuste.nota).trim()
+    : undefined;
   const valor = (v?: number) => (typeof v === "number" ? num(v) : "—");
 
   return (
@@ -59,6 +65,27 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
             <p className="lead">{p.formatoDetalhe}{p.dataSugerida ? ` · data sugerida ${diaSemana(p.dataSugerida)} ${data(p.dataSugerida, true)}${p.horario ? `, ${p.horario}` : ""}` : ""}</p>
           </div>
 
+          {ajuste ? (
+            <div className="card ajuste-card" id="ajuste">
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", alignItems: "baseline" }}>
+                <h3 style={{ margin: 0 }}>Ajuste pedido por {ajuste.por}</h3>
+                <time className="note">{dataHora(ajuste.em)}</time>
+              </div>
+              <div className="ajuste-texto">{ajuste.nota || "Sem descrição."}</div>
+              {podeEditar(u) && legendaDoAjuste ? (
+                <details style={{ marginTop: 12 }}>
+                  <summary className="btn pri sm">Usar o texto de {ajuste.por.split(" ")[0]} como nova legenda</summary>
+                  <form action={editarLegenda} style={{ display: "grid", gap: 8, marginTop: 10 }}>
+                    <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} />
+                    <textarea name="legenda" required defaultValue={legendaDoAjuste} rows={14} maxLength={2200} />
+                    <p className="note" style={{ margin: 0 }}>Revise antes de salvar (ortografia, datas, fontes). A peça volta para aprovação.</p>
+                    <button className="btn pri sm" style={{ justifySelf: "start" }}>Salvar legenda e mandar para aprovação</button>
+                  </form>
+                </details>
+              ) : null}
+            </div>
+          ) : null}
+
           <div className="card">
             <h3>Legenda</h3>
             <p className="caption">{p.legenda}</p>
@@ -71,6 +98,16 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
                   {p.creditos.map((c) => <li key={c.foto}>{c.autor} · {c.licenca} · <a href={c.link} target="_blank" rel="noreferrer">Wikimedia Commons</a></li>)}
                 </ul>
               </div>
+            ) : null}
+            {podeEditar(u) && p.status !== "publicada" ? (
+              <details style={{ marginTop: 12 }}>
+                <summary className="btn sm">Editar legenda</summary>
+                <form action={editarLegenda} style={{ display: "grid", gap: 8, marginTop: 10 }}>
+                  <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} />
+                  <textarea name="legenda" required defaultValue={p.legenda} rows={10} maxLength={2200} />
+                  <button className="btn pri sm" style={{ justifySelf: "start" }}>{p.status === "rascunho" ? "Salvar legenda" : "Salvar e mandar para aprovação"}</button>
+                </form>
+              </details>
             ) : null}
           </div>
 
@@ -86,7 +123,7 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
                   <summary className="btn">Pedir ajuste</summary>
                   <form action={decidirPeca} style={{ marginTop: 10, display: "grid", gap: 8 }}>
                     <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="acao" value="ajustes" />
-                    <textarea name="nota" required placeholder="Ex.: trocar a foto da lâmina 3, encurtar a legenda" />
+                    <textarea name="nota" required rows={5} placeholder="Ex.: trocar a foto da lâmina 3, encurtar a legenda. Se preferir, cole aqui a legenda inteira já reescrita." />
                     <button className="btn pri" style={{ justifySelf: "start" }}>Enviar ajuste</button>
                   </form>
                 </details>
