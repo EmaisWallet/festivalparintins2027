@@ -209,8 +209,17 @@
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.78);
 }
+/* Nomes e mote dos boxes: Cormorant Garamond (escolha do Leonardo, dez/2026); o resto do site segue
+   na DM Serif. Algarismos alinhados para o "F1" não sair em estilo antigo. Em chinês, os ideogramas
+   caem na Noto Serif SC. */
+.painel__nome,
+.painel__punch {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+}
 .painel__nome {
-  font-size: clamp(22px, 1.85vw, 31px);
+  font-size: clamp(25px, 2.13vw, 36px);
   line-height: 1.08;
   /* Com o painel fechado o nome quebra em linhas e aparece inteiro; aberto, fica numa linha só. */
   white-space: normal;
@@ -234,9 +243,8 @@
   overflow: hidden;
   margin: 0;
   padding-top: 10px;
-  font-family: var(--serif);
   font-style: italic;
-  font-size: clamp(15px, 1.15vw, 18px);
+  font-size: clamp(17px, 1.3vw, 20px);
   line-height: 1.35;
   color: rgba(255, 255, 255, 0.92);
 }
@@ -266,7 +274,7 @@
 }
 /* Sem foco nenhum, cada painel mostra só a data e o nome: o mote e o convite aparecem ao abrir. */
 .paineis.tem-ativo .painel:not(.is-ativo) .painel__nome {
-  font-size: clamp(18px, 1.6vw, 26px);
+  font-size: clamp(21px, 1.84vw, 30px);
   white-space: normal;
 }
 .paineis.tem-ativo .painel:not(.is-ativo) .painel__data {

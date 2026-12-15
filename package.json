@@ -10,6 +10,7 @@
     "i18n:verificar": "node scripts/i18n-verificar.mjs"
   },
   "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/dm-serif-display": "^5.3.0",
     "@fontsource/instrument-sans": "^5.3.0",
     "@fontsource/montserrat": "^5.3.0",
