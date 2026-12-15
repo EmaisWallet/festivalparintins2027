@@ -209,8 +209,17 @@
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.78);
 }
+/* Nomes e mote dos boxes: Cormorant Garamond (escolha do Leonardo, dez/2026); o resto do site segue
+   na DM Serif. Algarismos alinhados para o "F1" não sair em estilo antigo. Em chinês, os ideogramas
+   caem na Noto Serif SC. */
+.painel__nome,
+.painel__punch {
+  font-family: 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+}
 .painel__nome {
-  font-size: clamp(22px, 1.85vw, 31px);
+  font-size: clamp(25px, 2.13vw, 36px);
   line-height: 1.08;
   /* Com o painel fechado o nome quebra em linhas e aparece inteiro; aberto, fica numa linha só. */
   white-space: normal;
@@ -221,7 +230,9 @@
 }
 .painel__mais {
   display: grid;
-  grid-template-rows: 0fr;
+  /* Uma linha por filho (local, mote, convite). Com uma linha só, o mote e o convite caíam em linhas
+     automáticas que não fecham: o espaço escondido variava com o tamanho do mote e desalinhava os nomes. */
+  grid-template-rows: 0fr 0fr 0fr;
   opacity: 0;
   transition: grid-template-rows 0.8s var(--ease), opacity 0.5s;
 }
@@ -232,9 +243,8 @@
   overflow: hidden;
   margin: 0;
   padding-top: 10px;
-  font-family: var(--serif);
   font-style: italic;
-  font-size: clamp(15px, 1.15vw, 18px);
+  font-size: clamp(17px, 1.3vw, 20px);
   line-height: 1.35;
   color: rgba(255, 255, 255, 0.92);
 }
@@ -255,7 +265,7 @@
   transform: translateX(6px);
 }
 .painel.is-ativo .painel__mais {
-  grid-template-rows: 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
   opacity: 1;
   transition-delay: 0.15s;
 }
@@ -264,7 +274,7 @@
 }
 /* Sem foco nenhum, cada painel mostra só a data e o nome: o mote e o convite aparecem ao abrir. */
 .paineis.tem-ativo .painel:not(.is-ativo) .painel__nome {
-  font-size: clamp(18px, 1.6vw, 26px);
+  font-size: clamp(21px, 1.84vw, 30px);
   white-space: normal;
 }
 .paineis.tem-ativo .painel:not(.is-ativo) .painel__data {
@@ -327,7 +337,7 @@
   }
   /* No toque não há hover: data, nome e o convite para entrar, sem o mote. */
   .painel__mais {
-    grid-template-rows: 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
     opacity: 1;
   }
   .painel__local,
