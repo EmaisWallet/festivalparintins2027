@@ -258,3 +258,10 @@ details.adj summary::-webkit-details-marker { display: none; }
 .ws-troca nav { display: grid; gap: 2px; margin-top: 8px; }
 .ws-troca nav a { font-size: 13.5px; text-decoration: none; padding: 4px 0; opacity: .8; }
 .ws-troca nav a[aria-current="page"] { font-weight: 600; opacity: 1; }
+
+/* Pedido de ajuste: destaque na peça e resumo na caixa de aprovação */
+.ajuste-card { border-color: #e2b4a8; background: #fdf6f3; }
+.ajuste-texto { white-space: pre-wrap; margin-top: 10px; padding: 12px 14px; background: #fff; border: 1px solid var(--linha); border-radius: 8px; font-size: 14.5px; line-height: 1.55; max-height: 420px; overflow: auto; }
+.ajuste-resumo { white-space: pre-wrap; font-size: 13.5px; color: var(--mudo); margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.timeline .note { white-space: pre-wrap; }
+textarea[rows] { min-height: 0; }

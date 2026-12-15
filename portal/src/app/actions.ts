@@ -320,3 +320,21 @@ export async function definirSenha(_: EstadoAcesso, fd: FormData): Promise<Estad
   revalidatePath(`/w/${slug}/configuracoes`);
   return { login: pessoa.login, para: pessoa.nome };
 }
+
+// Ajusta a legenda (ex.: atendendo um pedido de ajuste) e devolve a peça para aprovação.
+export async function editarLegenda(fd: FormData) {
+  await exigirSessao();
+  const slug = s(fd.get("ws")), id = s(fd.get("id"));
+  const legenda = String(fd.get("legenda") ?? "").replace(/\r\n/g, "\n").trim().slice(0, 2200); // limite do Instagram
+  const ws = await getWorkspace(slug);
+  const u = await currentUser(ws);
+  if (!podeEditar(u) || !legenda) return;
+  await updateWorkspace(slug, (w) => {
+    const p = w.pecas.find((x) => x.id === id);
+    if (!p || p.status === "publicada" || p.publicacao?.estado === "publicando" || p.legenda === legenda) return;
+    p.legenda = legenda;
+    if (p.status !== "rascunho") { p.status = "em-aprovacao"; delete p.agendadaPara; }
+    p.historico.push({ em: new Date().toISOString(), por: u.nome, acao: "Legenda editada", nota: p.status === "em-aprovacao" ? "Voltou para aprovação." : undefined });
+  });
+  revalidatePath(`/w/${slug}`, "layout");
+}
