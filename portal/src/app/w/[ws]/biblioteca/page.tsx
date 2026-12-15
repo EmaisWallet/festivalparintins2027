@@ -14,7 +14,9 @@ export default async function Biblioteca({ params, searchParams }: { params: Pro
   const base = `/w/${slug}`;
   const visao = sp.visao === "arquivos" ? "arquivos" : sp.visao === "comparar" ? "comparar" : "pecas";
   const filtros = { leva: sp.leva, rede: sp.rede, formato: sp.formato, evento: sp.evento, status: sp.status };
-  const lista = ws.pecas.filter((p) =>
+  // Peças arquivadas (levas superadas) só aparecem quando o filtro "Arquivada" está ligado.
+  const ativas = filtros.status === "arquivada" ? ws.pecas : ws.pecas.filter((p) => p.status !== "arquivada");
+  const lista = ativas.filter((p) =>
     (!filtros.leva || p.leva === filtros.leva) && (!filtros.rede || p.rede === filtros.rede) && (!filtros.formato || p.formato === filtros.formato) &&
     (!filtros.evento || p.evento === filtros.evento) && (!filtros.status || p.status === filtros.status));
 
@@ -28,13 +30,13 @@ export default async function Biblioteca({ params, searchParams }: { params: Pro
     <div className="filters" style={{ margin: 0 }}>
       <Link className="chip" href={href(k)} aria-current={!filtros[k] ? "true" : undefined}>Todos</Link>
       {opcoes.map(([v, l]) => {
-        const n = ws.pecas.filter((p) => (p as unknown as Record<string, string>)[k] === v).length;
+        const n = (k === "status" ? ws.pecas : ativas).filter((p) => (p as unknown as Record<string, string>)[k] === v).length;
         return <Link key={v} className="chip" href={href(k, v)} aria-current={filtros[k] === v ? "true" : undefined}>{l} <span>{n}</span></Link>;
       })}
     </div>
   );
-  const eventos = [...new Set(ws.pecas.map((p) => p.evento))];
-  const formatos = [...new Set(ws.pecas.map((p) => p.formato))];
+  const eventos = [...new Set(ativas.map((p) => p.evento))];
+  const formatos = [...new Set(ativas.map((p) => p.formato))];
   const status = [...new Set(ws.pecas.map((p) => p.status))];
   const arquivos = lista.flatMap((p) => p.arquivos.map((a) => ({ ...a, peca: p })));
 
@@ -49,7 +51,7 @@ export default async function Biblioteca({ params, searchParams }: { params: Pro
       </Head>
 
       <div className="card" style={{ marginBottom: 20, display: "grid", gap: 10 }}>
-        {grupo("leva", ws.levas.map((l) => [l.id, `${l.nome} · ${data(l.data)}`]))}
+        {grupo("leva", ws.levas.filter((l) => ativas.some((p) => p.leva === l.id)).map((l) => [l.id, `${l.nome} · ${data(l.data)}`]))}
         {grupo("rede", Object.entries(REDE))}
         {grupo("formato", formatos.map((f) => [f, FORMATO[f]]))}
         {grupo("evento", eventos.map((e) => [e, e]))}

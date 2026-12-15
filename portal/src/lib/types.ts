@@ -33,7 +33,7 @@ export interface Perfil {
   medicoes: Medicao[];
 }
 
-export type StatusPeca = "rascunho" | "em-aprovacao" | "aprovada" | "ajustes" | "agendada" | "publicada";
+export type StatusPeca = "rascunho" | "em-aprovacao" | "aprovada" | "ajustes" | "agendada" | "publicada" | "arquivada";
 
 export interface Arquivo {
   tipo: "imagem" | "video" | "pdf";
@@ -71,6 +71,8 @@ export interface Peca {
   producao?: Producao;
   // Fotos de origem usadas na arte (nome do arquivo), para o Mural avisar quando uma foto se repete.
   fotosBase?: string[];
+  // Crédito e licença de cada foto de terceiros usada na arte (obrigatório para CC BY / CC BY-SA).
+  creditos?: { foto: string; autor: string; licenca: string; link: string }[];
   // Publicação pela API oficial do Instagram.
   agendadaPara?: string; // ISO com fuso; o Bastidor publica quando a hora chega
   publicacao?: Publicacao;
