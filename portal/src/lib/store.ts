@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import postgres from "postgres";
 import { SEED } from "@/data/seed";
-import { PAUTAS_SUBSTITUIDAS, PECAS_REMOVIDAS } from "@/data/pecas-v3";
+import { PAUTAS_SUBSTITUIDAS, PECAS_REMOVIDAS, REFEITAS_V3 } from "@/data/pecas-v3";
 import { LEVAS_ARQUIVADAS, ARQUIVAMENTO, PAUTAS_SUBSTITUIDAS_V4 } from "@/data/pecas-v4";
 import { COOKIE, lerToken, loginLigado } from "./sessao";
 import type { Store, Workspace, Usuario } from "./types";
@@ -51,7 +51,11 @@ function mesclarSeed(store: Store): Store {
     for (const p of s.pecas) {
       const atual = w.pecas.find((x) => x.id === p.id);
       if (!atual) w.pecas.push(structuredClone(p));
-      else { atual.leva ??= p.leva; atual.collab ??= p.collab; atual.producao ??= p.producao; atual.fotosBase ??= p.fotosBase; }
+      else {
+        atual.leva ??= p.leva; atual.collab ??= p.collab; atual.producao ??= p.producao; atual.fotosBase ??= p.fotosBase;
+        const refeita = REFEITAS_V3[p.id];
+        if (refeita && !atual.creditos) Object.assign(atual, refeita); // lâminas refeitas: créditos, fotos e nota novos, uma vez
+      }
     }
     w.pecas = w.pecas.filter((x) => !PECAS_REMOVIDAS.includes(x.id));
     // Levas superadas vão para o arquivo (não são apagadas). Uma vez só por peça; publicada ou agendada fica como está.
