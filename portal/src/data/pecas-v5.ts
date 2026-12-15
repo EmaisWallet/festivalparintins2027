@@ -47,7 +47,7 @@ const DEFS: Def[] = [
     arquivos: ["c5-sua-marca-01", "c5-sua-marca-02", "c5-sua-marca-03", "c5-sua-marca-04"],
     fotos: ["global/bar-verde.jpg", "global/espaco-marca.jpg", "global/ativacao-vitrine.jpg", "global/parede-logo.jpg"],
     legenda: `O camarote também pode ter a cara da sua marca.\n\nNa Global Hospitality, a empresa pode ter um espaço próprio, a logomarca nas camisas e pulseiras dos convidados, sampling no credenciamento, as vans e ônibus do traslado plotados e anúncios no LED e nas 10 TVs do camarote.\n\n${DATAS} Para montar a ação da sua empresa, fale com o Francês: (21) 98125-4099`,
-    nota: "Post B2B. Sem preços.",
+    nota: "Post B2B. Sem preços. As lâminas 2 e 3 mostram marcas de clientes da Global (um espaço com logo e uma vitrine de joias): o Alexis confirma se pode mostrar antes de aprovar.",
     fontes: `${FONTE} Slide "Para empresas" (ativações de marca).`,
   },
 ];
