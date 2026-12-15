@@ -5,10 +5,11 @@ import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import postgres from "postgres";
 import { SEED } from "@/data/seed";
-import { PAUTAS_SUBSTITUIDAS, PECAS_REMOVIDAS } from "@/data/pecas-v3";
+import { PAUTAS_SUBSTITUIDAS, PECAS_REMOVIDAS, REFEITAS_V3 } from "@/data/pecas-v3";
 import { LEVAS_ARQUIVADAS, ARQUIVAMENTO, PAUTAS_SUBSTITUIDAS_V4 } from "@/data/pecas-v4";
 import { COOKIE, lerToken, loginLigado } from "./sessao";
 import type { Store, Workspace, Usuario } from "./types";
+import { semData } from "./agenda";
 
 // Camada de dados.
 // - Com DATABASE_URL (ou POSTGRES_URL, que a Vercel cria ao ligar um banco Neon/Supabase),
@@ -51,9 +52,15 @@ function mesclarSeed(store: Store): Store {
     for (const p of s.pecas) {
       const atual = w.pecas.find((x) => x.id === p.id);
       if (!atual) w.pecas.push(structuredClone(p));
-      else { atual.leva ??= p.leva; atual.collab ??= p.collab; atual.producao ??= p.producao; atual.fotosBase ??= p.fotosBase; }
+      else {
+        atual.leva ??= p.leva; atual.collab ??= p.collab; atual.producao ??= p.producao; atual.fotosBase ??= p.fotosBase;
+        const refeita = REFEITAS_V3[p.id];
+        if (refeita && !atual.creditos) Object.assign(atual, refeita); // lâminas refeitas: créditos, fotos e nota novos, uma vez
+      }
     }
     w.pecas = w.pecas.filter((x) => !PECAS_REMOVIDAS.includes(x.id));
+    // Agenda por fila (15/12/2026): peça sem decisão não fica presa a uma data.
+    for (const p of w.pecas) if (semData(p)) delete p.dataSugerida;
     // Levas superadas vão para o arquivo (não são apagadas). Uma vez só por peça; publicada ou agendada fica como está.
     for (const p of w.pecas) {
       if (!p.leva || !LEVAS_ARQUIVADAS.includes(p.leva) || p.status === "arquivada" || p.status === "publicada" || p.status === "agendada") continue;

@@ -1,98 +1,107 @@
 import Link from "next/link";
 import Head from "@/components/Head";
+import Carousel from "@/components/Carousel";
 import { getWorkspace, currentUser, podeAprovar } from "@/lib/store";
 import { decidirPeca } from "@/app/actions";
-import { STATUS_PECA, data, dataHora, diaSemana, collabDe } from "@/lib/format";
+import { data, dataHora, diaSemana, collabDe } from "@/lib/format";
 
 export const metadata = { title: "Aprovação" };
 
-// Caixa de aprovação: só o que espera decisão, com aprovar e pedir ajuste ali mesmo.
-export default async function Aprovacao({ params }: { params: Promise<{ ws: string }> }) {
+// Aprovação, uma peça por vez: pensada para quem aprova pelo celular, sem muita informação na tela.
+// A peça aprovada ganha sozinha a próxima data livre (ter/qui/sáb). A visão completa fica na Biblioteca e no Mural.
+export default async function Aprovacao({ params, searchParams }: { params: Promise<{ ws: string }>; searchParams: Promise<{ i?: string }> }) {
   const { ws: slug } = await params;
   const ws = await getWorkspace(slug);
   const u = await currentUser(ws);
   const base = `/w/${slug}`;
-  const porData = (a: { dataSugerida?: string }, b: { dataSugerida?: string }) => (a.dataSugerida ?? "9").localeCompare(b.dataSugerida ?? "9");
-  const esperando = ws.pecas.filter((p) => p.status === "em-aprovacao").sort(porData);
-  const ajustes = ws.pecas.filter((p) => p.status === "ajustes").sort(porData);
-  const decisoes = ws.pecas
-    .flatMap((p) => p.historico.filter((h) => h.acao === "Aprovada" || h.acao === "Ajuste pedido").map((h) => ({ ...h, peca: p })))
-    .sort((a, b) => b.em.localeCompare(a.em)).slice(0, 10);
+  const fila = ws.pecas.filter((p) => p.status === "em-aprovacao");
+  const ajustes = ws.pecas.filter((p) => p.status === "ajustes");
   const pode = podeAprovar(u);
+  const n = fila.length;
+  const i = n ? Math.min(Math.max(Number((await searchParams).i) || 0, 0), n - 1) : 0;
+  const p = fila[i];
+
+  // Retorno da última decisão desta pessoa (últimos 10 minutos), para ela ver o que aconteceu.
+  const ultima = ws.pecas
+    .flatMap((x) => x.historico.filter((h) => h.por === u.nome && (h.acao === "Aprovada" || h.acao === "Ajuste pedido")).map((h) => ({ h, x })))
+    .sort((a, b) => b.h.em.localeCompare(a.h.em))[0];
+  const recente = ultima && Date.now() - Date.parse(ultima.h.em) < 10 * 60000 ? ultima : undefined;
+
+  const imgs = p ? p.arquivos.filter((a) => a.tipo === "imagem") : [];
+  const video = p?.arquivos.find((a) => a.tipo === "video");
+  const pdf = p?.arquivos.find((a) => a.tipo === "pdf");
+  const linkI = (k: number) => `${base}/aprovacao${k ? `?i=${k}` : ""}`;
 
   return (
     <>
       <Head eyebrow="Conteúdo" title="Aprovação"
-        lead={esperando.length ? `${esperando.length} ${esperando.length === 1 ? "peça espera" : "peças esperam"} decisão, da mais próxima de publicar para a mais distante.` : "Nada esperando aprovação agora."} />
-      {!pode ? <p className="note" style={{ marginBottom: 14 }}>Seu papel ({u.papel}) pode ver a fila, mas não aprovar.</p> : null}
+        lead={n ? `${n === 1 ? "Falta 1 peça" : `Faltam ${n} peças`}. Veja uma de cada vez e decida: aprovar ou pedir ajuste.` : "Tudo decidido. Nada esperando aprovação agora."} />
 
-      <div style={{ display: "grid", gap: 14 }}>
-        {esperando.map((p) => {
-          const capa = p.arquivos.find((a) => a.tipo === "imagem")?.src ?? p.arquivos.find((a) => a.poster)?.poster;
-          return (
-            <div key={p.id} className="card caixa-item">
-              <Link href={`${base}/biblioteca/${p.id}`} aria-label={`Abrir ${p.titulo}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {capa ? <img src={capa} alt="" loading="lazy" /> : <div className="empty" style={{ padding: 12 }}>PDF</div>}
-              </Link>
-              <div style={{ display: "grid", gap: 10, minWidth: 0 }}>
-                <div>
-                  <h3 style={{ margin: 0 }}><Link href={`${base}/biblioteca/${p.id}`}>{p.titulo}</Link></h3>
-                  <p className="note" style={{ margin: "4px 0 0" }}>
-                    {p.formatoDetalhe}{p.dataSugerida ? ` · ${diaSemana(p.dataSugerida)} ${data(p.dataSugerida, true)}` : ""}
-                    {collabDe(p).length ? ` · collab ${collabDe(p).join(", ")}` : ""}
-                  </p>
-                </div>
-                <p className="caption" style={{ margin: 0, maxHeight: 88, overflow: "hidden" }}>{p.legenda}</p>
-                {pode ? (
-                  <div className="decide">
-                    <form action={decidirPeca}>
-                      <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="acao" value="aprovada" />
-                      <button className="btn ok sm">Aprovar</button>
-                    </form>
-                    <details className="adj" style={{ flex: "1 1 260px" }}>
-                      <summary className="btn sm">Pedir ajuste</summary>
-                      <form action={decidirPeca} style={{ marginTop: 10, display: "grid", gap: 8 }}>
-                        <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="acao" value="ajustes" />
-                        <textarea name="nota" required rows={4} placeholder="O que mudar? Se preferir, cole a legenda inteira já reescrita." />
-                        <button className="btn pri sm" style={{ justifySelf: "start" }}>Enviar ajuste</button>
-                      </form>
-                    </details>
-                  </div>
-                ) : null}
+      {recente ? (
+        <div className="card aviso-ok" role="status">
+          {recente.h.acao === "Aprovada"
+            ? <>✓ <b>{recente.x.titulo}</b> aprovada.{recente.x.dataSugerida ? <> Vai ao ar em <b>{diaSemana(recente.x.dataSugerida)} {data(recente.x.dataSugerida)}</b>, às 19h.</> : null}</>
+            : <>Ajuste pedido em <b>{recente.x.titulo}</b>. A equipe já recebeu.</>}
+        </div>
+      ) : null}
+
+      {p ? (
+        <div className="card aprova-uma">
+          <div className="aprova-midia">
+            {video ? <video controls playsInline preload="metadata" poster={video.poster} src={video.src} />
+              : imgs.length ? <Carousel imgs={imgs} />
+              : pdf ? <a className="btn" href={pdf.src} target="_blank" rel="noreferrer">Abrir o documento (PDF)</a> : null}
+          </div>
+          <div className="aprova-texto">
+            <div className="note">{i + 1} de {n}</div>
+            <h2 style={{ margin: "4px 0 6px" }}>{p.titulo}</h2>
+            <p className="note" style={{ margin: 0 }}>{p.formatoDetalhe}{collabDe(p).length ? ` · collab ${collabDe(p).join(", ")}` : ""}</p>
+            <p className="caption aprova-legenda">{p.legenda}</p>
+
+            {pode ? (
+              <div style={{ display: "grid", gap: 10, marginTop: 18 }}>
+                <form action={decidirPeca}>
+                  <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="acao" value="aprovada" />
+                  <button className="btn ok aprova-btn">Aprovar</button>
+                </form>
+                <details className="adj">
+                  <summary className="btn aprova-btn">Pedir ajuste</summary>
+                  <form action={decidirPeca} style={{ marginTop: 10, display: "grid", gap: 8 }}>
+                    <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="acao" value="ajustes" />
+                    <textarea name="nota" required rows={5} placeholder="O que mudar? Pode escrever do seu jeito ou colar a legenda inteira já reescrita." />
+                    <button className="btn pri" style={{ justifySelf: "start" }}>Enviar ajuste</button>
+                  </form>
+                </details>
+                <p className="note" style={{ margin: 0 }}>Ao aprovar, a peça entra sozinha na próxima data livre (terça, quinta ou sábado, às 19h).</p>
               </div>
-            </div>
-          );
-        })}
-      </div>
+            ) : <p className="note" style={{ marginTop: 14 }}>Seu papel ({u.papel}) pode ver, mas não aprovar.</p>}
 
-      <div className="grid g2" style={{ marginTop: 22 }}>
-        <div className="card">
-          <h2>Com ajuste pedido</h2>
-          {ajustes.length ? (
-            <ul className="list">{ajustes.map((p) => {
-              const ult = [...p.historico].reverse().find((h) => h.acao === "Ajuste pedido");
-              return (
-                <li key={p.id} style={{ display: "block" }}>
-                  <Link href={`${base}/biblioteca/${p.id}#ajuste`} style={{ fontWeight: 600 }}>{p.titulo}</Link>
-                  {ult ? <div className="note">Pedido por {ult.por} · {dataHora(ult.em)}</div> : null}
-                  {ult?.nota ? <div className="ajuste-resumo">{ult.nota}</div> : null}
-                  <Link href={`${base}/biblioteca/${p.id}#ajuste`} className="btn sm" style={{ marginTop: 8 }}>Ver pedido completo e ajustar</Link>
-                </li>
-              );
-            })}</ul>
-          ) : <p className="note">Nenhum ajuste em aberto.</p>}
+            {n > 1 ? (
+              <div style={{ display: "flex", justifyContent: "space-between", marginTop: 18 }}>
+                {i > 0 ? <Link className="btn sm" href={linkI(i - 1)}>← Anterior</Link> : <span />}
+                {i < n - 1 ? <Link className="btn sm" href={linkI(i + 1)}>Pular para a próxima →</Link> : null}
+              </div>
+            ) : null}
+          </div>
         </div>
-        <div className="card">
-          <h2>Últimas decisões</h2>
-          {decisoes.length ? (
-            <ul className="timeline" style={{ marginTop: 10 }}>{decisoes.map((d, k) => (
-              <li key={k}><b>{d.acao}</b> · {d.por} · <Link href={`${base}/biblioteca/${d.peca.id}`}>{d.peca.titulo}</Link><div><time>{dataHora(d.em)}</time></div>{d.nota ? <div className="ajuste-resumo">{d.nota}</div> : null}</li>
-            ))}</ul>
-          ) : <p className="note">Nenhuma decisão registrada ainda.</p>}
-          <p className="note" style={{ marginTop: 10 }}>Status possíveis: {Object.values(STATUS_PECA).join(", ")}.</p>
-        </div>
-      </div>
+      ) : null}
+
+      {ajustes.length ? (
+        <details className="card" style={{ marginTop: 18 }}>
+          <summary style={{ cursor: "pointer", fontWeight: 600 }}>Ajustes pedidos, esperando a equipe ({ajustes.length})</summary>
+          <ul className="list" style={{ marginTop: 10 }}>{ajustes.map((x) => {
+            const ult = [...x.historico].reverse().find((h) => h.acao === "Ajuste pedido");
+            return (
+              <li key={x.id} style={{ display: "block" }}>
+                <Link href={`${base}/biblioteca/${x.id}#ajuste`} style={{ fontWeight: 600 }}>{x.titulo}</Link>
+                {ult ? <div className="note">Pedido por {ult.por} · {dataHora(ult.em)}</div> : null}
+                {ult?.nota ? <div className="ajuste-resumo">{ult.nota}</div> : null}
+              </li>
+            );
+          })}</ul>
+        </details>
+      ) : null}
+      <p className="note" style={{ marginTop: 14 }}>Para ver tudo de uma vez: <Link href={`${base}/biblioteca`}>Biblioteca</Link> (peça por peça) e <Link href={`${base}/mural`}>Mural</Link> (o feed inteiro).</p>
     </>
   );
 }

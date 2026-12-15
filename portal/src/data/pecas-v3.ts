@@ -113,3 +113,18 @@ export const PAUTAS_SUBSTITUIDAS = ["pa1", "pa2", "pa4", "pa6", "pa8", "pa9", "p
 
 // Posts e Reels da primeira leva no formato antigo, apagados a pedido do Leonardo (10/12/2026).
 export const PECAS_REMOVIDAS = ["rio-carrossel-ig", "rio-reel-ig", "parintins-carrossel-ig", "parintins-reel-ig"];
+
+// Peças da v3 refeitas depois (lâminas novas no mesmo arquivo). Entram uma vez nos dados guardados.
+// c3-sapucai: refeita em 15/12/2026 a partir da legenda reescrita pelo Alexis.
+const W = (arquivo: string) => `https://commons.wikimedia.org/wiki/File:${arquivo}`;
+export const REFEITAS_V3: Record<string, Pick<Peca, "creditos" | "fotosBase" | "nota">> = {
+  "c3-sapucai": {
+    fotosBase: ["sap-apoteose.jpg", "sap-arquibancada.jpg", "global/lounge-dourado.jpg", "sap-carruagem.jpg"],
+    nota: "Lâminas refeitas em 15/12 a partir da legenda do Alexis: 1984 e a escola no Sambódromo, a noite no setor 9, datas com as Campeãs (13/02). Créditos das fotos no 1º comentário.",
+    creditos: [
+      { foto: "sap-apoteose", autor: "Fernando Frazão/Agência Brasil", licenca: "CC BY 3.0 BR", link: W("Desfile_Imperatriz_Leopoldinense_2014_%28906176%29.jpg") },
+      { foto: "sap-arquibancada", autor: "Tomaz Silva/Agência Brasil", licenca: "CC BY 3.0 BR", link: W("Desfile_Grande_Rio_2016_%28dsc5926%29.jpg") },
+      { foto: "sap-carruagem", autor: "Tomaz Silva/Agência Brasil", licenca: "CC BY 3.0 BR", link: W("Desfile_Grande_Rio_2016_%28dsc5576%29.jpg") },
+    ],
+  },
+};

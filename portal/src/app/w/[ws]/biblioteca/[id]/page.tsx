@@ -62,7 +62,7 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
               <span className={`pill ${p.status}`}>{STATUS_PECA[p.status]}</span>
             </div>
             <h1 style={{ fontSize: 36 }}>{p.titulo}</h1>
-            <p className="lead">{p.formatoDetalhe}{p.dataSugerida ? ` · data sugerida ${diaSemana(p.dataSugerida)} ${data(p.dataSugerida, true)}${p.horario ? `, ${p.horario}` : ""}` : ""}</p>
+            <p className="lead">{p.formatoDetalhe}{p.dataSugerida ? ` · ${p.status === "aprovada" || p.status === "agendada" ? "vai ao ar" : "data"} ${diaSemana(p.dataSugerida)} ${data(p.dataSugerida, true)}${p.horario ? `, ${p.horario}` : ""}` : p.status === "em-aprovacao" || p.status === "ajustes" ? " · entra na próxima data livre quando for aprovada" : ""}</p>
           </div>
 
           {ajuste ? (
