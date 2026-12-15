@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { itensDoCalendario } from "@/lib/agenda";
 import Head from "@/components/Head";
 import { getWorkspace } from "@/lib/store";
 import Carousel from "@/components/Carousel";
@@ -28,6 +29,7 @@ export default async function Calendario({ params, searchParams }: { params: Pro
   const { ws: slug } = await params;
   const { m } = await searchParams;
   const ws = await getWorkspace(slug);
+  const itens = itensDoCalendario(ws);
   const base = `/w/${slug}`;
   const hoje = new Date();
   const ref = /^\d{4}-\d{2}$/.test(m ?? "") ? m! : `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}`;
@@ -39,13 +41,13 @@ export default async function Calendario({ params, searchParams }: { params: Pro
   const iso = (d: Date) => d.toISOString().slice(0, 10);
   const hojeIso = new Date(hoje.getTime() - 3 * 3600e3).toISOString().slice(0, 10);
   const mes = (delta: number) => { const d = new Date(Date.UTC(y, mo - 1 + delta, 1)); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`; };
-  const noMes = ws.pautas.filter((p) => p.data?.startsWith(ref));
+  const noMes = itens.filter((p) => p.data?.startsWith(ref));
   const visiveis = new Set(dias.slice(0, semanas * 7).map((d) => iso(d)));
-  const naGrade = ws.pautas.filter((p) => p.data && visiveis.has(p.data));
+  const naGrade = itens.filter((p) => p.data && visiveis.has(p.data));
 
   return (
     <>
-      <Head eyebrow="Conteúdo" title="Calendário editorial" lead="Pautas e peças prontas por dia. Clique numa peça pronta para ver o post e a legenda.">
+      <Head eyebrow="Conteúdo" title="Calendário editorial" lead="Cada post aprovado aparece no dia em que vai ao ar. Peça em aprovação não tem dia: ganha a próxima data livre (ter, qui ou sáb) quando é aprovada.">
         <Link className="btn sm" href={`${base}/calendario?m=${mes(-1)}`}>‹</Link>
         <span style={{ font: "400 22px var(--serif)", minWidth: 170, textAlign: "center", alignSelf: "center" }}>{MESES[mo - 1]} {y}</span>
         <Link className="btn sm" href={`${base}/calendario?m=${mes(1)}`}>›</Link>
@@ -55,7 +57,7 @@ export default async function Calendario({ params, searchParams }: { params: Pro
       <div className="week">
         {dias.slice(0, semanas * 7).map((d) => {
           const k = iso(d);
-          const evs = ws.pautas.filter((p) => p.data === k);
+          const evs = itens.filter((p) => p.data === k);
           return (
             <div key={k} className={`day ${d.getUTCMonth() !== mo - 1 ? "out" : ""} ${k === hojeIso ? "today" : ""}`}>
               <div className="dn"><span>{d.getUTCDate()}</span></div>

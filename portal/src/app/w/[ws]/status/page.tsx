@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { guardada } from "@/lib/agenda";
 import Head from "@/components/Head";
 import { getWorkspace } from "@/lib/store";
 import { data, dataHora } from "@/lib/format";
@@ -34,7 +35,7 @@ export default async function Status({ params, searchParams }: { params: Promise
   const aguardando = ws.pecas.filter((p) => p.status === "em-aprovacao").sort((a, b) => (a.dataSugerida ?? "9").localeCompare(b.dataSugerida ?? "9"));
   const ajustes = ws.pecas.filter((p) => p.status === "ajustes");
   const proximas = ws.pecas
-    .filter((p) => p.status !== "arquivada" && p.dataSugerida && p.dataSugerida >= iso(fim) && p.dataSugerida < iso(new Date(fim.getTime() + 7 * DIA)))
+    .filter((p) => !guardada(p) && p.dataSugerida && p.dataSugerida >= iso(fim) && p.dataSugerida < iso(new Date(fim.getTime() + 7 * DIA)))
     .sort((a, b) => a.dataSugerida!.localeCompare(b.dataSugerida!));
   const pend = ws.pendencias.filter((x) => !x.feito);
   const ant = iso(new Date(ini.getTime() - 7 * DIA)), prox = iso(fim);

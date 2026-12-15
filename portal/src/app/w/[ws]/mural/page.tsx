@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Head from "@/components/Head";
 import { getWorkspace } from "@/lib/store";
+import { guardada } from "@/lib/agenda";
 import { STATUS_PECA, FORMATO, data, num } from "@/lib/format";
 import type { Peca } from "@/lib/types";
 
@@ -27,14 +28,14 @@ export default async function Mural({ params, searchParams }: { params: Promise<
   const aba = ABAS.find((a) => a.id === sp.aba) ?? ABAS[0];
   const filtros = { leva: sp.leva, mes: sp.mes, status: sp.status };
 
-  const daAba = ws.pecas.filter((p) => p.status !== "arquivada" && (aba.formatos as readonly string[]).includes(p.formato));
+  const daAba = ws.pecas.filter((p) => !guardada(p) && (aba.formatos as readonly string[]).includes(p.formato));
   const lista = daAba
     .filter((p) => (!filtros.leva || p.leva === filtros.leva) && (!filtros.mes || p.dataSugerida?.startsWith(filtros.mes)) && (!filtros.status || p.status === filtros.status))
     .sort((a, b) => (b.dataSugerida ?? "").localeCompare(a.dataSugerida ?? ""));
 
   // Foto de origem usada em mais de uma arte.
   const usoFoto = new Map<string, Peca[]>();
-  for (const p of ws.pecas.filter((x) => x.status !== "arquivada")) for (const f of new Set(p.fotosBase ?? [])) usoFoto.set(f, [...(usoFoto.get(f) ?? []), p]);
+  for (const p of ws.pecas.filter((x) => !guardada(x))) for (const f of new Set(p.fotosBase ?? [])) usoFoto.set(f, [...(usoFoto.get(f) ?? []), p]);
   const repetidas = (p: Peca) => [...new Set((p.fotosBase ?? []).flatMap((f) => (usoFoto.get(f) ?? []).filter((x) => x.id !== p.id)))];
 
   const comTempo = lista.filter((p) => p.producao?.minutos !== undefined);
@@ -63,7 +64,7 @@ export default async function Mural({ params, searchParams }: { params: Promise<
 
       <div className="filters" role="tablist" aria-label="Tipo de arte">
         {ABAS.map((a) => {
-          const n = ws.pecas.filter((p) => p.status !== "arquivada" && (a.formatos as readonly string[]).includes(p.formato)).length;
+          const n = ws.pecas.filter((p) => !guardada(p) && (a.formatos as readonly string[]).includes(p.formato)).length;
           return <Link key={a.id} role="tab" className="chip" aria-current={a.id === aba.id ? "true" : undefined}
             href={`${base}/mural${a.id === "posts" ? "" : `?aba=${a.id}`}`}>{a.rotulo} <span>{n}</span></Link>;
         })}

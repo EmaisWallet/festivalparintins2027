@@ -345,3 +345,24 @@ export async function editarLegenda(fd: FormData) {
   });
   revalidatePath(`/w/${slug}`, "layout");
 }
+
+// Foco do trimestre: o admin tira uma peça do gelo (ela volta para a fila de aprovação) ou põe no gelo.
+export async function congelarPeca(fd: FormData) {
+  await exigirSessao();
+  const slug = s(fd.get("ws")), id = s(fd.get("id")), congelar = s(fd.get("congelar")) === "1";
+  const ws = await getWorkspace(slug);
+  const u = await currentUser(ws);
+  if (!podeEditar(u)) return;
+  await updateWorkspace(slug, (w) => {
+    const p = w.pecas.find((x) => x.id === id);
+    if (!p) return;
+    if (congelar && ["em-aprovacao", "ajustes", "rascunho", "aprovada"].includes(p.status)) {
+      p.status = "congelada"; delete p.dataSugerida;
+      p.historico.push({ em: new Date().toISOString(), por: u.nome, acao: "Congelada", nota: "Fora do foco do momento." });
+    } else if (!congelar && p.status === "congelada") {
+      p.status = "em-aprovacao";
+      p.historico.push({ em: new Date().toISOString(), por: u.nome, acao: "Descongelada", nota: "Voltou para a fila de aprovação." });
+    }
+  });
+  revalidatePath(`/w/${slug}`, "layout");
+}

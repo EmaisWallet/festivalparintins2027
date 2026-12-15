@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Carousel from "@/components/Carousel";
 import { getWorkspace, currentUser, podeAprovar, podeEditar, ehAdmin } from "@/lib/store";
-import { decidirPeca, registrarProducao, agendarPeca, desagendarPeca, marcarPublicada, editarLegenda } from "@/app/actions";
+import { congelarPeca, decidirPeca, registrarProducao, agendarPeca, desagendarPeca, marcarPublicada, editarLegenda } from "@/app/actions";
 import CopiarLegenda from "./CopiarLegenda";
 import { podePublicarPelaApi } from "@/lib/instagram";
 import { contaPublicadora, COLLAB_PADRAO } from "@/lib/publicador";
@@ -64,6 +64,19 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
             <h1 style={{ fontSize: 36 }}>{p.titulo}</h1>
             <p className="lead">{p.formatoDetalhe}{p.dataSugerida ? ` · ${p.status === "aprovada" || p.status === "agendada" ? "vai ao ar" : "data"} ${diaSemana(p.dataSugerida)} ${data(p.dataSugerida, true)}${p.horario ? `, ${p.horario}` : ""}` : p.status === "em-aprovacao" || p.status === "ajustes" ? " · entra na próxima data livre quando for aprovada" : ""}</p>
           </div>
+
+          {p.status === "congelada" ? (
+            <div className="card ajuste-card">
+              <h3 style={{ margin: 0 }}>Congelada até depois do Carnaval</h3>
+              <p className="note" style={{ margin: "6px 0 0" }}>{p.historico.findLast((h) => h.acao === "Congelada")?.nota ?? "Fora do foco do momento."} Não aparece na Aprovação nem no calendário.</p>
+              {podeEditar(u) ? (
+                <form action={congelarPeca} style={{ marginTop: 10 }}>
+                  <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="congelar" value="0" />
+                  <button className="btn sm">Descongelar e mandar para aprovação</button>
+                </form>
+              ) : null}
+            </div>
+          ) : null}
 
           {ajuste ? (
             <div className="card ajuste-card" id="ajuste">

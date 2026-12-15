@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { itensDoCalendario } from "@/lib/agenda";
 import Head from "@/components/Head";
 import Tile from "@/components/Tile";
 import { getWorkspace } from "@/lib/store";
@@ -16,7 +17,7 @@ export default async function Overview({ params }: { params: Promise<{ ws: strin
   const perfilPrincipal = ws.perfis.find((p) => p.medicoes.length) ?? ws.perfis[0];
   const ultima = perfilPrincipal.medicoes.at(-1);
   const hoje = new Date().toISOString().slice(0, 10);
-  const proximas = ws.pautas.filter((p) => (p.data ?? "") >= hoje).sort((a, b) => (a.data ?? "").localeCompare(b.data ?? "")).slice(0, 6);
+  const proximas = itensDoCalendario(ws).filter((p) => (p.data ?? "") >= hoje).sort((a, b) => (a.data ?? "").localeCompare(b.data ?? "")).slice(0, 6);
   const atividade = ws.pecas
     .flatMap((p) => p.historico.map((h) => ({ ...h, peca: p })))
     .sort((a, b) => b.em.localeCompare(a.em))

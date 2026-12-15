@@ -33,7 +33,7 @@ export interface Perfil {
   medicoes: Medicao[];
 }
 
-export type StatusPeca = "rascunho" | "em-aprovacao" | "aprovada" | "ajustes" | "agendada" | "publicada" | "arquivada";
+export type StatusPeca = "rascunho" | "em-aprovacao" | "aprovada" | "ajustes" | "agendada" | "publicada" | "arquivada" | "congelada";
 
 export interface Arquivo {
   tipo: "imagem" | "video" | "pdf";

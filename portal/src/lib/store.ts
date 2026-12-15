@@ -10,6 +10,7 @@ import { LEVAS_ARQUIVADAS, ARQUIVAMENTO, PAUTAS_SUBSTITUIDAS_V4 } from "@/data/p
 import { COOKIE, lerToken, loginLigado } from "./sessao";
 import type { Store, Workspace, Usuario } from "./types";
 import { semData } from "./agenda";
+import { FOCO, noFoco } from "@/data/foco";
 
 // Camada de dados.
 // - Com DATABASE_URL (ou POSTGRES_URL, que a Vercel cria ao ligar um banco Neon/Supabase),
@@ -68,6 +69,15 @@ function mesclarSeed(store: Store): Store {
       p.status = "arquivada";
       p.historico.push({ em: ARQUIVAMENTO.em, por: "Agente de conteúdo", acao: "Arquivada", nota: ARQUIVAMENTO.nota });
     }
+    // Foco do trimestre (15/12/2026): o que não é Carnaval e ainda não foi ao ar fica congelado. Uma vez só por peça,
+    // para quem descongelar depois não ver a peça voltar ao gelo.
+    for (const p of w.pecas) {
+      if (noFoco(p) || !["em-aprovacao", "ajustes", "rascunho", "aprovada"].includes(p.status)) continue;
+      if (p.historico.some((h) => h.acao === "Congelada" || h.acao === "Descongelada")) continue;
+      p.status = "congelada";
+      delete p.dataSugerida;
+      p.historico.push({ em: FOCO.em, por: "Agente de conteúdo", acao: "Congelada", nota: FOCO.nota });
+    }
     w.pautas = w.pautas.filter((x) => !PAUTAS_SUBSTITUIDAS.includes(x.id) && !PAUTAS_SUBSTITUIDAS_V4.includes(x.id));
     for (const pa of s.pautas) {
       const atual = w.pautas.find((x) => x.id === pa.id);
@@ -84,7 +94,7 @@ async function lerArquivo(): Promise<Store> {
   try {
     return mesclarSeed(JSON.parse(await fs.readFile(FILE, "utf8")) as Store);
   } catch {
-    return structuredClone(SEED);
+    return mesclarSeed(structuredClone(SEED));
   }
 }
 
@@ -99,7 +109,7 @@ async function read(): Promise<Store> {
   if (!URL_BANCO) return lerArquivo();
   await garantirTabela();
   const [linha] = await sql()<{ dados: Store }[]>`select dados from bastidor_store where id = 1`;
-  return linha ? mesclarSeed(linha.dados) : structuredClone(SEED);
+  return mesclarSeed(linha ? linha.dados : structuredClone(SEED));
 }
 
 // Toda escrita passa por aqui. No banco, a linha fica travada durante a mudança,
@@ -114,7 +124,7 @@ async function mudar(fn: (store: Store) => void) {
   await garantirTabela();
   await sql().begin(async (tx) => {
     const [linha] = await tx<{ dados: Store }[]>`select dados from bastidor_store where id = 1 for update`;
-    const store = linha ? mesclarSeed(linha.dados) : structuredClone(SEED);
+    const store = mesclarSeed(linha ? linha.dados : structuredClone(SEED));
     fn(store);
     const json = tx.json(store as unknown as postgres.JSONValue);
     await tx`insert into bastidor_store (id, dados, atualizado_em) values (1, ${json}, now())
