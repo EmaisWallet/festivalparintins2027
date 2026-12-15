@@ -6,7 +6,7 @@ import { notFound, redirect } from "next/navigation";
 import postgres from "postgres";
 import { SEED } from "@/data/seed";
 import { PAUTAS_SUBSTITUIDAS, PECAS_REMOVIDAS, REFEITAS_V3 } from "@/data/pecas-v3";
-import { LEVAS_ARQUIVADAS, ARQUIVAMENTO, PAUTAS_SUBSTITUIDAS_V4 } from "@/data/pecas-v4";
+import { LEVAS_ARQUIVADAS, ARQUIVAMENTO, PAUTAS_SUBSTITUIDAS_V4, CORRIGIDAS_CHECAGEM } from "@/data/pecas-v4";
 import { COOKIE, lerToken, loginLigado } from "./sessao";
 import type { Store, Workspace, Usuario } from "./types";
 import { semData } from "./agenda";
@@ -57,6 +57,10 @@ function mesclarSeed(store: Store): Store {
         atual.leva ??= p.leva; atual.collab ??= p.collab; atual.producao ??= p.producao; atual.fotosBase ??= p.fotosBase;
         const refeita = REFEITAS_V3[p.id];
         if (refeita && !atual.creditos) Object.assign(atual, refeita); // lâminas refeitas: créditos, fotos e nota novos, uma vez
+        if (CORRIGIDAS_CHECAGEM.includes(p.id) && semData(atual) && !atual.historico.some((h) => h.acao === "Fatos checados")) {
+          atual.legenda = p.legenda; atual.fotosBase = p.fotosBase; atual.creditos = p.creditos;
+          atual.historico.push({ em: "2026-12-15T14:30:00Z", por: "Agente de conteúdo", acao: "Fatos checados", nota: "Legenda e lâminas corrigidas na checagem de fatos (datas com as Campeãs e detalhes do desfile)." });
+        }
       }
     }
     w.pecas = w.pecas.filter((x) => !PECAS_REMOVIDAS.includes(x.id));
