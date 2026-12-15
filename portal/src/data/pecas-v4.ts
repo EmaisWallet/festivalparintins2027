@@ -54,7 +54,7 @@ const DEFS: Def[] = [
     data: "2026-12-15", horario: "19:00",
     arquivos: ["c4-sapucai-niemeyer-01", "c4-sapucai-niemeyer-02", "c4-sapucai-niemeyer-03", "c4-sapucai-niemeyer-04"],
     fotos: ["sap-apoteose", "sap-ala-azul", "global/lounge-dourado.jpg", "sap-carruagem"],
-    legenda: `O Sambódromo do Rio foi desenhado por Oscar Niemeyer e inaugurado em 1984. O arco no fim da Avenida, na Praça da Apoteose, é dele também.\n\nVista de cima, cada ala vira um bloco de uma cor só. Vista do setor 9, com a Global Hospitality, a escola passa a poucos metros, e o resto da noite já está resolvido.\n\nDesfiles de 2027: 7, 8 e 9 de fevereiro. ${CTA}`,
+    legenda: `O Sambódromo do Rio foi desenhado por Oscar Niemeyer e inaugurado em 1984. O arco no fim da Avenida, na Praça da Apoteose, é dele também.\n\nVista de cima, cada ala vira um bloco de fantasias iguais. Vista do setor 9, com a Global Hospitality, a escola passa a poucos metros, e o resto da noite já está resolvido.\n\nDesfiles de 2027: 7, 8, 9 e 13 de fevereiro. ${CTA}`,
     nota: `Abre com o arco da Apoteose, lâmina 3 é o bilhete do Alexis, fecha com o contato. ${FRASE}`,
     fontes: "Prefeitura do Rio / Riotur (Sambódromo de Oscar Niemeyer, 1984).",
   },
@@ -77,7 +77,7 @@ const DEFS: Def[] = [
   {
     id: "m4-sapucai-alas", titulo: "Sapucaí: cada ala, uma cor", evento: "Sapucaí", pilar: "Curiosidade do evento",
     data: "2026-12-22", horario: "19:00", arquivos: ["m4-sapucai-alas"], fotos: ["sap-ala-branca"],
-    legenda: `Na Avenida, cada ala desfila com a mesma fantasia, do primeiro ao último componente. É por isso que, vista do alto, a escola parece pintada em faixas.\n\nPara ver de perto, no setor 9 da Global Hospitality, nos dias 7, 8 e 9 de fevereiro de 2027: ${cta}`,
+    legenda: `Na Avenida, cada ala desfila com a mesma fantasia, do primeiro ao último componente. É por isso que, vista do alto, a escola parece pintada em faixas.\n\nPara ver de perto, no setor 9 da Global Hospitality, nos dias 7, 8, 9 e 13 de fevereiro de 2027: ${cta}`,
     nota: "Moldura, foto aérea com dezenas de pessoas.",
   },
   {
@@ -106,7 +106,7 @@ const DEFS: Def[] = [
   {
     id: "m4-sapucai-bateria", titulo: "Sapucaí: a bateria passa perto", evento: "Sapucaí", pilar: "Evento + hospitalidade",
     data: "2027-01-05", horario: "19:00", arquivos: ["m4-sapucai-bateria"], fotos: ["sap-bateria"],
-    legenda: `Quando a bateria chega, a arquibancada inteira sente no peito. Da frisa do setor 9, ela passa a poucos metros.\n\nDesfiles de 2027: 7, 8 e 9 de fevereiro. ${CTA}`,
+    legenda: `Quando a bateria chega, a arquibancada inteira sente no peito. Da frisa do setor 9, ela passa a poucos metros.\n\nDesfiles de 2027: 7, 8, 9 e 13 de fevereiro. ${CTA}`,
     nota: "Foto com ritmistas em grupo (regra de 3+ pessoas).",
   },
   {
@@ -120,8 +120,8 @@ const DEFS: Def[] = [
     id: "c4-sapucai-noite", titulo: "Sapucaí: uma noite no setor 9", evento: "Sapucaí", pilar: "Hospitalidade",
     data: "2027-01-09", horario: "11:00",
     arquivos: ["c4-sapucai-noite-01", "c4-sapucai-noite-02", "c4-sapucai-noite-03", "c4-sapucai-noite-04"],
-    fotos: ["sap-arquibancada", "global/torre-frios.jpg", "global/frisa.jpg", "sap-carro-laranja"],
-    legenda: `A noite de desfile começa cedo e acaba com o dia nascendo. No setor 9, com a Global Hospitality, o convidado tem buffet do início ao fim, frisa de frente para a Avenida e lounge para descansar entre uma escola e outra.\n\nDesfiles de 2027: 7, 8 e 9 de fevereiro. ${CTA}`,
+    fotos: ["sap-ala-dourada", "global/torre-frios.jpg", "global/frisa.jpg", "sap-carro-laranja"],
+    legenda: `A noite de desfile vai madrugada adentro e termina com café da manhã. No setor 9, com a Global Hospitality, o convidado tem buffet do início ao fim, frisa de frente para a Avenida e lounge para descansar entre uma escola e outra.\n\nDesfiles de 2027: 7, 8, 9 e 13 de fevereiro. ${CTA}`,
     nota: `Carrossel de hospitalidade: arquibancada, detalhe do buffet, bilhete na frisa, carro alegórico no fecho. ${FRASE}`,
   },
   {
@@ -176,3 +176,8 @@ export const ARQUIVAMENTO = {
   em: "2026-12-14T23:00:00Z",
   nota: "Arquivada na renovação da biblioteca (14/12/2026): layout antigo ou fotos repetidas. Substituída pela leva \"Biblioteca renovada\".",
 };
+
+// Checagem de fatos de 15/12/2026 (thread "Revisar posts de Carnaval"): legendas e lâminas corrigidas
+// (datas com as Campeãs, "fantasias iguais", "madrugada adentro", foto da lâmina 1 da noite no setor 9).
+// O banco recebe a legenda, as fotos e os créditos novos uma vez, se a peça ainda não foi ao ar.
+export const CORRIGIDAS_CHECAGEM = ["c4-sapucai-niemeyer", "m4-sapucai-alas", "m4-sapucai-bateria", "c4-sapucai-noite"];

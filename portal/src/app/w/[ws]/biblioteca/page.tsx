@@ -2,6 +2,7 @@ import Link from "next/link";
 import Head from "@/components/Head";
 import Tile from "@/components/Tile";
 import { getWorkspace } from "@/lib/store";
+import { guardada } from "@/lib/agenda";
 import { STATUS_PECA, REDE, FORMATO, data } from "@/lib/format";
 
 export const metadata = { title: "Biblioteca" };
@@ -14,8 +15,8 @@ export default async function Biblioteca({ params, searchParams }: { params: Pro
   const base = `/w/${slug}`;
   const visao = sp.visao === "arquivos" ? "arquivos" : sp.visao === "comparar" ? "comparar" : "pecas";
   const filtros = { leva: sp.leva, rede: sp.rede, formato: sp.formato, evento: sp.evento, status: sp.status };
-  // Peças arquivadas (levas superadas) só aparecem quando o filtro "Arquivada" está ligado.
-  const ativas = filtros.status === "arquivada" ? ws.pecas : ws.pecas.filter((p) => p.status !== "arquivada");
+  // Peças arquivadas (levas superadas) e congeladas (fora do foco do trimestre) só aparecem com o filtro do status ligado.
+  const ativas = filtros.status === "arquivada" || filtros.status === "congelada" ? ws.pecas : ws.pecas.filter((p) => !guardada(p));
   const lista = ativas.filter((p) =>
     (!filtros.leva || p.leva === filtros.leva) && (!filtros.rede || p.rede === filtros.rede) && (!filtros.formato || p.formato === filtros.formato) &&
     (!filtros.evento || p.evento === filtros.evento) && (!filtros.status || p.status === filtros.status));
