@@ -86,6 +86,22 @@ export function iniciarWhatsApp() {
     });
   });
 
+  // Botões com mensagem própria (ex.: propostas comerciais): data-wa-msg traz o texto pronto.
+  document.querySelectorAll<HTMLAnchorElement>('[data-wa-msg]').forEach((a) => {
+    let msg = a.dataset.waMsg || '';
+    if (vendedor) msg += `\nIndicação: ${vendedor}`;
+    a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.addEventListener('click', (e) => {
+      registrar(a.dataset.waRef || 'proposta');
+      if (!configurado) {
+        e.preventDefault();
+        avisar();
+      }
+    });
+  });
+
   // Botão flutuante aparece depois da abertura.
   const flut = document.querySelector('.wa-flutuante');
   const abertura = document.querySelector('[data-abertura]');
