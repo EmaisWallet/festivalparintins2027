@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
 
-// Ajuste `site` quando o domínio for definido.
+// Domínio próprio no ar desde 16/12/2026 (a raiz sem www redireciona para o www).
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://www.experiencesdofrances.com.br',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   compressHTML: true,
