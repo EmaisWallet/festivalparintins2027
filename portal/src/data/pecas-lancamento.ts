@@ -44,7 +44,7 @@ export const PECA_LANCAMENTO: Peca = {
     src: `/midia/pecas/lancamento/l6-lancamento-site-0${i + 1}.jpg`,
     rotulo: `Lâmina ${i + 1}`,
   })),
-  historico: [{ em: "2026-12-16T00:40:00Z", por: "Agente de conteúdo", acao: "Criada", nota: "Post institucional do lançamento do site, em primeiro na fila de aprovação." }, { em: "2026-12-16T00:35:00Z", por: "Agente de conteúdo", acao: "Texto revisado", nota: "Tom mais elegante e direto a pedido do Leonardo: sem jargões nem trocadilhos; o camarote Global recebe, o Francês leva; público de diretores, clientes, parceiros e convidados institucionais." }],
+  historico: [{ em: "2026-12-16T00:05:00Z", por: "Agente de conteúdo", acao: "Criada", nota: "Post institucional do lançamento do site, em primeiro na fila de aprovação." }, { em: "2026-12-16T00:35:00Z", por: "Agente de conteúdo", acao: "Texto revisado", nota: "Tom mais elegante e direto a pedido do Leonardo: sem jargões nem trocadilhos; o camarote Global recebe, o Francês leva; público de diretores, clientes, parceiros e convidados institucionais." }],
   metricas: null,
   producao: { minutos: 45, ferramenta: "Claude Code + Playwright (prints do site e lâminas em HTML)", registradoEm: "2026-12-16T00:45:00Z", fonte: "Tempo de relógio da sessão, do pedido à arte pronta. Sem imagem gerada por IA." },
   fotosBase: ["global/terreo-lounge.jpg", "gp-sao-paulo/pista.jpg", "global/bar-verde-2.jpg", "monaco/port-hercule.jpg", "festival/arena-2024.jpg", "gp-sao-paulo/arquibancada.jpg", "camarote/fogos-camarote.jpg"],
