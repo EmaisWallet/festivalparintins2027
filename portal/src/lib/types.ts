@@ -47,6 +47,9 @@ export interface EventoHistorico {
   por: string; // nome
   acao: string; // ex.: "Criada", "Aprovada", "Ajuste pedido"
   nota?: string;
+  // Só em "Ajuste aplicado": a que pedido se refere (data ISO do "Ajuste pedido") e como foi lido.
+  ref?: string;
+  interpretacao?: string;
 }
 
 export interface Peca {
