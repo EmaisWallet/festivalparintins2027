@@ -18,7 +18,7 @@ Grande Prêmio de São Paulo, em Interlagos: 5 a 7 de novembro.
 
 Cada experiência é desenhada em conversa direta com Alexis de Vaulx.
 
-experiencesdofrances.vercel.app
+experiencesdofrances.com.br
 WhatsApp do Francês: (21) 98125-4099`;
 
 const N = 7;

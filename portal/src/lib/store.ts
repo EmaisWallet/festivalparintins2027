@@ -43,6 +43,25 @@ const garantirTabela = () =>
     atualizado_em timestamptz not null default now()
   )`.catch((e) => { tabelaPronta = null; throw e; }));
 
+// Domínio próprio no ar (16/12/2026): troca os endereços antigos da Vercel pelo novo, só o endereço, nada mais do texto.
+// Post já publicado não muda aqui (o Instagram não deixa editar por fora; a troca é feita à mão).
+const DOMINIOS_ANTIGOS = /(?:https?:\/\/)?(?:experiencesdofrances|experienciasdofrances)\.vercel\.app/g;
+const DOMINIO_NOVO = "experiencesdofrances.com.br";
+function trocarDominio(texto: string) {
+  return texto.replace(DOMINIOS_ANTIGOS, (m) => (m.startsWith("http") ? "https://www." + DOMINIO_NOVO : DOMINIO_NOVO));
+}
+function aplicarDominio(w: Workspace) {
+  if (w.site) w.site = trocarDominio(w.site);
+  for (const l of w.links ?? []) l.url = trocarDominio(l.url);
+  for (const p of w.pecas) {
+    if (p.status === "publicada" || !p.legenda) continue;
+    const nova = trocarDominio(p.legenda);
+    if (nova === p.legenda) continue;
+    p.legenda = nova;
+    p.historico.push({ em: "2026-12-16T18:30:00Z", por: "Agente de conteúdo", acao: "Endereço do site atualizado", nota: "Endereço antigo trocado por experiencesdofrances.com.br. O resto do texto ficou igual." });
+  }
+}
+
 // Traz para os dados guardados o que entrou no seed depois (novas levas e peças), sem apagar decisões.
 function mesclarSeed(store: Store): Store {
   for (const s of SEED.workspaces) {
@@ -91,6 +110,7 @@ function mesclarSeed(store: Store): Store {
     }
     for (const u of s.usuarios) if (!w.usuarios.some((x) => x.id === u.id)) w.usuarios.push(structuredClone(u));
   }
+  for (const w of store.workspaces) aplicarDominio(w);
   return store;
 }
 
