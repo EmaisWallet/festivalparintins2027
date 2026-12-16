@@ -40,3 +40,7 @@ export function itensDoCalendario(ws: Workspace): Pauta[] {
     .map(({ p, d }) => ({ id: `peca-${p.id}`, data: d, rede: p.rede, titulo: p.titulo, pilar: p.pilar, pecaId: p.id, origem: "Fila de aprovação" }));
   return [...comDia, ...ws.pautas.filter((pa) => !pa.pecaId)];
 }
+
+// Peça com prioridade (menor primeiro) vem antes; sem prioridade, mantém a ordem de chegada.
+export const porPrioridade = (a: Pick<Peca, "prioridade">, b: Pick<Peca, "prioridade">) =>
+  (a.prioridade ?? Infinity) === (b.prioridade ?? Infinity) ? 0 : (a.prioridade ?? Infinity) < (b.prioridade ?? Infinity) ? -1 : 1;

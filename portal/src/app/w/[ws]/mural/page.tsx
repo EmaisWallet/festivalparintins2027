@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Head from "@/components/Head";
 import { getWorkspace } from "@/lib/store";
-import { guardada } from "@/lib/agenda";
+import { guardada, porPrioridade } from "@/lib/agenda";
 import { STATUS_PECA, FORMATO, data, num } from "@/lib/format";
 import type { Peca } from "@/lib/types";
 
@@ -31,7 +31,7 @@ export default async function Mural({ params, searchParams }: { params: Promise<
   const daAba = ws.pecas.filter((p) => !guardada(p) && (aba.formatos as readonly string[]).includes(p.formato));
   const lista = daAba
     .filter((p) => (!filtros.leva || p.leva === filtros.leva) && (!filtros.mes || p.dataSugerida?.startsWith(filtros.mes)) && (!filtros.status || p.status === filtros.status))
-    .sort((a, b) => (b.dataSugerida ?? "").localeCompare(a.dataSugerida ?? ""));
+    .sort((a, b) => porPrioridade(a, b) || (b.dataSugerida ?? "").localeCompare(a.dataSugerida ?? ""));
 
   // Foto de origem usada em mais de uma arte.
   const usoFoto = new Map<string, Peca[]>();
