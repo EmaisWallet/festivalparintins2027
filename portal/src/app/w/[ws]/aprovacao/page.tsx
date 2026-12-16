@@ -3,6 +3,7 @@ import Head from "@/components/Head";
 import Carousel from "@/components/Carousel";
 import { getWorkspace, currentUser, podeAprovar } from "@/lib/store";
 import { decidirPeca } from "@/app/actions";
+import { porPrioridade } from "@/lib/agenda";
 import { data, dataHora, diaSemana, collabDe } from "@/lib/format";
 
 export const metadata = { title: "Aprovação" };
@@ -14,7 +15,7 @@ export default async function Aprovacao({ params, searchParams }: { params: Prom
   const ws = await getWorkspace(slug);
   const u = await currentUser(ws);
   const base = `/w/${slug}`;
-  const fila = ws.pecas.filter((p) => p.status === "em-aprovacao");
+  const fila = ws.pecas.filter((p) => p.status === "em-aprovacao").sort(porPrioridade);
   const ajustes = ws.pecas.filter((p) => p.status === "ajustes");
   const pode = podeAprovar(u);
   const n = fila.length;
