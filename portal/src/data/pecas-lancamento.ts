@@ -54,3 +54,30 @@ function REFEITA_NOTA() {
 
 // Peça já gravada no banco com a versão anterior: o Bastidor troca lâminas e legenda uma vez (ver store.ts).
 export const LANCAMENTO_REFEITA = { id: PECA_LANCAMENTO.id, acao: "Refeita" };
+
+// Legenda escrita pelo Alexis (pedido de ajuste de 16/12/2026, 15h33 em Brasília). Leonardo escolheu esta legenda
+// para o post de sábado. Só revisão de português (vírgulas, concordância, crase) e o endereço trocado para o domínio
+// novo; nenhuma frase cortada nem reescrita. O Bastidor aplica uma vez e a peça volta para a aprovação dele.
+export const LEGENDA_ALEXIS = {
+  id: PECA_LANCAMENTO.id,
+  acao: "Legenda do Alexis aplicada",
+  em: "2026-12-16T19:50:00Z",
+  legenda: `Fomos buscar a EmaisMKT para desenhar e colocar no ar um site exclusivo para você e sua empresa: o site da Experiences do Francês.
+
+Em um só endereço, uma agenda completa para colocar muito ritmo nos negócios.
+
+Trabalhamos há mais de 17 anos com as melhores ações de marketing de relacionamento, endomarketing e networking nos grandes eventos do Brasil e do mundo. Oportunidades também de ativar sua marca com um público Triple A.
+
+Cuidamos, em cada um dos eventos selecionados, de cada detalhe, levando seu convidado a uma experiência única e exclusiva. São experiências para uma vida.
+
+Agenda 2027:
+- Carnaval do Rio, camarote corporativo Global Hospitality, setor 9 da Sapucaí: 7, 8, 9 e 13 de fevereiro.
+- Grande Prêmio de Mônaco, camarote Fairmont: 4 a 6 de junho.
+- Festival de Parintins, 2 camarotes à sua escolha, de acordo com o seu Boi-Bumbá, Garantido ou Caprichoso: 25 a 27 de junho.
+- Grande Prêmio de São Paulo, camarote Terrace em Interlagos: 5 a 7 de novembro.
+
+Cada experiência é desenhada em conversa direta com Alexis de Vaulx.
+
+experiencesdofrances.com.br
+WhatsApp do Francês: (21) 98125-4099`,
+};

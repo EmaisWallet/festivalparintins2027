@@ -12,7 +12,7 @@ import type { Store, Workspace, Usuario } from "./types";
 import { semData } from "./agenda";
 import { FOCO, noFoco } from "@/data/foco";
 import { AJUSTES_APLICADOS } from "@/data/ajustes";
-import { LANCAMENTO_REFEITA } from "@/data/pecas-lancamento";
+import { LANCAMENTO_REFEITA, LEGENDA_ALEXIS } from "@/data/pecas-lancamento";
 
 // Camada de dados.
 // - Com DATABASE_URL (ou POSTGRES_URL, que a Vercel cria ao ligar um banco Neon/Supabase),
@@ -83,6 +83,13 @@ function mesclarSeed(store: Store): Store {
           Object.assign(atual, { titulo: p.titulo, legenda: p.legenda, nota: p.nota, arquivos: p.arquivos, formatoDetalhe: p.formatoDetalhe, fotosBase: p.fotosBase, prioridade: p.prioridade, status: "em-aprovacao" });
           delete atual.dataSugerida;
           atual.historico.push(p.historico.find((h) => h.acao === LANCAMENTO_REFEITA.acao)!);
+        }
+        // Legenda escrita pelo Alexis (16/12/2026): aplica uma vez e devolve para a aprovação dele.
+        if (p.id === LEGENDA_ALEXIS.id && !atual.historico.some((h) => h.acao === LEGENDA_ALEXIS.acao) && atual.status !== "publicada" && atual.status !== "agendada") {
+          atual.legenda = LEGENDA_ALEXIS.legenda;
+          atual.status = "em-aprovacao";
+          delete atual.dataSugerida; delete atual.agendadaPara;
+          atual.historico.push({ em: LEGENDA_ALEXIS.em, por: "Agente de conteúdo", acao: LEGENDA_ALEXIS.acao, nota: "Texto do Alexis, só com revisão de português e o endereço novo. Voltou para aprovação." });
         }
         if (CORRIGIDAS_CHECAGEM.includes(p.id) && semData(atual) && !atual.historico.some((h) => h.acao === "Fatos checados")) {
           atual.legenda = p.legenda; atual.fotosBase = p.fotosBase; atual.creditos = p.creditos;

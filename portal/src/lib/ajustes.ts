@@ -29,7 +29,7 @@ export interface Ajuste {
 }
 
 // Eventos que mudam a peça (contam como "algo foi feito" depois de um pedido).
-const MUDANCAS = ["Legenda editada", "Refeita", "Texto revisado", "Fatos checados", "Nova versão"];
+const MUDANCAS = ["Legenda editada", "Legenda do Alexis aplicada", "Refeita", "Texto revisado", "Fatos checados", "Nova versão"];
 
 export const ajusteId = (pecaId: string, em: string) => `${pecaId}@${em}`;
 
