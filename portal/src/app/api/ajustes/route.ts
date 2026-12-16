@@ -5,7 +5,7 @@ import { ajustesDe, type SituacaoAjuste } from "@/lib/ajustes";
 export const dynamic = "force-dynamic";
 
 // Leitura dos ajustes pedidos, sem login, para os agentes do projeto.
-// Exige a chave própria AJUSTES_API_KEY (variável de ambiente na Vercel, 32+ caracteres),
+// Exige a chave própria AJUSTES_API_KEY (variável de ambiente na Vercel, 12+ caracteres aleatórios),
 // no cabeçalho "Authorization: Bearer <chave>" ou "x-bastidor-chave: <chave>".
 // Só lê: não muda nada no Bastidor. Sem a variável configurada, fica desligado.
 const enc = new TextEncoder();
@@ -20,7 +20,7 @@ async function igual(a: string, b: string) {
 
 export async function GET(req: NextRequest) {
   const chave = process.env.AJUSTES_API_KEY ?? "";
-  if (chave.length < 32) return NextResponse.json({ erro: "Leitura de ajustes desligada (AJUSTES_API_KEY não configurada)." }, { status: 503 });
+  if (chave.length < 12) return NextResponse.json({ erro: "Leitura de ajustes desligada (AJUSTES_API_KEY ausente ou com menos de 12 caracteres)." }, { status: 503 });
   const auth = req.headers.get("authorization") ?? "";
   const enviada = auth.startsWith("Bearer ") ? auth.slice(7).trim() : (req.headers.get("x-bastidor-chave") ?? "").trim();
   if (!enviada || !(await igual(enviada, chave))) return NextResponse.json({ erro: "Não autorizado" }, { status: 401, headers: { "cache-control": "no-store" } });
