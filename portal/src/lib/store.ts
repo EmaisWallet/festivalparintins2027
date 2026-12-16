@@ -11,6 +11,7 @@ import { COOKIE, lerToken, loginLigado } from "./sessao";
 import type { Store, Workspace, Usuario } from "./types";
 import { semData } from "./agenda";
 import { FOCO, noFoco } from "@/data/foco";
+import { LANCAMENTO_REFEITA } from "@/data/pecas-lancamento";
 
 // Camada de dados.
 // - Com DATABASE_URL (ou POSTGRES_URL, que a Vercel cria ao ligar um banco Neon/Supabase),
@@ -57,6 +58,12 @@ function mesclarSeed(store: Store): Store {
         atual.leva ??= p.leva; atual.collab ??= p.collab; atual.producao ??= p.producao; atual.fotosBase ??= p.fotosBase;
         const refeita = REFEITAS_V3[p.id];
         if (refeita && !atual.creditos) Object.assign(atual, refeita); // lâminas refeitas: créditos, fotos e nota novos, uma vez
+        // Post de lançamento refeito (16/12/2026): troca lâminas, legenda e título uma vez e volta para o topo da aprovação.
+        if (p.id === LANCAMENTO_REFEITA.id && !atual.historico.some((h) => h.acao === LANCAMENTO_REFEITA.acao) && atual.status !== "publicada" && atual.status !== "agendada") {
+          Object.assign(atual, { titulo: p.titulo, legenda: p.legenda, nota: p.nota, arquivos: p.arquivos, formatoDetalhe: p.formatoDetalhe, fotosBase: p.fotosBase, prioridade: p.prioridade, status: "em-aprovacao" });
+          delete atual.dataSugerida;
+          atual.historico.push(p.historico.find((h) => h.acao === LANCAMENTO_REFEITA.acao)!);
+        }
         if (CORRIGIDAS_CHECAGEM.includes(p.id) && semData(atual) && !atual.historico.some((h) => h.acao === "Fatos checados")) {
           atual.legenda = p.legenda; atual.fotosBase = p.fotosBase; atual.creditos = p.creditos;
           atual.historico.push({ em: "2026-12-15T14:30:00Z", por: "Agente de conteúdo", acao: "Fatos checados", nota: "Legenda e lâminas corrigidas na checagem de fatos (datas com as Campeãs e detalhes do desfile)." });
