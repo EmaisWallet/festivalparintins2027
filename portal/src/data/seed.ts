@@ -83,7 +83,7 @@ const frances: Workspace = {
   cliente: "Alexis de Vaulx",
   porta_voz: "Alexis de Vaulx",
   whatsapp: WA,
-  site: "https://experienciasdofrances.vercel.app",
+  site: "https://www.experiencesdofrances.com.br",
   regras: [
     "Toda lâmina e cena com foto de fundo, nunca fundo chapado; degradê escuro atrás do texto.",
     "Foto de desfile sempre com 3 ou mais pessoas, nunca uma pessoa sozinha. Conferir o corte final (4:5 e 9:16).",
@@ -178,7 +178,7 @@ const frances: Workspace = {
   links: [
     { rotulo: "Doc de estratégia de social media", url: "https://claude.ai/artifact/XsGtht1tWxg99hoJtyEPsc" },
     { rotulo: "Página de aprovação (rodada 2)", url: "https://claude.ai/artifact/UqjYtTvVELTzbip87Bd7LN" },
-    { rotulo: "Site Experiences do Francês", url: "https://experienciasdofrances.vercel.app" },
+    { rotulo: "Site Experiences do Francês", url: "https://www.experiencesdofrances.com.br" },
   ],
 };
 
