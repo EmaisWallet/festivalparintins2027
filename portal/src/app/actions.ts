@@ -366,3 +366,35 @@ export async function congelarPeca(fd: FormData) {
   });
   revalidatePath(`/w/${slug}`, "layout");
 }
+
+// Painel de ajustes (só admin): liga o que foi feito na peça ao pedido do Alexis.
+// Regra do Bastidor: o pedido é aplicado o mais perto possível do que ele pediu; aqui só se registra
+// como ele foi lido (interpretação) e o que mudou (versão aplicada). O texto do pedido nunca é alterado.
+export async function registrarAjusteAplicado(fd: FormData) {
+  await exigirSessao();
+  const slug = s(fd.get("ws")), id = s(fd.get("id")), ref = s(fd.get("ref"));
+  const interpretacao = s(fd.get("interpretacao")).slice(0, 2000), versao = s(fd.get("versao")).slice(0, 4000);
+  const ws = await getWorkspace(slug);
+  const u = await currentUser(ws);
+  if (!ehAdmin(u) || !ref || !versao) return;
+  await updateWorkspace(slug, (w) => {
+    const p = w.pecas.find((x) => x.id === id);
+    if (!p || !p.historico.some((h) => h.acao === "Ajuste pedido" && h.em === ref)) return;
+    p.historico = p.historico.filter((h) => !(h.acao === "Ajuste aplicado" && h.ref === ref)); // corrigir = substituir
+    p.historico.push({ em: new Date().toISOString(), por: u.nome, acao: "Ajuste aplicado", ref, interpretacao: interpretacao || undefined, nota: versao });
+  });
+  revalidatePath(`/w/${slug}`, "layout");
+}
+
+// Volta um ajuste marcado como aplicado para pendente (marcação errada).
+export async function reabrirAjuste(fd: FormData) {
+  await exigirSessao();
+  const slug = s(fd.get("ws")), id = s(fd.get("id")), ref = s(fd.get("ref"));
+  const ws = await getWorkspace(slug);
+  if (!ehAdmin(await currentUser(ws)) || !ref) return;
+  await updateWorkspace(slug, (w) => {
+    const p = w.pecas.find((x) => x.id === id);
+    if (p) p.historico = p.historico.filter((h) => !(h.acao === "Ajuste aplicado" && h.ref === ref));
+  });
+  revalidatePath(`/w/${slug}`, "layout");
+}

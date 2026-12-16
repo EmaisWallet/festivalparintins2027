@@ -7,9 +7,9 @@ import { sair } from "@/app/login/actions";
 type Item = { href: string; label: string; icon: string; badge?: number; soon?: boolean };
 
 export default function Sidebar({
-  base, app, tagline, wsNome, pendentes, user, clientes = [],
+  base, app, tagline, wsNome, pendentes, ajustesPendentes = 0, user, clientes = [],
 }: {
-  base: string; app: string; tagline: string; wsNome: string; pendentes: number;
+  base: string; app: string; tagline: string; wsNome: string; pendentes: number; ajustesPendentes?: number;
   clientes?: { slug: string; nome: string }[];
   user: { nome: string; funcao: string; papel: string };
 }) {
@@ -23,6 +23,7 @@ export default function Sidebar({
       { href: `${base}/calendario`, label: "Calendário", icon: "cal" },
       { href: `${base}/criacao`, label: "Criação", icon: "create" },
       { href: `${base}/status`, label: "Status semanal", icon: "week" },
+      ...(user.papel === "admin" ? [{ href: `${base}/ajustes`, label: "Ajustes pedidos", icon: "ajuste", badge: ajustesPendentes || undefined }] : []),
     ]},
     { titulo: "Inteligência", itens: [
       { href: `${base}/seguidores`, label: "Seguidores", icon: "chart" },
@@ -57,7 +58,7 @@ export default function Sidebar({
             {g.itens.map((i) => (
               <Link key={i.href} href={i.href} aria-current={ativo(i.href) ? "page" : undefined}>
                 <Icon n={i.icon} />{i.label}
-                {i.badge ? <span className="badge" title="Peças aguardando aprovação">{i.badge}</span> : null}
+                {i.badge ? <span className="badge" title={i.href.endsWith("/ajustes") ? "Ajustes pendentes" : "Peças aguardando aprovação"}>{i.badge}</span> : null}
               </Link>
             ))}
           </div>

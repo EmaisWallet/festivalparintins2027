@@ -11,6 +11,7 @@ import { COOKIE, lerToken, loginLigado } from "./sessao";
 import type { Store, Workspace, Usuario } from "./types";
 import { semData } from "./agenda";
 import { FOCO, noFoco } from "@/data/foco";
+import { AJUSTES_APLICADOS } from "@/data/ajustes";
 
 // Camada de dados.
 // - Com DATABASE_URL (ou POSTGRES_URL, que a Vercel cria ao ligar um banco Neon/Supabase),
@@ -81,6 +82,13 @@ function mesclarSeed(store: Store): Store {
       p.status = "congelada";
       delete p.dataSugerida;
       p.historico.push({ em: FOCO.em, por: "Agente de conteúdo", acao: "Congelada", nota: FOCO.nota });
+    }
+    // Ajustes do Alexis aplicados por código: liga a mudança ao pedido, uma vez só.
+    for (const a of AJUSTES_APLICADOS) {
+      const p = w.pecas.find((x) => x.id === a.pecaId);
+      if (!p || !p.historico.some((h) => h.acao === "Ajuste pedido" && h.em === a.ref)) continue;
+      if (p.historico.some((h) => h.acao === "Ajuste aplicado" && h.ref === a.ref)) continue;
+      p.historico.push({ em: a.em, por: a.por, acao: "Ajuste aplicado", ref: a.ref, interpretacao: a.interpretacao, nota: a.versao });
     }
     w.pautas = w.pautas.filter((x) => !PAUTAS_SUBSTITUIDAS.includes(x.id) && !PAUTAS_SUBSTITUIDAS_V4.includes(x.id));
     for (const pa of s.pautas) {
