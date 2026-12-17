@@ -11,7 +11,7 @@ export async function middleware(req: NextRequest) {
   // Entradas que não dependem do login (cada uma confere a própria assinatura):
   // retorno do Instagram (estado assinado), fila de publicação (CRON_SECRET) e
   // imagem que a Meta baixa para publicar (link assinado e temporário) e leitura dos ajustes (AJUSTES_API_KEY).
-  if (pathname === "/api/instagram/retorno" || pathname === "/api/publicar/tick" || pathname === "/api/ajustes") return NextResponse.next();
+  if (pathname === "/api/instagram/retorno" || pathname === "/api/publicar/tick" || pathname === "/api/ajustes" || pathname === "/api/pecas") return NextResponse.next();
   if (pathname.startsWith("/midia/") && (await midiaLiberada(pathname, req.nextUrl.searchParams.get("exp"), req.nextUrl.searchParams.get("sig"))))
     return NextResponse.next();
   if (await lerToken(req.cookies.get(COOKIE)?.value)) return NextResponse.next();
