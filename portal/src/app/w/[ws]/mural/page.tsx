@@ -4,6 +4,7 @@ import { getWorkspace } from "@/lib/store";
 import { guardada, porPrioridade } from "@/lib/agenda";
 import { STATUS_PECA, FORMATO, data, num } from "@/lib/format";
 import type { Peca } from "@/lib/types";
+import { repeteCom } from "@/lib/repetidas";
 
 export const metadata = { title: "Mural" };
 type SP = Promise<Record<string, string | undefined>>;
@@ -33,10 +34,7 @@ export default async function Mural({ params, searchParams }: { params: Promise<
     .filter((p) => (!filtros.leva || p.leva === filtros.leva) && (!filtros.mes || p.dataSugerida?.startsWith(filtros.mes)) && (!filtros.status || p.status === filtros.status))
     .sort((a, b) => porPrioridade(a, b) || (b.dataSugerida ?? "").localeCompare(a.dataSugerida ?? ""));
 
-  // Foto de origem usada em mais de uma arte.
-  const usoFoto = new Map<string, Peca[]>();
-  for (const p of ws.pecas.filter((x) => !guardada(x))) for (const f of new Set(p.fotosBase ?? [])) usoFoto.set(f, [...(usoFoto.get(f) ?? []), p]);
-  const repetidas = (p: Peca) => [...new Set((p.fotosBase ?? []).flatMap((f) => (usoFoto.get(f) ?? []).filter((x) => x.id !== p.id)))];
+  const repetidas = (p: Peca) => repeteCom(p, ws.pecas).map((id) => ws.pecas.find((x) => x.id === id)!).filter(Boolean);
 
   const comTempo = lista.filter((p) => p.producao?.minutos !== undefined);
   const comTokens = lista.filter((p) => p.producao?.tokens !== undefined);

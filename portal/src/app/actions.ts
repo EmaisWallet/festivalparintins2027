@@ -398,3 +398,19 @@ export async function reabrirAjuste(fd: FormData) {
   });
   revalidatePath(`/w/${slug}`, "layout");
 }
+
+// Pauta aprovada: entra na fila do agente de conteúdo, que produz a arte e manda a peça para aprovação.
+export async function aprovarPauta(fd: FormData) {
+  await exigirSessao();
+  const slug = s(fd.get("ws")), id = s(fd.get("id")), desfazer = s(fd.get("desfazer")) === "1";
+  const ws = await getWorkspace(slug);
+  const u = await currentUser(ws);
+  if (!podeAprovar(u)) return;
+  await updateWorkspace(slug, (w) => {
+    const pa = w.pautas.find((x) => x.id === id);
+    if (!pa || pa.pecaId) return;
+    if (desfazer) { delete pa.aprovadaEm; delete pa.aprovadaPor; }
+    else { pa.aprovadaEm = new Date().toISOString(); pa.aprovadaPor = u.nome; }
+  });
+  revalidatePath(`/w/${slug}`, "layout");
+}

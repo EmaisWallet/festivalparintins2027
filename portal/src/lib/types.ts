@@ -120,6 +120,9 @@ export interface Pauta {
   pilar?: string;
   pecaId?: string;
   origem: string;
+  // Pauta aprovada: o agente de conteúdo produz a arte na próxima rodada e manda a peça para aprovação.
+  aprovadaEm?: string;
+  aprovadaPor?: string;
 }
 
 export interface Referencia {

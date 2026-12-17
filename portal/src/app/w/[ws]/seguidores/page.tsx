@@ -3,6 +3,7 @@ import LineChart from "@/components/LineChart";
 import { getWorkspace, currentUser, podeEditar } from "@/lib/store";
 import { registrarMedicao } from "@/app/actions";
 import { compacto, data, num, REDE } from "@/lib/format";
+import Enviar from "@/components/Enviar";
 
 export const metadata = { title: "Seguidores" };
 const STATUS = { ativo: "Ativo", proposto: "Proposto", "a-criar": "A criar" } as const;
@@ -63,7 +64,7 @@ export default async function Seguidores({ params }: { params: Promise<{ ws: str
                     <div><label className="f">Data</label><input type="date" name="data" defaultValue={hoje} required /></div>
                     <div><label className="f">Seguidores</label><input type="number" name="seguidores" min={1} required /></div>
                     <div><label className="f">Fonte</label><input type="text" name="fonte" placeholder="Ex.: print do perfil" /></div>
-                    <button className="btn pri">Salvar</button>
+                    <Enviar className="btn pri">Salvar</Enviar>
                   </form>
                 </details>
               ) : null}

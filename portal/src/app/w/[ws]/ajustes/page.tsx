@@ -5,6 +5,7 @@ import { getWorkspace, currentUser, ehAdmin } from "@/lib/store";
 import { ajustesDe, SITUACAO, type SituacaoAjuste } from "@/lib/ajustes";
 import { registrarAjusteAplicado, reabrirAjuste } from "@/app/actions";
 import { STATUS_PECA, REDE, dataHora } from "@/lib/format";
+import Enviar from "@/components/Enviar";
 
 export const metadata = { title: "Ajustes pedidos" };
 export const dynamic = "force-dynamic";
@@ -77,12 +78,12 @@ export default async function Ajustes({ params, searchParams }: { params: Promis
                 <textarea name="interpretacao" rows={2} maxLength={2000} defaultValue={a.interpretacao ?? ""} />
                 <label className="note" style={{ margin: 0 }}>O que mudou na peça (versão aplicada)</label>
                 <textarea name="versao" rows={4} maxLength={4000} required defaultValue={a.versao ?? a.mudancasDepois.map((m) => [m.acao, m.nota].filter(Boolean).join(": ")).join("\n")} />
-                <button className="btn pri sm" style={{ justifySelf: "start" }}>Salvar</button>
+                <Enviar className="btn pri sm" style={{ justifySelf: "start" }}>Salvar</Enviar>
               </form>
               {a.situacao === "aplicado" ? (
                 <form action={reabrirAjuste} style={{ marginTop: 8 }}>
                   <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={a.pecaId} /><input type="hidden" name="ref" value={a.pedidoEm} />
-                  <button className="btn sm">Voltar para pendente</button>
+                  <Enviar className="btn sm">Voltar para pendente</Enviar>
                 </form>
               ) : null}
             </details>

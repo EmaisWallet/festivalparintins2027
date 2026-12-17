@@ -9,19 +9,88 @@ const DIA = 86400000;
 
 const agoraBrasilia = () => new Date(Date.now() - 3 * 3600000);
 
+// Datas presas a pedido do Leonardo: o post de lançamento do site sai no sábado 19/12/2026.
+export const DATAS_FIXAS: Record<string, string> = { "l6-lancamento-site": "2026-12-19" };
+// Os posts aprovados pelo Alexis começam na semana de 21/12/2026 (o sábado 19/12 é do lançamento do site).
+export const INICIO_DA_FILA = "2026-12-21";
+
+const hojeBrasilia = () => agoraBrasilia().toISOString().slice(0, 10);
+// Primeiro dia que ainda serve: hoje, se faltam pelo menos 2 horas para as 19h; senão, amanhã.
+function primeiroDiaUtil() {
+  const agora = agoraBrasilia();
+  const d = Date.parse(`${agora.toISOString().slice(0, 10)}T12:00:00Z`) + (agora.getUTCHours() < 17 ? 0 : DIA);
+  return new Date(d).toISOString().slice(0, 10);
+}
+const ehDiaDePost = (iso: string) => DIAS_DE_POST.includes(new Date(`${iso}T12:00:00Z`).getUTCDay());
+
+function proximoDiaLivre(desde: string, ocupadas: Set<string>) {
+  let d = Date.parse(`${desde}T12:00:00Z`);
+  for (let i = 0; i < 400; i++, d += DIA) {
+    const iso = new Date(d).toISOString().slice(0, 10);
+    if (ehDiaDePost(iso) && !ocupadas.has(iso)) return iso;
+  }
+  return undefined;
+}
+
 export function proximaDataLivre(ws: Workspace, peca: Pick<Peca, "id" | "rede">) {
+  if (DATAS_FIXAS[peca.id] && DATAS_FIXAS[peca.id] >= primeiroDiaUtil()) return DATAS_FIXAS[peca.id];
   const ocupadas = new Set(
     ws.pecas.filter((p) => p.id !== peca.id && p.rede === peca.rede && OCUPA.has(p.status) && p.dataSugerida).map((p) => p.dataSugerida!),
   );
-  // Hoje ainda vale se faltam pelo menos 2 horas para as 19h; senão, a partir de amanhã.
-  const agora = agoraBrasilia();
-  let d = Date.parse(`${agora.toISOString().slice(0, 10)}T12:00:00Z`) + (agora.getUTCHours() < 17 ? 0 : DIA);
-  for (let i = 0; i < 400; i++, d += DIA) {
-    const dt = new Date(d);
-    const iso = dt.toISOString().slice(0, 10);
-    if (DIAS_DE_POST.includes(dt.getUTCDay()) && !ocupadas.has(iso)) return iso;
+  const desde = [primeiroDiaUtil(), INICIO_DA_FILA].sort().pop()!;
+  return proximoDiaLivre(desde, ocupadas);
+}
+
+// Revisão diária da agenda (roda sozinha toda vez que o Bastidor abre):
+// - peça aprovada com data que já passou (e não foi publicada) vai para a próxima data livre;
+// - duas peças no mesmo dia: a segunda vai para a próxima data livre;
+// - data fora de ter/qui/sáb ou antes do início da fila também é corrigida;
+// - agendada cuja hora passou sem publicar volta para "aprovada" e entra na próxima data livre.
+// A ordem entre as aprovadas é mantida (quem estava antes continua antes). Cada mudança fica no histórico.
+export function revisarAgenda(ws: Workspace) {
+  const hoje = primeiroDiaUtil();
+  const desde = [hoje, INICIO_DA_FILA].sort().pop()!;
+  const quando = `${hojeBrasilia()}T12:00:00Z`;
+  for (const rede of ["instagram", "linkedin"] as const) {
+    const daRede = ws.pecas.filter((p) => p.rede === rede);
+    for (const p of daRede) {
+      if (p.status === "agendada" && p.publicacao?.estado !== "publicando" && p.publicacao?.estado !== "publicada" && p.agendadaPara && Date.parse(p.agendadaPara) < Date.now()) {
+        p.status = "aprovada";
+        delete p.agendadaPara;
+        p.historico.push({ em: quando, por: "Revisão diária", acao: "Agendamento vencido", nota: "A hora passou sem publicar. Voltou para a fila de aprovadas." });
+      }
+    }
+    // Ocupadas por quem não muda: publicadas e agendadas.
+    const ocupadas = new Set(daRede.filter((p) => p.status === "publicada" || p.status === "agendada").map((p) => p.publicacao?.em?.slice(0, 10) ?? p.dataSugerida).filter(Boolean) as string[]);
+    const aprovadas = daRede.filter((p) => p.status === "aprovada");
+    // Datas fixas primeiro.
+    for (const p of aprovadas) {
+      const fixa = DATAS_FIXAS[p.id];
+      if (fixa && fixa >= hoje) {
+        if (p.dataSugerida !== fixa) mover(p, fixa, quando);
+        ocupadas.add(fixa);
+      }
+    }
+    const fila = aprovadas
+      .filter((p) => !(DATAS_FIXAS[p.id] && DATAS_FIXAS[p.id] >= hoje))
+      .sort((a, b) => (a.dataSugerida ?? "9999").localeCompare(b.dataSugerida ?? "9999"));
+    for (const p of fila) {
+      const d = p.dataSugerida;
+      if (d && d >= desde && ehDiaDePost(d) && !ocupadas.has(d)) { ocupadas.add(d); continue; }
+      const nova = proximoDiaLivre(desde, ocupadas);
+      if (!nova) continue;
+      mover(p, nova, quando);
+      ocupadas.add(nova);
+    }
   }
-  return undefined;
+}
+
+function mover(p: Peca, nova: string, em: string) {
+  const antes = p.dataSugerida;
+  p.dataSugerida = nova;
+  p.horario = HORARIO_PADRAO;
+  const f = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+  p.historico.push({ em, por: "Revisão diária", acao: "Data revista", nota: antes ? `De ${f(antes)} para ${f(nova)}, às 19h.` : `Entra em ${f(nova)}, às 19h.` });
 }
 
 // Peça ainda sem decisão não tem data (a data só existe depois da aprovação).

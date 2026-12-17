@@ -9,7 +9,8 @@ import { PAUTAS_SUBSTITUIDAS, PECAS_REMOVIDAS, REFEITAS_V3 } from "@/data/pecas-
 import { LEVAS_ARQUIVADAS, ARQUIVAMENTO, PAUTAS_SUBSTITUIDAS_V4, CORRIGIDAS_CHECAGEM } from "@/data/pecas-v4";
 import { COOKIE, lerToken, loginLigado } from "./sessao";
 import type { Store, Workspace, Usuario } from "./types";
-import { semData } from "./agenda";
+import { semData, revisarAgenda } from "./agenda";
+import { TROCAS_DE_FOTO } from "@/data/revisao";
 import { FOCO, noFoco } from "@/data/foco";
 import { AJUSTES_APLICADOS } from "@/data/ajustes";
 import { LANCAMENTO_REFEITA, LEGENDA_ALEXIS } from "@/data/pecas-lancamento";
@@ -123,6 +124,13 @@ function mesclarSeed(store: Store): Store {
       if (p.historico.some((h) => h.acao === "Ajuste aplicado" && h.ref === a.ref)) continue;
       p.historico.push({ em: a.em, por: a.por, acao: "Ajuste aplicado", ref: a.ref, interpretacao: a.interpretacao, nota: a.versao });
     }
+    // Fotos repetidas trocadas na revisão (uma vez só por troca; publicada não muda).
+    for (const t of TROCAS_DE_FOTO) {
+      const p = w.pecas.find((x) => x.id === t.id);
+      if (!p || p.status === "publicada" || p.historico.some((h) => h.acao === "Fotos trocadas" && h.em === t.em)) continue;
+      p.arquivos = structuredClone(t.arquivos); p.fotosBase = t.fotosBase; p.creditos = t.creditos;
+      p.historico.push({ em: t.em, por: "Revisão diária", acao: "Fotos trocadas", nota: t.nota });
+    }
     w.pautas = w.pautas.filter((x) => !PAUTAS_SUBSTITUIDAS.includes(x.id) && !PAUTAS_SUBSTITUIDAS_V4.includes(x.id));
     for (const pa of s.pautas) {
       const atual = w.pautas.find((x) => x.id === pa.id);
@@ -132,7 +140,7 @@ function mesclarSeed(store: Store): Store {
     }
     for (const u of s.usuarios) if (!w.usuarios.some((x) => x.id === u.id)) w.usuarios.push(structuredClone(u));
   }
-  for (const w of store.workspaces) aplicarDominio(w);
+  for (const w of store.workspaces) { aplicarDominio(w); revisarAgenda(w); }
   return store;
 }
 

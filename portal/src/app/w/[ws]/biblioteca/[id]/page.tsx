@@ -9,6 +9,7 @@ import { contaPublicadora, COLLAB_PADRAO } from "@/lib/publicador";
 import PublicarAgora from "./PublicarAgora";
 import { loginLigado } from "@/lib/sessao";
 import { STATUS_PECA, REDE, data, dataHora, diaSemana, collabDe, num } from "@/lib/format";
+import Enviar from "@/components/Enviar";
 
 export const maxDuration = 60; // "Publicar agora" espera o Instagram processar a mídia
 
@@ -72,7 +73,7 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
               {podeEditar(u) ? (
                 <form action={congelarPeca} style={{ marginTop: 10 }}>
                   <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="congelar" value="0" />
-                  <button className="btn sm">Descongelar e mandar para aprovação</button>
+                  <Enviar className="btn sm">Descongelar e mandar para aprovação</Enviar>
                 </form>
               ) : null}
             </div>
@@ -92,7 +93,7 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
                     <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} />
                     <textarea name="legenda" required defaultValue={legendaDoAjuste} rows={14} maxLength={2200} />
                     <p className="note" style={{ margin: 0 }}>Revise antes de salvar (ortografia, datas, fontes). A peça volta para aprovação.</p>
-                    <button className="btn pri sm" style={{ justifySelf: "start" }}>Salvar legenda e mandar para aprovação</button>
+                    <Enviar className="btn pri sm" style={{ justifySelf: "start" }}>Salvar legenda e mandar para aprovação</Enviar>
                   </form>
                 </details>
               ) : null}
@@ -118,7 +119,7 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
                 <form action={editarLegenda} style={{ display: "grid", gap: 8, marginTop: 10 }}>
                   <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} />
                   <textarea name="legenda" required defaultValue={p.legenda} rows={10} maxLength={2200} />
-                  <button className="btn pri sm" style={{ justifySelf: "start" }}>{p.status === "rascunho" ? "Salvar legenda" : "Salvar e mandar para aprovação"}</button>
+                  <Enviar className="btn pri sm" style={{ justifySelf: "start" }}>{p.status === "rascunho" ? "Salvar legenda" : "Salvar e mandar para aprovação"}</Enviar>
                 </form>
               </details>
             ) : null}
@@ -130,14 +131,14 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
               <div className="decide">
                 <form action={decidirPeca}>
                   <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="acao" value="aprovada" />
-                  <button className="btn ok">Aprovar</button>
+                  <Enviar className="btn ok" ok="Aprovado ✓" enviando="Aprovando…">Aprovar</Enviar>
                 </form>
                 <details className="adj" style={{ flex: "1 1 260px" }}>
                   <summary className="btn">Pedir ajuste</summary>
                   <form action={decidirPeca} style={{ marginTop: 10, display: "grid", gap: 8 }}>
                     <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="acao" value="ajustes" />
                     <textarea name="nota" required rows={5} placeholder="Ex.: trocar a foto da lâmina 3, encurtar a legenda. Se preferir, cole aqui a legenda inteira já reescrita." />
-                    <button className="btn pri" style={{ justifySelf: "start" }}>Enviar ajuste</button>
+                    <Enviar className="btn pri" style={{ justifySelf: "start" }} ok="Ajuste enviado ✓" enviando="Enviando…">Enviar ajuste</Enviar>
                   </form>
                 </details>
               </div>
@@ -162,10 +163,10 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
                       <form action={agendarPeca} style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
                         <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} />
                         <input type="datetime-local" name="quando" required defaultValue={sugestao} className="campo" style={{ width: "auto" }} aria-label="Data e hora (Brasília)" />
-                        <button className="btn pri sm">{p.status === "agendada" ? "Mudar horário" : "Agendar"}</button>
+                        <Enviar className="btn pri sm">{p.status === "agendada" ? "Mudar horário" : "Agendar"}</Enviar>
                       </form>
                       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                        {p.status === "agendada" ? <form action={desagendarPeca}><input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} /><button className="btn sm">Cancelar agendamento</button></form> : null}
+                        {p.status === "agendada" ? <form action={desagendarPeca}><input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} /><Enviar className="btn sm">Cancelar agendamento</Enviar></form> : null}
                         {ehAdmin(u) ? <PublicarAgora ws={slug} id={p.id} conta={conta.username} /> : null}
                       </div>
                     </div>
@@ -182,7 +183,7 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
                       <form action={marcarPublicada} style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
                         <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} />
                         <input type="url" name="link" placeholder="Link do post (opcional)" className="campo" style={{ flex: "1 1 220px" }} />
-                        <button className="btn pri sm">Marcar como publicada</button>
+                        <Enviar className="btn pri sm">Marcar como publicada</Enviar>
                       </form>
                     </div>
                   ) : null}
@@ -224,7 +225,7 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
                   <label className="note">Tempo (min)<input type="number" name="minutos" min="0" step="0.5" /></label>
                   <label className="note">Ferramenta<input type="text" name="ferramenta" placeholder="ex.: gerador próprio" /></label>
                   <label className="note">Como foi medido<input type="text" name="fonte" placeholder="ex.: relógio do gerador" /></label>
-                  <button className="btn pri sm" style={{ justifySelf: "start" }}>Salvar</button>
+                  <Enviar className="btn pri sm" style={{ justifySelf: "start" }}>Salvar</Enviar>
                 </form>
                 <p className="note" style={{ marginTop: 8 }}>Só números medidos. Campo em branco continua “—”.</p>
               </details>
