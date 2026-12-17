@@ -1,8 +1,9 @@
 import Link from "next/link";
 import Head from "@/components/Head";
-import { getWorkspace, currentUser, podeEditar } from "@/lib/store";
-import { novaPauta } from "@/app/actions";
+import { getWorkspace, currentUser, podeEditar, podeAprovar } from "@/lib/store";
+import { novaPauta, aprovarPauta } from "@/app/actions";
 import { data, REDE } from "@/lib/format";
+import Enviar from "@/components/Enviar";
 
 export const metadata = { title: "Criação" };
 
@@ -52,6 +53,7 @@ export default async function Criacao({ params }: { params: Promise<{ ws: string
       <div className="grid g3 section">
         <div className="card span2">
           <div className="card-head"><h2>Pautas na fila</h2><span className="note">{backlog.length} sem peça ainda</span></div>
+          <p className="sub">Aprove a pauta e o agente de conteúdo produz a arte na rodada diária. A peça pronta aparece na Aprovação.</p>
           <table className="t">
             <tbody>
               {backlog.map((p) => (
@@ -59,7 +61,16 @@ export default async function Criacao({ params }: { params: Promise<{ ws: string
                   <td style={{ width: 90 }} className="muted">{p.data ? data(p.data) : "sem data"}</td>
                   <td><b style={{ fontWeight: 600 }}>{p.titulo}</b>{p.pilar ? <div className="note">{p.pilar}</div> : null}</td>
                   <td style={{ width: 100 }}><span className={`tag ${p.rede}`}>{REDE[p.rede]}</span></td>
-                  <td style={{ width: 120 }}><button className="btn sm" disabled title="Liga quando o agente rodar dentro do portal">Gerar peça</button></td>
+                  <td style={{ width: 190, textAlign: "right" }}>
+                    {p.aprovadaEm ? (
+                      <span className="pill ok" title={`Aprovada por ${p.aprovadaPor ?? "—"}. O agente de conteúdo produz a arte na próxima rodada diária e manda a peça para a Aprovação.`}>Pauta aprovada</span>
+                    ) : podeAprovar(u) ? (
+                      <form action={aprovarPauta}>
+                        <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} />
+                        <Enviar className="btn ok sm" ok="Aprovada ✓" enviando="Aprovando…">Aprovar pauta</Enviar>
+                      </form>
+                    ) : <span className="note">Aguardando aprovação</span>}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -80,7 +91,7 @@ export default async function Criacao({ params }: { params: Promise<{ ws: string
                 <option value="">—</option>
                 {["O olhar do Francês", "Por dentro da experiência", "Quem viveu", "Cultura dos eventos", "Chamada", "Experiência como resultado", "Casos e relatórios pós-evento", "Opinião do Alexis", "Mercado de eventos", "Bastidor profissional"].map((p) => <option key={p}>{p}</option>)}
               </select></div>
-              <button className="btn pri">Adicionar pauta</button>
+              <Enviar className="btn pri">Adicionar pauta</Enviar>
             </form>
           ) : <p className="note">Seu papel só permite leitura.</p>}
         </div>

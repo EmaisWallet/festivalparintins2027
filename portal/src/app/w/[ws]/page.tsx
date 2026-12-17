@@ -5,6 +5,7 @@ import Tile from "@/components/Tile";
 import { getWorkspace } from "@/lib/store";
 import { alternarPendencia } from "@/app/actions";
 import { compacto, data, dataHora, diaSemana, REDE } from "@/lib/format";
+import Enviar from "@/components/Enviar";
 
 export const metadata = { title: "Visão geral" };
 
@@ -90,7 +91,7 @@ export default async function Overview({ params }: { params: Promise<{ ws: strin
               <li key={i}>
                 <form action={alternarPendencia}>
                   <input type="hidden" name="ws" value={slug} /><input type="hidden" name="i" value={i} />
-                  <button className="btn sm" style={{ width: 28, minWidth: 28, height: 28, minHeight: 28, padding: 0, flex: "none" }} aria-label={p.feito ? "Marcar como pendente" : "Marcar como feito"}>{p.feito ? "✓" : ""}</button>
+                  <Enviar className="btn sm" style={{ width: 28, minWidth: 28, height: 28, minHeight: 28, padding: 0, flex: "none" }} aria-label={p.feito ? "Marcar como pendente" : "Marcar como feito"}>{p.feito ? "✓" : ""}</Enviar>
                 </form>
                 <div style={{ textDecoration: p.feito ? "line-through" : undefined, color: p.feito ? "var(--mudo)" : undefined }}>
                   {p.texto}<div className="note">{p.dono}</div>

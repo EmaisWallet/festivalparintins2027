@@ -5,6 +5,7 @@ import { getWorkspace, currentUser, podeAprovar } from "@/lib/store";
 import { decidirPeca } from "@/app/actions";
 import { porPrioridade } from "@/lib/agenda";
 import { data, dataHora, diaSemana, collabDe } from "@/lib/format";
+import Enviar from "@/components/Enviar";
 
 export const metadata = { title: "Aprovação" };
 
@@ -63,14 +64,14 @@ export default async function Aprovacao({ params, searchParams }: { params: Prom
               <div style={{ display: "grid", gap: 10, marginTop: 18 }}>
                 <form action={decidirPeca}>
                   <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="acao" value="aprovada" />
-                  <button className="btn ok aprova-btn">Aprovar</button>
+                  <Enviar className="btn ok aprova-btn" ok="Aprovado ✓" enviando="Aprovando…">Aprovar</Enviar>
                 </form>
                 <details className="adj">
                   <summary className="btn aprova-btn">Pedir ajuste</summary>
                   <form action={decidirPeca} style={{ marginTop: 10, display: "grid", gap: 8 }}>
                     <input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="acao" value="ajustes" />
                     <textarea name="nota" required rows={5} placeholder="O que mudar? Pode escrever do seu jeito ou colar a legenda inteira já reescrita." />
-                    <button className="btn pri" style={{ justifySelf: "start" }}>Enviar ajuste</button>
+                    <Enviar className="btn pri" style={{ justifySelf: "start" }} ok="Ajuste enviado ✓" enviando="Enviando…">Enviar ajuste</Enviar>
                   </form>
                 </details>
                 <p className="note" style={{ margin: 0 }}>Ao aprovar, a peça entra sozinha na próxima data livre (terça, quinta ou sábado, às 19h).</p>

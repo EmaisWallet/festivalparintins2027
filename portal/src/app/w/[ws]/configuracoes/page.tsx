@@ -7,6 +7,7 @@ import { loginLigado } from "@/lib/sessao";
 import { dataHora } from "@/lib/format";
 import Acesso from "./Acesso";
 import { REDE } from "@/lib/format";
+import Enviar from "@/components/Enviar";
 
 export const metadata = { title: "Configurações" };
 const PAPEL = { admin: "Admin: tudo, inclusive usuários e verba", aprovador: "Aprovador: aprova ou pede ajuste nas peças", colaborador: "Colaborador: cria pautas e registra dados", leitor: "Leitor: só vê" } as const;
@@ -55,7 +56,7 @@ export default async function Config({ params, searchParams }: { params: Promise
                   <div className="note">{x.login && x.senhaHash ? <>Acesso: <code>{x.login}</code>{x.acessoCriadoEm ? `, senha criada em ${dataHora(x.acessoCriadoEm)}` : ""}</> : "Sem acesso próprio"}</div>
                 </div>
                 {local ? (x.id === u.id ? <span className="pill ok">Usando agora</span> : (
-                  <form action={trocarUsuario}><input type="hidden" name="id" value={x.id} /><button className="btn sm">Usar como</button></form>
+                  <form action={trocarUsuario}><input type="hidden" name="id" value={x.id} /><Enviar className="btn sm">Usar como</Enviar></form>
                 )) : admin && x.id !== u.id ? (
                   <div style={{ display: "grid", gap: 8, flex: "1 1 100%", paddingLeft: 46 }}>
                     <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -64,10 +65,10 @@ export default async function Config({ params, searchParams }: { params: Promise
                         <select name="papel" defaultValue={x.papel} style={{ width: "auto", padding: "4px 8px" }} aria-label={`Papel de ${x.nome}`}>
                           {Object.keys(PAPEL).map((k) => <option key={k} value={k}>{k}</option>)}
                         </select>
-                        <button className="btn sm">Salvar papel</button>
+                        <Enviar className="btn sm">Salvar papel</Enviar>
                       </form>
                       {x.login && x.senhaHash ? (
-                        <form action={removerAcesso}><input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={x.id} /><button className="btn sm">Remover acesso</button></form>
+                        <form action={removerAcesso}><input type="hidden" name="ws" value={slug} /><input type="hidden" name="id" value={x.id} /><Enviar className="btn sm">Remover acesso</Enviar></form>
                       ) : null}
                     </div>
                     <Acesso ws={slug} id={x.id} login={x.senhaHash ? x.login : undefined} />
@@ -84,7 +85,7 @@ export default async function Config({ params, searchParams }: { params: Promise
                 <input type="text" name="nome" required placeholder="Nome" />
                 <input type="text" name="funcao" placeholder="Função (ex.: Marketing do cliente)" />
                 <select name="papel" defaultValue="leitor">{Object.entries(PAPEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-                <button className="btn pri sm" style={{ justifySelf: "start" }}>Adicionar</button>
+                <Enviar className="btn pri sm" style={{ justifySelf: "start" }}>Adicionar</Enviar>
               </form>
             </details>
           ) : null}
@@ -118,8 +119,8 @@ export default async function Config({ params, searchParams }: { params: Promise
                   </div>
                   {admin ? (
                     <div style={{ display: "flex", gap: 6 }}>
-                      {!c.publicadora ? <form action={definirPublicadora}><input type="hidden" name="ws" value={slug} /><input type="hidden" name="ig" value={c.igUserId} /><button className="btn sm">Publicar por esta</button></form> : null}
-                      <form action={desconectarInstagram}><input type="hidden" name="ws" value={slug} /><input type="hidden" name="ig" value={c.igUserId} /><button className="btn sm">Desconectar</button></form>
+                      {!c.publicadora ? <form action={definirPublicadora}><input type="hidden" name="ws" value={slug} /><input type="hidden" name="ig" value={c.igUserId} /><Enviar className="btn sm">Publicar por esta</Enviar></form> : null}
+                      <form action={desconectarInstagram}><input type="hidden" name="ws" value={slug} /><input type="hidden" name="ig" value={c.igUserId} /><Enviar className="btn sm">Desconectar</Enviar></form>
                     </div>
                   ) : null}
                 </li>
@@ -131,7 +132,7 @@ export default async function Config({ params, searchParams }: { params: Promise
               {integracaoConfigurada()
                 ? <a className="btn pri sm" href={`/api/instagram/conectar?ws=${slug}`}>Conectar conta do Instagram</a>
                 : <span className="note">Para ligar: criar o app na Meta e pôr INSTAGRAM_APP_ID e INSTAGRAM_APP_SECRET na Vercel. Endereço de retorno: <code>{urlRetorno()}</code></span>}
-              {contas.length ? <form action={sincronizarInstagram}><input type="hidden" name="ws" value={slug} /><button className="btn sm">Atualizar métricas agora</button></form> : null}
+              {contas.length ? <form action={sincronizarInstagram}><input type="hidden" name="ws" value={slug} /><Enviar className="btn sm">Atualizar métricas agora</Enviar></form> : null}
             </div>
           ) : null}
           <p className="note" style={{ marginTop: 10 }}>Conecte as duas contas: @experiencesdofrances publica as peças; @alexisdevaulx entra para os seguidores dele aparecerem aqui. O convite de collab chega no app do Alexis e ele aceita por lá. Reels ainda saem à mão.</p>
