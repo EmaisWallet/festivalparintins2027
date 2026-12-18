@@ -135,7 +135,8 @@ function mesclarSeed(store: Store): Store {
     for (const [id] of Object.entries(LAYOUT_PADRAO.familia)) {
       const p = w.pecas.find((x) => x.id === id);
       if (!p || p.status === "publicada" || p.historico.some((h) => h.acao === "Layout padronizado" && h.em === LAYOUT_PADRAO.em)) continue;
-      p.arquivos = p.arquivos.map((a) => a.tipo === "imagem" ? { ...a, src: `${a.src.split("?")[0]}?v=${LAYOUT_PADRAO.versao}` } : a);
+      // Não rebaixa a versão de lâminas refeitas depois (ex.: ?v=20261218b), senão o navegador mostra a imagem antiga do cache.
+      p.arquivos = p.arquivos.map((a) => a.tipo === "imagem" && !((a.src.split("?v=")[1] || "") > LAYOUT_PADRAO.versao) ? { ...a, src: `${a.src.split("?")[0]}?v=${LAYOUT_PADRAO.versao}` } : a);
       p.historico.push({ em: LAYOUT_PADRAO.em, por: "Agente de conteúdo", acao: "Layout padronizado", nota: "Lâminas na mesma família do começo ao fim, para o feed alternar: foto inteira ou faixa branca embaixo. Texto e aprovação iguais." });
     }
     // Legendas do Alexis (pedido no painel de ajustes): aplica uma vez e devolve para a aprovação dele.
