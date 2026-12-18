@@ -10,7 +10,7 @@ import { LEVAS_ARQUIVADAS, ARQUIVAMENTO, PAUTAS_SUBSTITUIDAS_V4, CORRIGIDAS_CHEC
 import { COOKIE, lerToken, loginLigado } from "./sessao";
 import type { Store, Workspace, Usuario } from "./types";
 import { semData, revisarAgenda } from "./agenda";
-import { TROCAS_DE_FOTO } from "@/data/revisao";
+import { TROCAS_DE_FOTO, LAYOUT_PADRAO, LEGENDAS_DO_ALEXIS } from "@/data/revisao";
 import { FOCO, noFoco } from "@/data/foco";
 import { AJUSTES_APLICADOS } from "@/data/ajustes";
 import { LANCAMENTO_REFEITA, LEGENDA_ALEXIS } from "@/data/pecas-lancamento";
@@ -130,6 +130,23 @@ function mesclarSeed(store: Store): Store {
       if (!p || p.status === "publicada" || p.historico.some((h) => h.acao === "Fotos trocadas" && h.em === t.em)) continue;
       p.arquivos = structuredClone(t.arquivos); p.fotosBase = t.fotosBase; p.creditos = t.creditos;
       p.historico.push({ em: t.em, por: "Revisão diária", acao: "Fotos trocadas", nota: t.nota });
+    }
+    // Padrão do feed: lâminas refeitas na família da peça (só layout; status e texto ficam).
+    for (const [id] of Object.entries(LAYOUT_PADRAO.familia)) {
+      const p = w.pecas.find((x) => x.id === id);
+      if (!p || p.status === "publicada" || p.historico.some((h) => h.acao === "Layout padronizado" && h.em === LAYOUT_PADRAO.em)) continue;
+      p.arquivos = p.arquivos.map((a) => a.tipo === "imagem" ? { ...a, src: `${a.src.split("?")[0]}?v=${LAYOUT_PADRAO.versao}` } : a);
+      p.historico.push({ em: LAYOUT_PADRAO.em, por: "Agente de conteúdo", acao: "Layout padronizado", nota: "Lâminas na mesma família do começo ao fim, para o feed alternar: foto inteira ou faixa branca embaixo. Texto e aprovação iguais." });
+    }
+    // Legendas do Alexis (pedido no painel de ajustes): aplica uma vez e devolve para a aprovação dele.
+    for (const l of LEGENDAS_DO_ALEXIS) {
+      const p = w.pecas.find((x) => x.id === l.id);
+      if (!p || p.status === "publicada" || p.status === "agendada" || !p.historico.some((h) => h.acao === "Ajuste pedido" && h.em === l.ref)) continue;
+      if (p.historico.some((h) => h.acao === "Legenda do Alexis aplicada" && h.ref === l.ref)) continue;
+      p.legenda = l.legenda;
+      p.status = "em-aprovacao";
+      delete p.dataSugerida; delete p.agendadaPara;
+      p.historico.push({ em: l.em, por: "Agente de conteúdo", acao: "Legenda do Alexis aplicada", ref: l.ref, nota: "Texto do Alexis, só com revisão de português e formatação de legenda. Voltou para aprovação." });
     }
     w.pautas = w.pautas.filter((x) => !PAUTAS_SUBSTITUIDAS.includes(x.id) && !PAUTAS_SUBSTITUIDAS_V4.includes(x.id));
     for (const pa of s.pautas) {
