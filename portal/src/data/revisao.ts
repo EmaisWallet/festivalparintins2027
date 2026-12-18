@@ -28,6 +28,16 @@ export const TROCAS_DE_FOTO: Troca[] = [
     fotosBase: ["global/camiseta.jpg", "global/customizacao-1.jpg", "global/customizacao-2.jpg", "global/onibus.jpg", "global/celebrar.jpg", "global/fachada.jpg"],
     creditos: [],
   },
+  {
+    id: "c5-antes-da-avenida",
+    em: "2026-12-18T15:30:00Z",
+    nota: "Pedido do Leonardo: capa com o hotel à noite (Hilton Copacabana, foto livre do Commons, recortada sem os letreiros da época em que o prédio era Windsor Atlântica) e a lâmina \"Celebrar é Global\" com a foto inteira, sem cortar a frase. Agora são 6 lâminas. Legenda igual.",
+    arquivos: [1, 2, 3, 4, 5, 6].map((i) => ({ tipo: "imagem" as const, src: `/midia/pecas/v5/c5-antes-da-avenida-0${i}.jpg?v=20261218b`, rotulo: `Lâmina ${i}` })),
+    fotosBase: ["hilton-noite.jpg", "global/camiseta.jpg", "global/customizacao-1.jpg", "global/customizacao-2.jpg", "global/onibus.jpg", "global/celebrar.jpg", "global/fachada.jpg"],
+    creditos: [
+      { foto: "hilton-noite", autor: "Marinelson Almeida", licenca: "CC BY 2.0", link: W("Hotel_Windsor_de_frente_para_o_Altar._(9377133809).jpg") },
+    ],
+  },
 ];
 
 // Padrão do feed (Leonardo, 18/12/2026): cada post usa uma família só, do começo ao fim.
