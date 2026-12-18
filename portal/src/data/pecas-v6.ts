@@ -1,0 +1,49 @@
+import type { Peca } from "@/lib/types";
+
+// Leva "Carnaval diário": peças da rodada diária do agente de conteúdo (pedido do Leonardo, 17/12/2026).
+// Só Carnaval, fatos checados em 2+ fontes, fotos que não aparecem em nenhuma outra peça ativa.
+// Gerador: project-files/social/modelos-v4/biblioteca.js (peças m6-*). Todo post sai em collab com @alexisdevaulx.
+
+const CTA = "Fale com o Francês: (21) 98125-4099";
+const DATAS = "Desfiles de 2027: 7, 8 e 9 de fevereiro, e as Campeãs no dia 13.";
+const CREDITO_AB = { autor: "Agência Brasil (autor a confirmar)", licenca: "CC BY 3.0 BR", link: "https://commons.wikimedia.org/wiki/Category:Photographs_by_Ag%C3%AAncia_Brasil" };
+
+type Def = { id: string; titulo: string; pilar: string; em: string; arquivos: string[]; fotos: string[]; legenda: string; nota: string; fontes: string };
+
+const DEFS: Def[] = [
+  {
+    id: "m6-sapucai-jurados", titulo: "Sapucaí: nove quesitos, cada um com nota", pilar: "Curiosidade do evento", em: "2026-12-18T12:30:00Z",
+    arquivos: ["m6-sapucai-jurados"], fotos: ["r-bateria-laranja.jpg"],
+    legenda: `Na Sapucaí, cada escola é julgada em nove quesitos: bateria, samba-enredo, harmonia, evolução, enredo, alegorias e adereços, fantasias, comissão de frente e mestre-sala e porta-bandeira. No Carnaval de 2026, foram 54 jurados, seis para cada quesito.\n\nNo setor 9, com a Global Hospitality, o convidado vê de perto tudo o que está em julgamento.\n\n${DATAS} ${CTA}`,
+    nota: "Post único. Foto com o mestre de bateria à frente e os ritmistas atrás (várias pessoas). Números de 2026: as regras de 2027 ainda não saíram.",
+    fontes: "Agência Brasil (54 julgadores, seis por quesito, jul/2025); Band Jornalismo (nove quesitos e 54 jurados, fev/2026).",
+  },
+  {
+    id: "m6-sapucai-samba", titulo: "Sapucaí: o samba que conta o enredo", pilar: "Curiosidade do evento", em: "2026-12-18T12:30:00Z",
+    arquivos: ["m6-sapucai-samba"], fotos: ["r-ala-musicos.jpg"],
+    legenda: `Na Avenida, o samba-enredo conta a história que a escola escolheu para aquele Carnaval. O intérprete puxa do carro de som, a escola inteira canta junto, e o samba é um dos nove quesitos que valem nota.\n\nNo setor 9, com a Global Hospitality, a escola passa cantando a poucos metros.\n\n${DATAS} ${CTA}`,
+    nota: "Post único. Foto do intérprete com os músicos (várias pessoas).",
+    fontes: "Band Jornalismo (samba-enredo entre os nove quesitos, fev/2026); Billboard Brasil (intérpretes da Sapucaí); Wikipedia, Samba-enredo.",
+  },
+];
+
+export const PECAS_V6: Peca[] = DEFS.map((d) => ({
+  id: d.id,
+  titulo: d.titulo,
+  rede: "instagram",
+  formato: d.arquivos.length > 1 ? "carrossel" : "imagem",
+  formatoDetalhe: d.arquivos.length > 1 ? `Carrossel · ${d.arquivos.length} lâminas` : "Post único",
+  evento: "Sapucaí",
+  pilar: d.pilar,
+  leva: "v6",
+  status: "em-aprovacao",
+  horario: "19:00",
+  collab: ["@alexisdevaulx"],
+  legenda: d.legenda,
+  nota: `${d.nota} Fonte: ${d.fontes}`,
+  arquivos: d.arquivos.map((a, i) => ({ tipo: "imagem" as const, src: `/midia/pecas/v6/${a}.jpg`, rotulo: d.arquivos.length > 1 ? `Lâmina ${i + 1}` : "Post" })),
+  historico: [{ em: d.em, por: "Agente de conteúdo", acao: "Criada", nota: "Rodada diária: Carnaval, fatos em 2+ fontes, foto que não se repete." }],
+  metricas: null,
+  fotosBase: d.fotos,
+  creditos: d.fotos.map((f) => ({ foto: f.replace(/\.jpg$/, ""), ...CREDITO_AB })),
+}));
