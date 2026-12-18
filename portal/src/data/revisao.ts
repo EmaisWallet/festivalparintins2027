@@ -38,6 +38,14 @@ export const TROCAS_DE_FOTO: Troca[] = [
       { foto: "hilton-noite", autor: "Marinelson Almeida", licenca: "CC BY 2.0", link: W("Hotel_Windsor_de_frente_para_o_Altar._(9377133809).jpg") },
     ],
   },
+  {
+    id: "c5-antes-da-avenida",
+    em: "2026-12-18T16:00:00Z",
+    nota: "Capa trocada pela foto que o Leonardo mandou: fachada do Hilton Copacabana ao entardecer, com o letreiro do hotel. Resto do carrossel e legenda iguais.",
+    arquivos: [1, 2, 3, 4, 5, 6].map((i) => ({ tipo: "imagem" as const, src: `/midia/pecas/v5/c5-antes-da-avenida-0${i}.jpg?v=20261218c`, rotulo: `Lâmina ${i}` })),
+    fotosBase: ["hilton-fachada.jpg", "global/camiseta.jpg", "global/customizacao-1.jpg", "global/customizacao-2.jpg", "global/onibus.jpg", "global/celebrar.jpg", "global/fachada.jpg"],
+    creditos: [],
+  },
 ];
 
 // Padrão do feed (Leonardo, 18/12/2026): cada post usa uma família só, do começo ao fim.
