@@ -15,7 +15,7 @@ const DEFS: Def[] = [
   {
     id: "c5-antes-da-avenida", titulo: "Sapucaí: a noite começa antes da Avenida", pilar: "Hospitalidade",
     arquivos: ["c5-antes-da-avenida-01", "c5-antes-da-avenida-02", "c5-antes-da-avenida-03", "c5-antes-da-avenida-04", "c5-antes-da-avenida-05", "c5-antes-da-avenida-06"],
-    fotos: ["hilton-fachada.jpg", "global/camiseta.jpg", "global/customizacao-1.jpg", "global/customizacao-2.jpg", "global/onibus.jpg", "global/celebrar.jpg", "global/fachada.jpg"],
+    fotos: ["hilton-fachada.jpg", "global/camiseta.jpg", "global/customizacao-1.jpg", "global/customizacao-2.jpg", "global/onibus.jpg", "global/celebrar.jpg", "global/taca.jpg"],
     legenda: `Na Sapucaí, a noite começa antes da Avenida.\n\nO grupo faz o check-in num meeting point exclusivo, cada convidado customiza a própria camiseta e todo mundo segue junto, de transfer, até o camarote da Global Hospitality, no setor 9.\n\n${DATAS} ${CTA}`,
     nota: "A foto do ônibus é do Carnaval 2026 (está escrito no ônibus); a lâmina diz isso.",
     fontes: `${FONTE} Meeting point: check-in, camiseta customizada e transfer.`,
