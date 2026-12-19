@@ -55,6 +55,17 @@ export const TROCAS_DE_FOTO: Troca[] = [
     creditos: [],
     voltaParaAprovacao: true,
   },
+  {
+    id: "l6-lancamento-site",
+    em: "2026-12-19T20:30:00Z",
+    nota: "Pedido do Francês (via Leonardo, 19/12): capa com o globo, porque os eventos são pelo mundo. Globo desenhado a partir do mapa Natural Earth (domínio público), com Rio, São Paulo, Parintins e Mônaco marcados. Título e lâminas 2 a 6 iguais.",
+    arquivos: [
+      { tipo: "imagem" as const, src: "/midia/pecas/lancamento/l6-lancamento-site-v3-01.jpg", rotulo: "Lâmina 1" },
+      ...[2, 3, 4, 5, 6].map((i) => ({ tipo: "imagem" as const, src: `/midia/pecas/lancamento/l6-lancamento-site-v2-0${i}.jpg`, rotulo: `Lâmina ${i}` })),
+    ],
+    fotosBase: ["globo (mapa Natural Earth)", "gp-sao-paulo/pista.jpg", "festival/arena-2024.jpg", "monaco/port-hercule.jpg", "camarote/fogos-camarote.jpg", "global/bar-verde-2.jpg"],
+    creditos: [],
+  },
 ];
 
 // Padrão do feed (Leonardo, 18/12/2026): cada post usa uma família só, do começo ao fim.
