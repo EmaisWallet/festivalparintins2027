@@ -73,6 +73,10 @@ const imagemAbsoluta = new URL(base + imagem, Astro.site).href;
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descricao} />
     <meta property="og:image" content={imagemAbsoluta} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descricao} />
+    <meta name="twitter:image" content={imagemAbsoluta} />
     <meta property="og:locale" content="pt_BR" />
     <link rel="icon" type="image/png" href={base + '/media/marca/favicon.png'} />
     <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
