@@ -31,4 +31,8 @@ export const AJUSTES_APLICADOS: AjusteAplicado[] = [
   // O mesmo pedido chegou duas vezes (envio duplicado), com 0,4 s de diferença.
   { ...LEGENDA_ALEXIS_16_12, ref: "2026-12-16T18:33:00.059Z" },
   { ...LEGENDA_ALEXIS_16_12, ref: "2026-12-16T18:33:00.447Z" },
+  // Pedidos do Alexis de 18/12 à noite, aplicados em 19/12.
+  { pecaId: "m5-cozinha-de-chef", ref: "2026-12-18T22:19:10.701Z", em: "2026-12-19T12:00:00Z", por: "Agente de conteúdo", interpretacao: "Trocar a primeira linha da legenda por \"Sapucaí: arte culinária em todas as noites\" (ele achou que soa melhor).", versao: "Primeira linha trocada; resto da legenda igual. Voltou para a aprovação dele." },
+  { pecaId: "c5-bar-setor-9", ref: "2026-12-18T22:15:55.854Z", em: "2026-12-19T12:00:00Z", por: "Agente de conteúdo", interpretacao: "Faltou o \"e\" na primeira linha: \"Camarote corporativo Global Hospitality e o bar premium da Marquês de Sapucaí!\" (os dois-pontos saem).", versao: "Primeira linha com o \"e\" no lugar dos dois-pontos; resto igual. Voltou para a aprovação dele." },
+  { pecaId: "c5-antes-da-avenida", ref: "2026-12-18T22:11:33.222Z", em: "2026-12-19T12:00:00Z", por: "Agente de conteúdo", interpretacao: "Não gostou da última foto (fachada do camarote); pediu outra mais bonita. O resto está ok.", versao: "Última lâmina trocada pela taça do camarote Global Hospitality, foto que ainda não aparece em nenhuma outra peça. Voltou para a aprovação dele." },
 ];

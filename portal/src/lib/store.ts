@@ -129,6 +129,7 @@ function mesclarSeed(store: Store): Store {
       const p = w.pecas.find((x) => x.id === t.id);
       if (!p || p.status === "publicada" || p.historico.some((h) => h.acao === "Fotos trocadas" && h.em === t.em)) continue;
       p.arquivos = structuredClone(t.arquivos); p.fotosBase = t.fotosBase; p.creditos = t.creditos;
+      if (t.voltaParaAprovacao && p.status === "ajustes") { p.status = "em-aprovacao"; delete p.dataSugerida; delete p.agendadaPara; }
       p.historico.push({ em: t.em, por: "Revisão diária", acao: "Fotos trocadas", nota: t.nota });
     }
     // Padrão do feed: lâminas refeitas na família da peça (só layout; status e texto ficam).
