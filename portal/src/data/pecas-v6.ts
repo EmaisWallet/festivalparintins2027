@@ -25,6 +25,13 @@ const DEFS: Def[] = [
     nota: "Post único. Foto do intérprete com os músicos (várias pessoas).",
     fontes: "Band Jornalismo (samba-enredo entre os nove quesitos, fev/2026); Billboard Brasil (intérpretes da Sapucaí); Wikipedia, Samba-enredo.",
   },
+  {
+    id: "m6-sapucai-ordem", titulo: "Sapucaí 2027: quem desfila em cada noite", pilar: "Curiosidade do evento", em: "2026-12-21T12:00:00Z",
+    arquivos: ["m6-sapucai-ordem"], fotos: ["r-bateria.jpg"],
+    legenda: `O sorteio da Liesa já definiu a ordem do Carnaval de 2027 na Sapucaí. São doze escolas do Grupo Especial, quatro por noite.\n\nDomingo, 7 de fevereiro\n• União de Maricá\n• Beija-Flor\n• Paraíso do Tuiuti\n• Vila Isabel\n\nSegunda-feira, 8 de fevereiro\n• Mocidade\n• Unidos da Tijuca\n• Salgueiro\n• Imperatriz Leopoldinense\n\nTerça-feira, 9 de fevereiro\n• Portela\n• Viradouro\n• Grande Rio\n• Mangueira\n\nNo sábado, 13 de fevereiro, as seis melhores colocadas voltam à Avenida no Desfile das Campeãs.\n\nO Francês leva sua empresa ao setor 9 na noite escolhida, e a Global Hospitality recebe seus convidados com a escola do coração a poucos metros.\n\n${CTA}`,
+    nota: "Post único. Foto com o intérprete e a escola atrás (várias pessoas); o recorte deixa de fora a faixa da escola e o ano da foto (2015). Ordem do sorteio da Liesa de abril de 2026.",
+    fontes: "Diário do Rio (ordem dos desfiles 2027, quatro escolas por noite); IstoÉ Dinheiro (17/04/2026); Itatiaia (sorteio da Liesa); Correio da Manhã (03/12/2026: Campeãs em 13/02 com as seis melhores).",
+  },
 ];
 
 export const PECAS_V6: Peca[] = DEFS.map((d) => ({
