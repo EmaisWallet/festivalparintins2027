@@ -44,6 +44,7 @@ export function proximaDataLivre(ws: Workspace, peca: Pick<Peca, "id" | "rede">)
 // Revisão diária da agenda (roda sozinha toda vez que o Bastidor abre):
 // - peça aprovada com data que já passou (e não foi publicada) vai para a próxima data livre;
 // - duas peças no mesmo dia: a segunda vai para a próxima data livre;
+// - a fila não tem buracos: data que vagou é ocupada pela próxima aprovada;
 // - data fora de ter/qui/sáb ou antes do início da fila também é corrigida;
 // - agendada cuja hora passou sem publicar volta para "aprovada" e entra na próxima data livre.
 // A ordem entre as aprovadas é mantida (quem estava antes continua antes). Cada mudança fica no histórico.
@@ -74,12 +75,12 @@ export function revisarAgenda(ws: Workspace) {
     const fila = aprovadas
       .filter((p) => !(DATAS_FIXAS[p.id] && DATAS_FIXAS[p.id] >= hoje))
       .sort((a, b) => (a.dataSugerida ?? "9999").localeCompare(b.dataSugerida ?? "9999"));
+    // Fila sem buracos (Leonardo, 21/12/2026): cada aprovada fica com a primeira data livre, na ordem em que já estava.
+    // Assim, quando um post sai ou some da fila, os seguintes sobem e o calendário mostra a sequência real.
     for (const p of fila) {
-      const d = p.dataSugerida;
-      if (d && d >= desde && ehDiaDePost(d) && !ocupadas.has(d)) { ocupadas.add(d); continue; }
       const nova = proximoDiaLivre(desde, ocupadas);
       if (!nova) continue;
-      mover(p, nova, quando);
+      if (p.dataSugerida !== nova) mover(p, nova, quando);
       ocupadas.add(nova);
     }
   }

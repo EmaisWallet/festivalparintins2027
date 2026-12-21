@@ -14,6 +14,7 @@ import { TROCAS_DE_FOTO, LAYOUT_PADRAO, LEGENDAS_DO_ALEXIS } from "@/data/revisa
 import { FOCO, noFoco } from "@/data/foco";
 import { AJUSTES_APLICADOS } from "@/data/ajustes";
 import { LANCAMENTO_REFEITA, LEGENDA_ALEXIS } from "@/data/pecas-lancamento";
+import { PUBLICADAS_A_MAO } from "@/data/publicadas";
 
 // Camada de dados.
 // - Com DATABASE_URL (ou POSTGRES_URL, que a Vercel cria ao ligar um banco Neon/Supabase),
@@ -149,6 +150,21 @@ function mesclarSeed(store: Store): Store {
       p.status = "em-aprovacao";
       delete p.dataSugerida; delete p.agendadaPara;
       p.historico.push({ em: l.em, por: "Agente de conteúdo", acao: "Legenda do Alexis aplicada", ref: l.ref, nota: "Texto do Alexis, só com revisão de português e formatação de legenda. Voltou para aprovação." });
+    }
+    // Posts que foram ao ar à mão: marca uma vez como publicada (link, data, lâminas e legenda reais) e atualiza as métricas públicas.
+    for (const pub of PUBLICADAS_A_MAO) {
+      const p = w.pecas.find((x) => x.id === pub.id);
+      if (!p) continue;
+      if (p.status !== "publicada") {
+        p.status = "publicada";
+        delete p.agendadaPara;
+        p.dataSugerida = new Date(Date.parse(pub.em) - 3 * 3600000).toISOString().slice(0, 10);
+        p.publicacao = { estado: "publicada", conta: "à mão", link: pub.link, em: pub.em };
+        if (pub.legenda) p.legenda = pub.legenda;
+        if (pub.arquivos) { p.arquivos = pub.arquivos; p.formatoDetalhe = p.formato === "carrossel" ? `Carrossel · ${pub.arquivos.length} lâminas` : p.formatoDetalhe; }
+        p.historico.push({ em: pub.em, por: "Leonardo", acao: "Publicada à mão no Instagram", nota: `${pub.nota} ${pub.link}` });
+      }
+      if (!p.metricas?.em || p.metricas.em < (pub.metricas.em ?? "")) p.metricas = pub.metricas;
     }
     w.pautas = w.pautas.filter((x) => !PAUTAS_SUBSTITUIDAS.includes(x.id) && !PAUTAS_SUBSTITUIDAS_V4.includes(x.id));
     for (const pa of s.pautas) {

@@ -4,6 +4,7 @@ import { PECAS_V3, PAUTAS_V3, PAUTAS_SUBSTITUIDAS, PECAS_REMOVIDAS } from "./pec
 import { PECAS_V5 } from "./pecas-v5";
 import { PECAS_V6 } from "./pecas-v6";
 import { PECA_LANCAMENTO } from "./pecas-lancamento";
+import { PECA_REEL_GLOBAL } from "./publicadas";
 import { PECAS_V4, PAUTAS_V4, PAUTAS_SUBSTITUIDAS_V4, LEVAS_ARQUIVADAS, ARQUIVAMENTO } from "./pecas-v4";
 
 // Dados iniciais do workspace Experiences do Francês.
@@ -82,7 +83,7 @@ const pecasV1: Peca[] = [
 const arquivar = (p: Peca): Peca => (p.leva && LEVAS_ARQUIVADAS.includes(p.leva)
   ? { ...p, status: "arquivada", historico: [...p.historico, { em: ARQUIVAMENTO.em, por: "Agente de conteúdo", acao: "Arquivada", nota: ARQUIVAMENTO.nota }] }
   : p);
-const pecas: Peca[] = [PECA_LANCAMENTO, ...PECAS_V6, ...PECAS_V5, ...PECAS_V4, ...[...PECAS_V3, ...PECAS_V2, ...pecasV1.filter((p) => !PECAS_REMOVIDAS.includes(p.id)).map((p) => ({ ...p, leva: "v1" }))].map(arquivar)];
+const pecas: Peca[] = [PECA_REEL_GLOBAL, PECA_LANCAMENTO, ...PECAS_V6, ...PECAS_V5, ...PECAS_V4, ...[...PECAS_V3, ...PECAS_V2, ...pecasV1.filter((p) => !PECAS_REMOVIDAS.includes(p.id)).map((p) => ({ ...p, leva: "v1" }))].map(arquivar)];
 
 const pauta = (id: string, data: string, rede: "instagram" | "linkedin", titulo: string, pecaId?: string, pilar?: string) =>
   ({ id, data, rede, titulo, pecaId, pilar, origem: "Calendário proposto (rodada 2)" });
