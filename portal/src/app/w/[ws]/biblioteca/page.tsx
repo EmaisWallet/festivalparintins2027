@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Head from "@/components/Head";
 import { getWorkspace } from "@/lib/store";
-import { guardada, porPrioridade } from "@/lib/agenda";
+import { guardada, porPrioridade, FILA_EM_ESPERA } from "@/lib/agenda";
 import { repeteCom } from "@/lib/repetidas";
 import { capa } from "@/components/Tile";
 import { STATUS_PECA, data, diaSemana } from "@/lib/format";
@@ -57,6 +57,7 @@ export default async function Biblioteca({ params, searchParams }: { params: Pro
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={capa(p)} alt="" loading="lazy" />
         {p.status === "ajustes" ? <span className="quando">Ajuste pedido</span>
+          : p.status === "aprovada" && !d && FILA_EM_ESPERA.ativa ? <span className="quando">Em espera</span>
           : APROVADO.includes(p.status) && d ? <span className="quando">{diaSemana(d)} {data(d)}<small>{p.status === "publicada" ? "Publicada" : `${p.horario ?? "19:00"}${p.status === "agendada" ? " · agendada" : ""}`}</small></span>
           : guardadas ? <span className="quando">{STATUS_PECA[p.status]}</span> : null}
         {fmt(p) ? <span className="tipo">{fmt(p)}</span> : null}
@@ -100,7 +101,7 @@ export default async function Biblioteca({ params, searchParams }: { params: Pro
                   ))}
                 </div>
               </div>
-            )) : <p className="note">Nenhum post com data marcada.</p>}
+            )) : FILA_EM_ESPERA.ativa ? <p className="note"><b>Fila em espera.</b> {FILA_EM_ESPERA.motivo} Os aprovados ganham data quando a fila voltar a andar.</p> : <p className="note">Nenhum post com data marcada.</p>}
             <p className="note" style={{ marginTop: 14 }}>As datas são revistas todo dia: se um dia passa sem o post sair, ele vai para a próxima data livre.</p>
           </aside>
         </div>

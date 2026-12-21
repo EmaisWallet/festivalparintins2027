@@ -11,6 +11,14 @@ const agoraBrasilia = () => new Date(Date.now() - 3 * 3600000);
 
 // Datas presas a pedido do Leonardo: o post de lançamento do site sai no sábado 19/12/2026.
 export const DATAS_FIXAS: Record<string, string> = { "l6-lancamento-site": "2026-12-19" };
+// Fila em espera (Leonardo, 21/12/2026): nenhum post vai ao ar até o Alexis aprovar as versões com fotos dele
+// (a capa que mais rende é a do Alexis com outras pessoas). Enquanto ativa, as aprovadas ficam sem data e nada é agendado.
+// Para soltar a fila, troque ativa para false: as aprovadas voltam a ganhar a próxima data livre, na ordem.
+export const FILA_EM_ESPERA = {
+  ativa: true,
+  desde: "2026-12-21T21:30:00Z",
+  motivo: "Os próximos posts esperam o Alexis aprovar as versões com fotos dele.",
+};
 // Os posts aprovados pelo Alexis começam na semana de 21/12/2026 (o sábado 19/12 é do lançamento do site).
 export const INICIO_DA_FILA = "2026-12-21";
 
@@ -33,6 +41,7 @@ function proximoDiaLivre(desde: string, ocupadas: Set<string>) {
 }
 
 export function proximaDataLivre(ws: Workspace, peca: Pick<Peca, "id" | "rede">) {
+  if (FILA_EM_ESPERA.ativa) return undefined;
   if (DATAS_FIXAS[peca.id] && DATAS_FIXAS[peca.id] >= primeiroDiaUtil()) return DATAS_FIXAS[peca.id];
   const ocupadas = new Set(
     ws.pecas.filter((p) => p.id !== peca.id && p.rede === peca.rede && OCUPA.has(p.status) && p.dataSugerida).map((p) => p.dataSugerida!),
@@ -44,10 +53,25 @@ export function proximaDataLivre(ws: Workspace, peca: Pick<Peca, "id" | "rede">)
 // Revisão diária da agenda (roda sozinha toda vez que o Bastidor abre):
 // - peça aprovada com data que já passou (e não foi publicada) vai para a próxima data livre;
 // - duas peças no mesmo dia: a segunda vai para a próxima data livre;
+// - a fila não tem buracos: data que vagou é ocupada pela próxima aprovada;
 // - data fora de ter/qui/sáb ou antes do início da fila também é corrigida;
 // - agendada cuja hora passou sem publicar volta para "aprovada" e entra na próxima data livre.
 // A ordem entre as aprovadas é mantida (quem estava antes continua antes). Cada mudança fica no histórico.
 export function revisarAgenda(ws: Workspace) {
+  if (FILA_EM_ESPERA.ativa) {
+    for (const p of ws.pecas) {
+      if (p.status !== "aprovada" && p.status !== "agendada") continue;
+      if (p.publicacao?.estado === "publicando" || p.publicacao?.estado === "publicada") continue;
+      const tinha = p.dataSugerida ?? p.agendadaPara?.slice(0, 10);
+      if (p.status === "agendada") p.status = "aprovada";
+      delete p.agendadaPara;
+      delete p.dataSugerida;
+      if (tinha && !p.historico.some((h) => h.acao === "Fila em espera" && h.em === FILA_EM_ESPERA.desde)) {
+        p.historico.push({ em: FILA_EM_ESPERA.desde, por: "Leonardo", acao: "Fila em espera", nota: `${FILA_EM_ESPERA.motivo} Estava para ${tinha.slice(8, 10)}/${tinha.slice(5, 7)}.` });
+      }
+    }
+    return;
+  }
   const hoje = primeiroDiaUtil();
   const desde = [hoje, INICIO_DA_FILA].sort().pop()!;
   const quando = `${hojeBrasilia()}T12:00:00Z`;
@@ -74,12 +98,12 @@ export function revisarAgenda(ws: Workspace) {
     const fila = aprovadas
       .filter((p) => !(DATAS_FIXAS[p.id] && DATAS_FIXAS[p.id] >= hoje))
       .sort((a, b) => (a.dataSugerida ?? "9999").localeCompare(b.dataSugerida ?? "9999"));
+    // Fila sem buracos (Leonardo, 21/12/2026): cada aprovada fica com a primeira data livre, na ordem em que já estava.
+    // Assim, quando um post sai ou some da fila, os seguintes sobem e o calendário mostra a sequência real.
     for (const p of fila) {
-      const d = p.dataSugerida;
-      if (d && d >= desde && ehDiaDePost(d) && !ocupadas.has(d)) { ocupadas.add(d); continue; }
       const nova = proximoDiaLivre(desde, ocupadas);
       if (!nova) continue;
-      mover(p, nova, quando);
+      if (p.dataSugerida !== nova) mover(p, nova, quando);
       ocupadas.add(nova);
     }
   }
