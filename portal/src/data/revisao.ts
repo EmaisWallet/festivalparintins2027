@@ -5,7 +5,7 @@ import type { Peca } from "@/lib/types";
 // a legenda que o Alexis aprovou continua igual; só as lâminas repetidas mudam.
 // Gerador das lâminas: project-files/social/modelos-v4/biblioteca.js.
 const W = (arquivo: string) => `https://commons.wikimedia.org/wiki/File:${arquivo}`;
-export type Troca = { id: string; em: string; nota: string; voltaParaAprovacao?: boolean } & Pick<Peca, "arquivos" | "fotosBase" | "creditos">;
+export type Troca = { id: string; em: string; nota: string; voltaParaAprovacao?: boolean } & Pick<Peca, "arquivos" | "fotosBase" | "creditos"> & Partial<Pick<Peca, "formato" | "formatoDetalhe">>;
 
 export const TROCAS_DE_FOTO: Troca[] = [
   {
@@ -54,6 +54,43 @@ export const TROCAS_DE_FOTO: Troca[] = [
     fotosBase: ["hilton-fachada.jpg", "global/camiseta.jpg", "global/customizacao-1.jpg", "global/customizacao-2.jpg", "global/onibus.jpg", "global/celebrar.jpg", "global/taca.jpg"],
     creditos: [],
     voltaParaAprovacao: true,
+  },
+  // 22/12/2026: capa com o Alexis no camarote (fotos que o Leonardo mandou; melhoria só de nitidez, ruído e contraste, rostos intactos).
+  // Análise do perfil dele: posts com o Alexis e outras pessoas rendem cerca de 3 vezes mais. Voltam para a aprovação dele.
+  {
+    id: "c3-sapucai",
+    em: "2026-12-22T12:30:00Z",
+    nota: "Capa nova com o Alexis e passistas no camarote Global Hospitality. As 4 lâminas de antes seguem depois da capa. Legenda igual. Voltou para a aprovação do Alexis.",
+    voltaParaAprovacao: true,
+    arquivos: [1, 2, 3, 4, 5].map((i) => ({ tipo: "imagem" as const, src: `/midia/pecas/v3/c3-sapucai-0${i}.jpg?v=20261222`, rotulo: `Lâmina ${i}` })),
+    formatoDetalhe: "Carrossel · 5 lâminas",
+    fotosBase: ["alexis/alexis-passistas.jpg", "r-bateria-amarela.jpg", "sap-arquibancada.jpg", "global/champagne-balde.jpg", "r-avenida.jpg"],
+    creditos: [
+      { foto: "r-bateria-amarela", autor: "Agência Brasil (autor a confirmar)", licenca: "CC BY 3.0 BR", link: "https://commons.wikimedia.org/wiki/Category:Photographs_by_Ag%C3%AAncia_Brasil" },
+      { foto: "sap-arquibancada", autor: "Tomaz Silva/Agência Brasil", licenca: "CC BY 3.0 BR", link: W("Desfile_Grande_Rio_2016_%28dsc5926%29.jpg") },
+      { foto: "r-avenida", autor: "Agência Brasil (autor a confirmar)", licenca: "CC BY 3.0 BR", link: "https://commons.wikimedia.org/wiki/Category:Photographs_by_Ag%C3%AAncia_Brasil" },
+    ],
+  },
+  {
+    id: "c4-sapucai-niemeyer",
+    em: "2026-12-22T12:30:00Z",
+    nota: "Capa nova com o Alexis e convidados na escadaria do camarote Global Hospitality. As 4 lâminas de antes seguem depois da capa. Legenda igual. Voltou para a aprovação do Alexis.",
+    voltaParaAprovacao: true,
+    arquivos: [1, 2, 3, 4, 5].map((i) => ({ tipo: "imagem" as const, src: `/midia/pecas/v4/c4-sapucai-niemeyer-0${i}.jpg?v=20261222`, rotulo: `Lâmina ${i}` })),
+    formatoDetalhe: "Carrossel · 5 lâminas",
+    fotosBase: ["alexis/alexis-escadaria-global.jpg", "sap-apoteose", "sap-ala-azul", "global/lounge-dourado.jpg", "sap-carruagem"],
+    creditos: [],
+  },
+  {
+    id: "m4-sapucai-alas",
+    em: "2026-12-22T12:30:00Z",
+    nota: "Virou carrossel de 2 lâminas: capa com o Alexis e convidadas no camarote Global Hospitality, depois a foto das alas. Legenda igual. Voltou para a aprovação do Alexis.",
+    voltaParaAprovacao: true,
+    arquivos: [1, 2].map((i) => ({ tipo: "imagem" as const, src: `/midia/pecas/v4/m4-sapucai-alas-0${i}.jpg?v=20261222`, rotulo: `Lâmina ${i}` })),
+    formato: "carrossel",
+    formatoDetalhe: "Carrossel · 2 lâminas",
+    fotosBase: ["alexis/alexis-convidadas-global.jpg", "sap-ala-branca"],
+    creditos: [],
   },
 ];
 
