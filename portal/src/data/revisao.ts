@@ -97,9 +97,11 @@ export const TROCAS_DE_FOTO: Troca[] = [
 // Padrão do feed (Leonardo, 18/12/2026): cada post usa uma família só, do começo ao fim.
 // A = foto inteira; B = faixa branca embaixo. Os posts se alternam no feed. Mudança de layout,
 // sem mexer no texto nem no status: não volta para a aprovação do Alexis (decisão do Leonardo).
+// 22/12/2026 (Leonardo): texto centralizado na faixa branca da família B (o respiro de baixo sobrava).
+// Lâminas da família B refeitas; a versão nova também renova o cache das demais.
 export const LAYOUT_PADRAO = {
-  em: "2026-12-18T15:00:00Z",
-  versao: "20261218",
+  em: "2026-12-22T20:30:00Z",
+  versao: "20261222b",
   familia: {
     "c3-sapucai": "B", "c4-sapucai-niemeyer": "A", "m4-sapucai-alas": "B", "m4-sapucai-bateria": "A", "c4-sapucai-noite": "B",
     "c5-antes-da-avenida": "B", "c5-bar-setor-9": "A", "m5-cozinha-de-chef": "B", "m5-metro-quadrado": "A", "c5-sua-marca": "B",
