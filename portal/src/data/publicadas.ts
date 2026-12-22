@@ -48,6 +48,13 @@ export const PUBLICADAS_A_MAO: PublicadaAMao[] = [
     metricas: { curtidas: 19, comentarios: 3, fonte: FONTE, em: "2026-12-21" },
   },
   {
+    id: "c3-sapucai",
+    em: "2026-12-22T20:37:14Z",
+    link: "https://www.instagram.com/p/DhQ7W8-k7MP/",
+    nota: "Primeiro post com o Alexis na capa (com passistas no camarote). 5 lâminas, legenda do Alexis.",
+    metricas: { curtidas: 0, comentarios: 0, fonte: FONTE, em: "2026-12-22" },
+  },
+  {
     id: "r5-reel-global-setor-9",
     em: "2026-12-15T23:55:00Z",
     link: "https://www.instagram.com/reel/Dg_QXq7o0Y6/",
