@@ -12,8 +12,8 @@ const agoraBrasilia = () => new Date(Date.now() - 3 * 3600000);
 // Datas presas a pedido do Leonardo: o post de lançamento do site sai no sábado 19/12/2026.
 export const DATAS_FIXAS: Record<string, string> = { "l6-lancamento-site": "2026-12-19" };
 // Fila em espera (Leonardo, 21/12/2026): nenhum post vai ao ar até o Alexis aprovar as versões com fotos dele
-// (a capa que mais rende é a do Alexis com outras pessoas). Enquanto ativa, as aprovadas ficam sem data e nada é agendado.
-// Para soltar a fila, troque ativa para false: as aprovadas voltam a ganhar a próxima data livre, na ordem.
+// (a capa que mais rende é a do Alexis com outras pessoas). Enquanto ativa, só ganha data quem foi aprovado depois de "desde";
+// as aprovações antigas ficam sem data ("Em espera"). Para soltar a fila inteira, troque ativa para false.
 export const FILA_EM_ESPERA = {
   ativa: true,
   desde: "2026-12-21T21:30:00Z",
@@ -40,8 +40,12 @@ function proximoDiaLivre(desde: string, ocupadas: Set<string>) {
   return undefined;
 }
 
+export const emEspera = (p: Pick<Peca, "status" | "historico" | "publicacao">) =>
+  FILA_EM_ESPERA.ativa && (p.status === "aprovada" || p.status === "agendada") &&
+  p.publicacao?.estado !== "publicando" && p.publicacao?.estado !== "publicada" &&
+  !p.historico.some((h) => h.acao === "Aprovada" && h.em > FILA_EM_ESPERA.desde);
+
 export function proximaDataLivre(ws: Workspace, peca: Pick<Peca, "id" | "rede">) {
-  if (FILA_EM_ESPERA.ativa) return undefined;
   if (DATAS_FIXAS[peca.id] && DATAS_FIXAS[peca.id] >= primeiroDiaUtil()) return DATAS_FIXAS[peca.id];
   const ocupadas = new Set(
     ws.pecas.filter((p) => p.id !== peca.id && p.rede === peca.rede && OCUPA.has(p.status) && p.dataSugerida).map((p) => p.dataSugerida!),
@@ -58,19 +62,15 @@ export function proximaDataLivre(ws: Workspace, peca: Pick<Peca, "id" | "rede">)
 // - agendada cuja hora passou sem publicar volta para "aprovada" e entra na próxima data livre.
 // A ordem entre as aprovadas é mantida (quem estava antes continua antes). Cada mudança fica no histórico.
 export function revisarAgenda(ws: Workspace) {
-  if (FILA_EM_ESPERA.ativa) {
-    for (const p of ws.pecas) {
-      if (p.status !== "aprovada" && p.status !== "agendada") continue;
-      if (p.publicacao?.estado === "publicando" || p.publicacao?.estado === "publicada") continue;
-      const tinha = p.dataSugerida ?? p.agendadaPara?.slice(0, 10);
-      if (p.status === "agendada") p.status = "aprovada";
-      delete p.agendadaPara;
-      delete p.dataSugerida;
-      if (tinha && !p.historico.some((h) => h.acao === "Fila em espera" && h.em === FILA_EM_ESPERA.desde)) {
-        p.historico.push({ em: FILA_EM_ESPERA.desde, por: "Leonardo", acao: "Fila em espera", nota: `${FILA_EM_ESPERA.motivo} Estava para ${tinha.slice(8, 10)}/${tinha.slice(5, 7)}.` });
-      }
+  for (const p of ws.pecas) {
+    if (!emEspera(p)) continue;
+    const tinha = p.dataSugerida ?? p.agendadaPara?.slice(0, 10);
+    if (p.status === "agendada") p.status = "aprovada";
+    delete p.agendadaPara;
+    delete p.dataSugerida;
+    if (tinha && !p.historico.some((h) => h.acao === "Fila em espera" && h.em === FILA_EM_ESPERA.desde)) {
+      p.historico.push({ em: FILA_EM_ESPERA.desde, por: "Leonardo", acao: "Fila em espera", nota: `${FILA_EM_ESPERA.motivo} Estava para ${tinha.slice(8, 10)}/${tinha.slice(5, 7)}.` });
     }
-    return;
   }
   const hoje = primeiroDiaUtil();
   const desde = [hoje, INICIO_DA_FILA].sort().pop()!;
@@ -86,7 +86,7 @@ export function revisarAgenda(ws: Workspace) {
     }
     // Ocupadas por quem não muda: publicadas e agendadas.
     const ocupadas = new Set(daRede.filter((p) => p.status === "publicada" || p.status === "agendada").map((p) => p.publicacao?.em?.slice(0, 10) ?? p.dataSugerida).filter(Boolean) as string[]);
-    const aprovadas = daRede.filter((p) => p.status === "aprovada");
+    const aprovadas = daRede.filter((p) => p.status === "aprovada" && !emEspera(p));
     // Datas fixas primeiro.
     for (const p of aprovadas) {
       const fixa = DATAS_FIXAS[p.id];

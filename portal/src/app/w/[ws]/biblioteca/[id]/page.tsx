@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Carousel from "@/components/Carousel";
 import { getWorkspace, currentUser, podeAprovar, podeEditar, ehAdmin } from "@/lib/store";
 import { congelarPeca, decidirPeca, registrarProducao, agendarPeca, desagendarPeca, marcarPublicada, editarLegenda } from "@/app/actions";
-import { FILA_EM_ESPERA } from "@/lib/agenda";
+import { emEspera } from "@/lib/agenda";
 import CopiarLegenda from "./CopiarLegenda";
 import { podePublicarPelaApi } from "@/lib/instagram";
 import { contaPublicadora, COLLAB_PADRAO } from "@/lib/publicador";
@@ -64,7 +64,7 @@ export default async function PecaPage({ params }: { params: Promise<{ ws: strin
               <span className={`pill ${p.status}`}>{STATUS_PECA[p.status]}</span>
             </div>
             <h1 style={{ fontSize: 36 }}>{p.titulo}</h1>
-            <p className="lead">{p.formatoDetalhe}{p.dataSugerida ? ` · ${p.status === "aprovada" || p.status === "agendada" ? "vai ao ar" : "data"} ${diaSemana(p.dataSugerida)} ${data(p.dataSugerida, true)}${p.horario ? `, ${p.horario}` : ""}` : p.status === "aprovada" && FILA_EM_ESPERA.ativa ? " · em espera: sai quando o Alexis aprovar a versão com fotos dele" : p.status === "em-aprovacao" || p.status === "ajustes" ? " · entra na próxima data livre quando for aprovada" : ""}</p>
+            <p className="lead">{p.formatoDetalhe}{p.dataSugerida ? ` · ${p.status === "aprovada" || p.status === "agendada" ? "vai ao ar" : "data"} ${diaSemana(p.dataSugerida)} ${data(p.dataSugerida, true)}${p.horario ? `, ${p.horario}` : ""}` : emEspera(p) ? " · em espera: sai quando o Alexis aprovar a versão com fotos dele" : p.status === "em-aprovacao" || p.status === "ajustes" ? " · entra na próxima data livre quando for aprovada" : ""}</p>
           </div>
 
           {p.status === "congelada" ? (
