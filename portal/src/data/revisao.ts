@@ -105,7 +105,7 @@ export const LAYOUT_PADRAO = {
   familia: {
     "c3-sapucai": "B", "c4-sapucai-niemeyer": "A", "m4-sapucai-alas": "B", "m4-sapucai-bateria": "A", "c4-sapucai-noite": "B",
     "c5-antes-da-avenida": "B", "c5-bar-setor-9": "A", "m5-cozinha-de-chef": "B", "m5-metro-quadrado": "A", "c5-sua-marca": "B",
-    "m6-sapucai-jurados": "A", "m6-sapucai-samba": "B", "m6-sapucai-ordem": "A",
+    "m6-sapucai-jurados": "A", "m6-sapucai-samba": "B", "m6-sapucai-ordem": "A", "m6-sapucai-campeas": "B",
   } as Record<string, "A" | "B">,
 };
 export const FAMILIA_ROTULO = { A: "Foto inteira", B: "Faixa branca embaixo" } as const;
