@@ -32,6 +32,13 @@ const DEFS: Def[] = [
     nota: "Post único. Foto com o intérprete e a escola atrás (várias pessoas); o recorte deixa de fora a faixa da escola e o ano da foto (2015). Ordem do sorteio da Liesa de abril de 2026.",
     fontes: "Diário do Rio (ordem dos desfiles 2027, quatro escolas por noite); IstoÉ Dinheiro (17/04/2026); Itatiaia (sorteio da Liesa); Correio da Manhã (03/12/2026: Campeãs em 13/02 com as seis melhores).",
   },
+  {
+    id: "m6-sapucai-campeas", titulo: "Sapucaí 2027: a noite das Campeãs", pilar: "Evento + hospitalidade", em: "2026-12-23T12:00:00Z",
+    arquivos: ["m6-sapucai-campeas"], fotos: ["alexis/alexis-parceiros-global.jpg"],
+    legenda: `Depois das três noites de disputa e da apuração, a Sapucaí ainda guarda uma noite. No sábado, 13 de fevereiro, as seis escolas mais bem colocadas do Grupo Especial voltam à Avenida no Desfile das Campeãs.\n\nÉ a noite de rever os grandes desfiles do ano, já sem a tensão das notas. A Viradouro, campeã de 2026, defende o título na terça-feira, 9 de fevereiro.\n\nO Francês leva sua empresa ao setor 9, e a Global Hospitality recebe seus convidados também na noite das Campeãs.\n\n${DATAS} ${CTA}`,
+    nota: "Post único, família B. Capa com o Alexis e três convidados no camarote, de camisa \"Celebrar é Global\" (foto do Alexis, reserva de 22/12; só nitidez e ruído, rostos intactos). A Global vende as Campeãs.",
+    fontes: "Correio da Manhã (03/12/2026: Campeãs em 13/02 com as seis melhores); Folha de Pernambuco e Agência Brasil (formato das Campeãs, fev/2026); InfoMoney, Band e Correio da Manhã (Viradouro campeã de 2026, 4º título); Diário do Rio e IstoÉ Dinheiro (Viradouro na terça, 9/02).",
+  },
 ];
 
 export const PECAS_V6: Peca[] = DEFS.map((d) => ({
@@ -52,5 +59,5 @@ export const PECAS_V6: Peca[] = DEFS.map((d) => ({
   historico: [{ em: d.em, por: "Agente de conteúdo", acao: "Criada", nota: "Rodada diária: Carnaval, fatos em 2+ fontes, foto que não se repete." }],
   metricas: null,
   fotosBase: d.fotos,
-  creditos: d.fotos.map((f) => ({ foto: f.replace(/\.jpg$/, ""), ...CREDITO_AB })),
+  creditos: d.fotos.filter((f) => !f.startsWith("alexis/")).map((f) => ({ foto: f.replace(/\.jpg$/, ""), ...CREDITO_AB })), // fotos do Alexis: acervo dele, sem crédito externo
 }));
