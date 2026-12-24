@@ -39,6 +39,13 @@ const DEFS: Def[] = [
     nota: "Post único, família B. Capa com o Alexis e três convidados no camarote, de camisa \"Celebrar é Global\" (foto do Alexis, reserva de 22/12; só nitidez e ruído, rostos intactos). A Global vende as Campeãs.",
     fontes: "Correio da Manhã (03/12/2026: Campeãs em 13/02 com as seis melhores); Folha de Pernambuco e Agência Brasil (formato das Campeãs, fev/2026); InfoMoney, Band e Correio da Manhã (Viradouro campeã de 2026, 4º título); Diário do Rio e IstoÉ Dinheiro (Viradouro na terça, 9/02).",
   },
+  {
+    id: "m6-sapucai-ensaios", titulo: "Sapucaí 2027: os ensaios técnicos de janeiro", pilar: "Curiosidade do evento", em: "2026-12-24T12:00:00Z",
+    arquivos: ["m6-sapucai-ensaios"], fotos: ["alexis/alexis-letreiro-convidada.jpg"],
+    legenda: `Antes do Carnaval, a Sapucaí se aquece. Nos ensaios técnicos, as doze escolas do Grupo Especial ensaiam na própria pista do desfile, três por noite, com entrada gratuita.\n\nEnsaios técnicos de 2027\n• Sábado, 23 de janeiro: União de Maricá, Beija-Flor e Paraíso do Tuiuti\n• Domingo, 24 de janeiro: Vila Isabel, Mocidade e Unidos da Tijuca\n• Sábado, 30 de janeiro: Salgueiro, Imperatriz e Portela\n• Domingo, 31 de janeiro: Viradouro, Grande Rio e Mangueira\n\nEm fevereiro, é a vez dos desfiles. O Francês leva sua empresa ao setor 9, e a Global Hospitality recebe seus convidados a poucos metros da Avenida.\n\n${DATAS} ${CTA}`,
+    nota: "Post único, família A. Capa com o Alexis e uma convidada diante do letreiro da Global, com outros convidados ao fundo (foto do Alexis, reserva de 22/12; só nitidez e ruído, rostos intactos).",
+    fontes: "Diário do Rio (10/09/2026, calendário da Liesa por escola); Correio 24 Horas (mesmas datas, gratuitos; lista o Salgueiro também no dia 24, provável erro); Prensa Mercosur (23, 24, 30 e 31/01, entrada gratuita na pista).",
+  },
 ];
 
 export const PECAS_V6: Peca[] = DEFS.map((d) => ({
