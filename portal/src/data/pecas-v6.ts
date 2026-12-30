@@ -46,6 +46,13 @@ const DEFS: Def[] = [
     nota: "Post único, família A. Capa com o Alexis e uma convidada diante do letreiro da Global, com outros convidados ao fundo (foto do Alexis, reserva de 22/12; só nitidez e ruído, rostos intactos).",
     fontes: "Diário do Rio (10/09/2026, calendário da Liesa por escola); Correio 24 Horas (mesmas datas, gratuitos; lista o Salgueiro também no dia 24, provável erro); Prensa Mercosur (23, 24, 30 e 31/01, entrada gratuita na pista).",
   },
+  {
+    id: "m6-sapucai-lavagem", titulo: "Sapucaí 2027: a lavagem que abre os caminhos", pilar: "Curiosidade do evento", em: "2026-12-30T12:00:00Z",
+    arquivos: ["m6-sapucai-lavagem"], fotos: ["alexis/alexis-passista.jpg"],
+    legenda: `Antes do Carnaval, a Sapucaí é abençoada. Na Lavagem da Sapucaí, as baianas das escolas de samba, ao lado de baterias, casais de mestre-sala e porta-bandeira e da velha guarda, perfumam a pista com ervas e água de cheiro para abrir os caminhos dos desfiles.\n\nO ritual acontece todos os anos desde 2011, no último dia de ensaios técnicos. Em 2027, a lavagem será no domingo, 31 de janeiro, às 17h, antes dos ensaios de Viradouro, Grande Rio e Mangueira.\n\nUma semana depois, começam os desfiles. O Francês leva sua empresa ao setor 9, e a Global Hospitality recebe seus convidados a poucos metros da Avenida.\n\n${DATAS} ${CTA}`,
+    nota: "Post único, família B. Capa com o Alexis e uma passista no camarote (foto do Alexis, reserva de 22/12; só nitidez e ruído, rostos intactos).",
+    fontes: "Agência Brasil (fev/2024: baianas, velha guarda, mestres-salas e porta-bandeiras; ervas, água de cheiro e defumadores; anual desde 2011); Diário do Rio (ervas, água de cheiro e água benta, no último dia de ensaios); Billboard Brasil (15 anos em 2025, baianas com bateria e casais); Diário do Rio e Correio 24 Horas (lavagem em 31/01/2027 às 17h).",
+  },
 ];
 
 export const PECAS_V6: Peca[] = DEFS.map((d) => ({
