@@ -3,7 +3,7 @@ import Head from "@/components/Head";
 import Carousel from "@/components/Carousel";
 import { getWorkspace, currentUser, podeAprovar } from "@/lib/store";
 import { decidirPeca } from "@/app/actions";
-import { porPrioridade } from "@/lib/agenda";
+import { porPrioridade, DATAS_FIXAS } from "@/lib/agenda";
 import { data, dataHora, diaSemana, collabDe } from "@/lib/format";
 import Enviar from "@/components/Enviar";
 
@@ -74,7 +74,7 @@ export default async function Aprovacao({ params, searchParams }: { params: Prom
                     <Enviar className="btn pri" style={{ justifySelf: "start" }} ok="Ajuste enviado ✓" enviando="Enviando…">Enviar ajuste</Enviar>
                   </form>
                 </details>
-                <p className="note" style={{ margin: 0 }}>Ao aprovar, a peça entra sozinha na próxima data livre (terça, quinta ou sábado, às 19h).</p>
+                <p className="note" style={{ margin: 0 }}>{DATAS_FIXAS[p.id] ? `Data deste post: ${data(DATAS_FIXAS[p.id])}.` : "Ao aprovar, a peça entra sozinha na próxima data livre (terça, quinta ou sábado, às 19h)."}{p.grupo ? " Há mais de uma opção deste post: aprove só a que preferir (e o Story, se quiser)." : ""}</p>
               </div>
             ) : <p className="note" style={{ marginTop: 14 }}>Seu papel ({u.papel}) pode ver, mas não aprovar.</p>}
 

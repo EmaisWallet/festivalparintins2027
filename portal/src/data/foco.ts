@@ -8,7 +8,7 @@ export const FOCO = {
   eventos: ["Sapucaí", "Carnaval"],
   em: "2026-12-15T14:00:00Z",
   // Exceções pedidas pelo Leonardo: peças fora do Carnaval que não congelam.
-  excecoes: ["l6-lancamento-site"] as string[],
+  excecoes: ["l6-lancamento-site", "feliz-2027-dourado", "feliz-2027-brinde", "feliz-2027-moldura", "feliz-2027-story"] as string[],
   nota: "Congelada: neste trimestre o foco é o Carnaval (pedido do Francês, 15/12/2026). Volta depois do Carnaval.",
 };
 
