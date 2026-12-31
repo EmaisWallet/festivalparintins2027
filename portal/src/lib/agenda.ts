@@ -10,7 +10,11 @@ const DIA = 86400000;
 const agoraBrasilia = () => new Date(Date.now() - 3 * 3600000);
 
 // Datas presas a pedido do Leonardo: o post de lançamento do site sai no sábado 19/12/2026.
-export const DATAS_FIXAS: Record<string, string> = { "l6-lancamento-site": "2026-12-19" };
+export const DATAS_FIXAS: Record<string, string> = {
+  "l6-lancamento-site": "2026-12-19",
+  // Feliz 2027 (31/12/2026): só faz sentido na virada, nunca entra na fila do Carnaval.
+  "feliz-2027-dourado": "2027-01-01", "feliz-2027-brinde": "2027-01-01", "feliz-2027-moldura": "2027-01-01", "feliz-2027-story": "2027-01-01",
+};
 // Fila em espera (Leonardo, 21/12/2026): nenhum post vai ao ar até o Alexis aprovar as versões com fotos dele
 // (a capa que mais rende é a do Alexis com outras pessoas). Enquanto ativa, só ganha data quem foi aprovado depois de "desde";
 // as aprovações antigas ficam sem data ("Em espera"). Para soltar a fila inteira, troque ativa para false.
@@ -46,7 +50,7 @@ export const emEspera = (p: Pick<Peca, "status" | "historico" | "publicacao">) =
   !p.historico.some((h) => h.acao === "Aprovada" && h.em > FILA_EM_ESPERA.desde);
 
 export function proximaDataLivre(ws: Workspace, peca: Pick<Peca, "id" | "rede">) {
-  if (DATAS_FIXAS[peca.id] && DATAS_FIXAS[peca.id] >= primeiroDiaUtil()) return DATAS_FIXAS[peca.id];
+  if (DATAS_FIXAS[peca.id]) return DATAS_FIXAS[peca.id];
   const ocupadas = new Set(
     ws.pecas.filter((p) => p.id !== peca.id && p.rede === peca.rede && OCUPA.has(p.status) && p.dataSugerida).map((p) => p.dataSugerida!),
   );
@@ -90,13 +94,13 @@ export function revisarAgenda(ws: Workspace) {
     // Datas fixas primeiro.
     for (const p of aprovadas) {
       const fixa = DATAS_FIXAS[p.id];
-      if (fixa && fixa >= hoje) {
+      if (fixa) {
         if (p.dataSugerida !== fixa) mover(p, fixa, quando);
         ocupadas.add(fixa);
       }
     }
     const fila = aprovadas
-      .filter((p) => !(DATAS_FIXAS[p.id] && DATAS_FIXAS[p.id] >= hoje))
+      .filter((p) => !DATAS_FIXAS[p.id])
       .sort((a, b) => (a.dataSugerida ?? "9999").localeCompare(b.dataSugerida ?? "9999"));
     // Fila sem buracos (Leonardo, 21/12/2026): cada aprovada fica com a primeira data livre, na ordem em que já estava.
     // Assim, quando um post sai ou some da fila, os seguintes sobem e o calendário mostra a sequência real.

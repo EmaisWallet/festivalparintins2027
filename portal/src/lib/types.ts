@@ -59,6 +59,7 @@ export interface Peca {
   formato: "carrossel" | "reel" | "documento" | "imagem" | "story";
   formatoDetalhe: string;
   leva?: string; // id da leva de produção (ver Workspace.levas)
+  grupo?: string; // opções do mesmo post: podem dividir a mesma foto sem contar como repetida
   prioridade?: number; // menor = primeiro na fila de aprovação e no topo do Mural
   evento: string; // ex.: "Parintins", "Sapucaí"
   pilar?: string;
