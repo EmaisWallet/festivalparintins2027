@@ -92,6 +92,25 @@ export const TROCAS_DE_FOTO: Troca[] = [
     fotosBase: ["alexis/alexis-convidadas-global.jpg", "sap-ala-branca"],
     creditos: [],
   },
+  // 31/12/2026: pedidos do Alexis no painel de ajustes (30/12).
+  {
+    id: "m6-sapucai-ensaios",
+    em: "2026-12-31T12:00:00Z",
+    nota: "O Alexis pediu para trocar a foto. Nova capa: passistas e um passista no camarote, foto que não aparece em nenhuma outra peça. Legenda igual.",
+    arquivos: [{ tipo: "imagem" as const, src: "/midia/pecas/v6/m6-sapucai-ensaios.jpg?v=20261231", rotulo: "Post" }],
+    fotosBase: ["alexis/passistas-sem-alexis.jpg"],
+    creditos: [],
+    voltaParaAprovacao: true,
+  },
+  {
+    id: "m6-sapucai-campeas",
+    em: "2026-12-31T12:00:00Z",
+    nota: "Frase da lâmina trocada pela primeira linha do texto do Alexis, só com revisão de português. Foto igual.",
+    arquivos: [{ tipo: "imagem" as const, src: "/midia/pecas/v6/m6-sapucai-campeas.jpg?v=20261231", rotulo: "Post" }],
+    fotosBase: ["alexis/alexis-parceiros-global.jpg"],
+    creditos: [],
+    voltaParaAprovacao: true,
+  },
 ];
 
 // Padrão do feed (Leonardo, 18/12/2026): cada post usa uma família só, do começo ao fim.
@@ -105,7 +124,7 @@ export const LAYOUT_PADRAO = {
   familia: {
     "c3-sapucai": "B", "c4-sapucai-niemeyer": "A", "m4-sapucai-alas": "B", "m4-sapucai-bateria": "A", "c4-sapucai-noite": "B",
     "c5-antes-da-avenida": "B", "c5-bar-setor-9": "A", "m5-cozinha-de-chef": "B", "m5-metro-quadrado": "A", "c5-sua-marca": "B",
-    "m6-sapucai-jurados": "A", "m6-sapucai-samba": "B", "m6-sapucai-ordem": "A", "m6-sapucai-campeas": "B", "m6-sapucai-ensaios": "A",
+    "m6-sapucai-jurados": "A", "m6-sapucai-samba": "B", "m6-sapucai-ordem": "A", "m6-sapucai-campeas": "B", "m6-sapucai-ensaios": "A", "m6-sapucai-lavagem": "B",
   } as Record<string, "A" | "B">,
 };
 export const FAMILIA_ROTULO = { A: "Foto inteira", B: "Faixa branca embaixo" } as const;
@@ -122,4 +141,6 @@ export const LEGENDAS_DO_ALEXIS: LegendaDoAlexis[] = [
   // 19/12: o Alexis pediu só a troca da primeira linha (o resto da legenda fica igual).
   { id: "m5-cozinha-de-chef", ref: "2026-12-18T22:19:10.701Z", em: "2026-12-19T12:00:00Z", legenda: "Sapucaí: arte culinária em todas as noites\n\nA alta gastronomia (do francês haute cuisine) está presente no camarote corporativo Global Hospitality, no setor 9. Nas mãos da Carmelita Gastronomia, venha viver o nível mais elevado e refinado da arte culinária. Ela vai muito além de apenas alimentar: trata-se de uma experiência sensorial completa, onde técnica, ingredientes, estética e serviço se unem em perfeição.\n\n• Ingredientes de excelência e raridade: seleção rigorosa de produtos frescos, sazonais e de origem controlada (como trufas, caviar, frutos do mar nobres, cortes especiais e vegetais orgânicos colhidos no ponto exato).\n\n• Técnica e precisão: domínio profundo tanto das técnicas clássicas (especialmente da escola francesa) quanto das contemporâneas (como cocção a vácuo/sous-vide, esferificações, espumas, defumações e reduções complexas).\n\n• Estética e apresentação: cada prato é montado como uma obra de arte, com equilíbrio de cores, texturas, temperaturas e volumes, servido em louças de design exclusivo.\n\n• Harmonia e equilíbrio de sabores: busca pela combinação perfeita entre doce, salgado, ácido, amargo e umami, muitas vezes estruturada em menus-degustação (várias etapas pequenas que contam uma história).\n\n• Harmonização de bebidas: acompanhamento curado por um sommelier, unindo os pratos a vinhos, champanhes, destilados ou bebidas não alcoólicas autorais que potencializam os sabores.\n\n• Serviço de hospitalidade impecável: equipe de salão altamente treinada, discreta, atenciosa e conhecedora de cada detalhe do menu, garantindo ritmo e conforto aos convidados.\n\nNo camarote corporativo Global Hospitality, o foco não é a quantidade, mas a qualidade absoluta, a criatividade do chef e a memorabilidade da experiência.\n\nDesfiles de 2027: 7, 8 e 9 de fevereiro, e as Campeãs no dia 13. Fale com o Francês: (21) 98125-4099" },
   { id: "c5-bar-setor-9", ref: "2026-12-18T22:15:55.854Z", em: "2026-12-19T12:00:00Z", legenda: "Camarote corporativo Global Hospitality e o bar premium da Marquês de Sapucaí! Não há nenhum igual.\n\nCom um conceito de serviço de bebidas que vai além do tradicional open bar ou bar comum, o bar premium do camarote foca em alta qualidade dos produtos, apresentação sofisticada e atendimento especializado. Priorizamos a experiência sensorial e a exclusividade.\n\n• Bebidas de primeira linha (top-shelf): uso exclusivo de destilados importados e marcas reconhecidas, como vodca Elyx, gin Beefeater, uísque Royal Salute e champanhe Perrier-Jouët.\n\n• Insumos frescos e artesanais: xaropes feitos na hora (Monin ou produção própria), frutas frescas selecionadas, ervas aromáticas, sucos naturais prensados a frio e especiarias de qualidade.\n\n• Gelo especial: uso de gelo cristalino, de alta densidade (que demora mais para derreter e não agua o drink), muitas vezes em formatos específicos, como esferas ou cubos grandes moldados.\n\n• Mixologia e carta personalizada: a presença de bartenders e mixologistas qualificados, que criam drinks autorais e reinterpretam clássicos (como Negroni, Moscow Mule, Gin Tônica e Old Fashioned) com técnicas avançadas (defumação, infusões, espumas artesanais).\n\n• Apresentação e copos adequados: cada bebida é servida na taça ou no copo correto (taças de cristal, copos baixos pesados, canecas de cobre), com guarnições elegantes e atenção à estética.\n\n• Estrutura e atendimento: o balcão tem um design diferenciado, que conversa com a decoração do ambiente, e a equipe é treinada em hospitalidade para oferecer um serviço ágil, cordial e sem filas.\n\nDesfiles de 2027: 7, 8 e 9 de fevereiro, e as Campeãs no dia 13. Fale com o Francês: (21) 98125-4099" },
+  // 31/12: texto do Alexis para as Campeãs (pedido de 30/12). Revisão: "Outo" → Ouro, "série Especial" → Grupo Especial, crase, hífen, vírgulas.
+  { id: "m6-sapucai-campeas", ref: "2026-12-30T14:44:10.270Z", em: "2026-12-31T12:00:00Z", legenda: "Depois das 5 noites das disputas entre as escolas da Série Ouro e do Grupo Especial, as 6 melhores voltam à Avenida.\n\nDepois das noites de disputa, com a apuração dos resultados da quarta-feira, a Sapucaí ainda guarda uma noite. No sábado, 13 de fevereiro, as seis escolas mais bem colocadas voltam à Avenida para o Desfile das Campeãs.\n\nÉ a noite de rever os grandes desfiles do ano, já sem a tensão das notas. A Viradouro, campeã de 2026, defende o título na terça-feira, 9 de fevereiro.\n\nExperiences do Francês leva a elite do empresariado nacional e internacional para o camarote corporativo Global Hospitality, no setor 9, para mais uma noite de muito brilho, colocando muito ritmo aos negócios!\n\nDesfiles de 2027: 7, 8 e 9 de fevereiro, e as Campeãs no dia 13. Fale com o Francês: (21) 98125-4099" },
 ];

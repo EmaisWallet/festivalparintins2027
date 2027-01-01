@@ -23,8 +23,9 @@ export const FILA_EM_ESPERA = {
   desde: "2026-12-21T21:30:00Z",
   motivo: "Os próximos posts esperam o Alexis aprovar as versões com fotos dele.",
 };
-// Os posts aprovados pelo Alexis começam na semana de 21/12/2026 (o sábado 19/12 é do lançamento do site).
-export const INICIO_DA_FILA = "2026-12-21";
+// Os posts do Francês recomeçam em 4/1/2027, na primeira semana de janeiro (Leonardo, 31/12/2026).
+// Como 4/1 é segunda, o primeiro post da fila sai na terça, 5/1, às 19h.
+export const INICIO_DA_FILA = "2027-01-04";
 
 const hojeBrasilia = () => agoraBrasilia().toISOString().slice(0, 10);
 // Primeiro dia que ainda serve: hoje, se faltam pelo menos 2 horas para as 19h; senão, amanhã.
